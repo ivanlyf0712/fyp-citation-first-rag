@@ -115,6 +115,28 @@ Each step exists because of a measured failure:
 | `scripts/retrieval_refine.py` | the four retrieval arms |
 | `scripts/reproduce.sh` | rebuild every table in `RESULTS.md` |
 
+## Corpus
+
+Eight annual reports, **2,313 pages and 102,691 units** (23,398 table rows,
+1,170 figure regions) — five English bank/transport filings, one Chinese
+telecoms, one Chinese exchange, one Chinese bank. Every page parsed without
+failure ([CORPUS.md](CORPUS.md)).
+
+| filing | pages | units |
+|---|---|---|
+| HSBC 2024 | 460 | 34,435 |
+| CMB 2024 | 317 | 13,944 |
+| MTR 2024 | 272 | 12,404 |
+| Tencent 2025 | 277 | 10,052 |
+| BOC HK 2024 | 310 | 9,819 |
+| HKEX 2024 | 237 | 9,397 |
+| CNOOC 2024 | 163 | 7,651 |
+| Bohai Bank 2024 | 277 | 4,989 |
+
+At this scale a question without a company name retrieves the wrong company's
+row: value-R@5 falls from 0.9 on one filing to 0.10 on the merged five — entity
+scope is the same failure as L3, one level up ([SCALE.md](SCALE.md)).
+
 ## Results
 
 [RESULTS.md](RESULTS.md) is the single source of truth. Frozen configuration,

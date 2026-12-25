@@ -12,12 +12,15 @@ from finrag.real_eval import load_jsonl  # noqa: E402
 
 
 def main() -> int:
-    files = sorted(Path("annotations/corpus").glob("*_units.jsonl"))
-    files = [f for f in files if "bochk" not in f.name or True]
+    files = [f for f in sorted(Path("annotations/corpus").glob("*_units.jsonl"))
+             if f.name != "all_units.jsonl"]
+    extra = Path("annotations/corpus/units.jsonl")
+    if extra.exists():
+        files.append(extra)
     rows = []
     total_units = total_pages = total_rows = total_fig = 0
     for f in files:
-        name = f.name.replace("_units.jsonl", "")
+        name = "bohai_bank_annual_2024" if f.name == "units.jsonl" else f.name.replace("_units.jsonl", "")
         units = load_jsonl(f)
         pages = len({u["page"] for u in units})
         n_rows = sum(1 for u in units if u.get("source") == "docling-row")

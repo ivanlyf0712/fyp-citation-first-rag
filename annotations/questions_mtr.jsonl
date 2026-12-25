@@ -1,0 +1,3 @@
+{"doc": "mtr_annual_2024.pdf", "gold_value": -3458.0, "note": "auto-mapped p8", "qid": "N01", "question": "What was the bank's net profit?", "required_units": ["U:3084957dc3"]}
+{"doc": "mtr_annual_2024.pdf", "gold_value": 2.54, "note": "auto-mapped p9", "qid": "N10", "question": "What were the earnings per share?", "required_units": ["U:e6f297f726"]}
+{"doc": "mtr_annual_2024.pdf", "gold_value": 367499.0, "note": "auto-mapped p57", "qid": "N11", "question": "What were the total assets?", "required_units": ["U:21b169e845"]}
