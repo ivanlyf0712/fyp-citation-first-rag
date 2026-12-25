@@ -47,8 +47,8 @@ def main() -> int:
             text = " ".join((page.get_text() or "").split())
             if text:
                 docs.append(Document(text=text, metadata={"page": page_no}))
-    print(f"{len(docs)} pages → SentenceSplitter(512, 64)")
-    splitter = SentenceSplitter(chunk_size=512, chunk_overlap=64)
+    print(f"{len(docs)} pages → LlamaIndex default SentenceSplitter")
+    splitter = SentenceSplitter()          # LlamaIndex defaults: 1024 tokens / 200 overlap
     index = VectorStoreIndex.from_documents(docs, embed_model=embed, transformations=[splitter],
                                             show_progress=False)
     retriever = index.as_retriever(similarity_top_k=5)
@@ -78,8 +78,8 @@ def main() -> int:
         return {"question": question, "outcome": outcome, "answer": text[:90]}
 
     lines = ["# Baseline — LlamaIndex default RAG", "",
-             f"{len(docs)} page documents, SentenceSplitter(512, 64), "
-             "`bge-small-en-v1.5` vector index, top-5.", ""]
+             f"{len(docs)} page documents, LlamaIndex default SentenceSplitter, "
+             "`bge-small-en-v1.5` vector index, top-5 (no reranker, no expansion).", ""]
     for name, path in SETS.items():
         questions = [(q["question"], q["gold_value"])
                      for q in load_jsonl(Path(path)) if q.get("gold_value")]
