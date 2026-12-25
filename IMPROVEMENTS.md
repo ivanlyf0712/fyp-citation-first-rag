@@ -17,6 +17,7 @@ concept is the mean of three).
 | model-free: reranker top-1 | 0.07 | 0.00 | 0.20 | worse |
 | model-free: BM25 top-1 row | 0.00 | 0.05 | 0.00 | worse |
 | retrieval: expansion + rerank | value-R@5 0.20 → 0.80 | — | — | works (before answering) |
+| learned selector: logistic regression on 5 features, trained on 31 questions | 0.43 | 0.05 | 0.30 | too little data; LLM far ahead |
 
 ## Why accuracy stalls
 
