@@ -57,6 +57,15 @@ bank's row. Entity scope at the document level is the same failure as L3 one
 scale up ([SCALE.md](../../SCALE.md)). It adds a further obligation class —
 *entity* — to the contract.
 
+## A correction on model choice (26 Dec)
+
+The earlier `deepseek-reasoner` paraphrase gain (0.76) was measured with the
+700-token cap, which leaves reasoning models with empty visible content part of
+the time. With the cap raised to 4,000: concept 0.64, paraphrase A 0.58,
+paraphrase B 0.50 — no better than `deepseek-chat` (0.86 / 0.67 / 0.60), and more
+rejections. **Changing the selection model is not an accuracy lever.** Records:
+[IMPROVEMENTS.md](../../IMPROVEMENTS.md).
+
 ## Experiments that would make it a paper
 
 1. **Expand to 120–150 paired cases across three filings** (Bohai, BOC HK and a

@@ -44,6 +44,10 @@ class DeepSeekClient:
             raise RuntimeError(
                 "DEEPSEEK_API_KEY is not set. Export it, or pass a StubClient for "
                 "an offline run.")
+        # reasoning models spend hidden tokens before the answer; the 700 cap
+        # that serves chat models returns empty content for them
+        if "reasoner" in self.model and self.max_tokens < 4000:
+            self.max_tokens = 4000
 
     def complete(self, messages: list[dict]) -> tuple[str, dict]:
         payload = {"model": self.model, "messages": messages,

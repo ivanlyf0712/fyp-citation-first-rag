@@ -7,7 +7,7 @@ concept is the mean of three).
 | attempt | concept | para A | para B | verdict |
 |---|---|---|---|---|
 | baseline | 0.86 | 0.67 | 0.60 | reference |
-| **stronger model for selection** (`deepseek-reasoner`) | 0.71 | **0.76** | **0.70** | **works on paraphrases, costs concept** |
+| **stronger model for selection** (`deepseek-reasoner`, 700-token cap — truncation artefact) | 0.71 | 0.76 | 0.70 | later rerun with proper 4000-token cap: **0.64 / 0.58 / 0.50** — no gain |
 | self-consistency: 3 samples, temperature 0.7, keep ≥2 agreeing | 12/14 | 13/19 | — | no gain; coverage 0.95, accuracy-when-shown 0.72 |
 | few-shot: 3 nearest annotated questions → their answering rows | — | 0.63 | 0.60 | no gain; more rejections (4 and 3) |
 | label choice then code reads the value | 8/14 | 5/19 | 3/10 | failed — candidate labels missing or wrong |
@@ -20,6 +20,9 @@ concept is the mean of three).
 | learned selector: logistic regression on 5 features, trained on 31 questions | 0.43 | 0.05 | 0.30 | too little data; LLM far ahead |
 | fine-tuned reranker: 180 pairs, 2 epochs, bge-reranker-base | — | 0.00 | 0.20 | base reranker 0.00 / 0.10 — no signal from 45 questions |
 | paraphrase → line-item dictionary (18 new mappings) | — | 0.63 | — | no gain; extra variants crowd the 5-slot expansion |
+
+| selection-only reasoner: top-8 rows listed, reasoner picks by index | 0.36 | 0.26 | 0.30 | worse than the agent with tools |
+| entity obligation: document filter on the merged corpus | 1.00 doc-precision; value-R@5 0.00 → 0.58 (BM25) | — | — | **necessary** at scale; company name in text does not work, a metadata filter does |
 
 ## Why accuracy stalls
 

@@ -2,6 +2,7 @@
 """Parse every PDF in samples/extra that has no unit file yet (resume-safe)."""
 from __future__ import annotations
 
+import argparse
 import subprocess
 import sys
 import time
@@ -15,8 +16,12 @@ PYTHON = sys.executable
 
 
 def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--shard", default="0/1")
+    args = ap.parse_args()
+    shard, total = (int(x) for x in args.shard.split("/"))
     OUT.mkdir(parents=True, exist_ok=True)
-    pdfs = sorted(EXTRA.glob("*.pdf"))
+    pdfs = sorted(EXTRA.glob("*.pdf"))[shard::total]
     for i, pdf in enumerate(pdfs, start=1):
         dest = OUT / f"{pdf.stem}_units.jsonl"
         if dest.exists() and dest.stat().st_size > 0:
