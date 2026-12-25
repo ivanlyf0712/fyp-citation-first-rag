@@ -151,6 +151,7 @@ class Tools:
     _headers: dict = field(init=False, default_factory=dict)
     _blocks: dict = field(init=False, default_factory=dict)
     _graph: Any | None = field(init=False, default=None)
+    _kg: Any | None = field(init=False, default=None)
     _block_list: list = field(init=False, default_factory=list)
 
     def __post_init__(self) -> None:
@@ -162,8 +163,10 @@ class Tools:
         index.finalize()
         self._bm25 = index
         from .graph import UnitGraph
+        from .kg import KnowledgeGraph
         from .tables import table_blocks
         self._graph = UnitGraph.build(self.units)
+        self._kg = KnowledgeGraph.build(self.units)
         self._block_list = table_blocks(self.units)
         for number, block in enumerate(self._block_list):
             for unit in block:
@@ -385,7 +388,8 @@ def column_failures(question: str, cited: list, numbers: list[float],
 
 
 def verify_answer(answer: str, citations: list[str], units: dict,
-                  headers: dict | None = None, question: str = "") -> dict:
+                  headers: dict | None = None, question: str = "",
+                  graph=None) -> dict:
     """Is this sentence supported by the units it cites?"""
     failures: list[str] = []
     cited = [units[c] for c in citations if c in units]
@@ -420,6 +424,9 @@ def verify_answer(answer: str, citations: list[str], units: dict,
         failures.append(f"numbers not in cited quotes: {unsupported}")
 
     bad_column = False
+    if graph is not None:
+        failures.extend(graph.scope_problems(question or "", citations))
+
     segment_users = [u for u in cited
                      if any(h in getattr(u, "section", "").lower()
                             for h in SEGMENT_HINTS)]
@@ -488,7 +495,8 @@ def run(question: str, client, tools: Tools, max_calls: int = MAX_TOOL_CALLS,
         citations = [str(c) for c in turn.get("citations", []) or []]
 
     verification = verify_answer(answer, citations, tools._by_id,
-                                 headers=tools._headers, question=question)
+                                 headers=tools._headers, question=question,
+                                 graph=getattr(tools, "_kg", None))
     # The draft is what the model said; `answer` is what the user is allowed to
     # see. With enforcement off they are the same, which is exactly the condition
     # the project measures against.
