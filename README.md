@@ -144,7 +144,8 @@ A page-image baseline (CLIP over rendered pages, top-3) scores 3/14 and 4/19 —
 generic image retrieval cannot read dense financial text, though a document-image
 model would do better ([BASELINE_PAGE.md](BASELINE_PAGE.md)).
 A mainstream open-source framework baseline (LlamaIndex 0.14.26, default RAG)
-scores 9/14 and 11/19 ([BASELINE_LLAMAINDEX.md](BASELINE_LLAMAINDEX.md)).
+scores 9/14 and 11/19; its citation-aware engine 10/14 and 12/19 — close to ours
+([BASELINES.md](BASELINES.md)).
 An LLM judge agrees with the deterministic scorer 0.93–0.95 (kappa 0.81–0.87) and
 finds every answer faithful to its citations ([JUDGE.md](JUDGE.md)).
 | second English filing (BOC HK, 10) | **0.60** | 4 |
