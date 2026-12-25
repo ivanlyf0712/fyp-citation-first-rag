@@ -7,7 +7,7 @@ concept is the mean of three).
 | attempt | concept | para A | para B | verdict |
 |---|---|---|---|---|
 | baseline | 0.86 | 0.67 | 0.60 | reference |
-| **stronger model for selection** (`deepseek-reasoner`) | — | **0.76** | — | **works** |
+| **stronger model for selection** (`deepseek-reasoner`) | 0.71 | **0.76** | **0.70** | **works on paraphrases, costs concept** |
 | self-consistency: 3 samples, temperature 0.7, keep ≥2 agreeing | 12/14 | 13/19 | — | no gain; coverage 0.95, accuracy-when-shown 0.72 |
 | few-shot: 3 nearest annotated questions → their answering rows | — | 0.63 | 0.60 | no gain; more rejections (4 and 3) |
 | label choice then code reads the value | 8/14 | 5/19 | 3/10 | failed — candidate labels missing or wrong |
@@ -18,6 +18,7 @@ concept is the mean of three).
 | model-free: BM25 top-1 row | 0.00 | 0.05 | 0.00 | worse |
 | retrieval: expansion + rerank | value-R@5 0.20 → 0.80 | — | — | works (before answering) |
 | learned selector: logistic regression on 5 features, trained on 31 questions | 0.43 | 0.05 | 0.30 | too little data; LLM far ahead |
+| fine-tuned reranker: 180 pairs, 2 epochs, bge-reranker-base | — | 0.00 | 0.20 | base reranker 0.00 / 0.10 — no signal from 45 questions |
 
 ## Why accuracy stalls
 

@@ -14,6 +14,7 @@ from finrag.real_eval import load_jsonl  # noqa: E402
 def main() -> int:
     files = [f for f in sorted(Path("annotations/corpus").glob("*_units.jsonl"))
              if f.name != "all_units.jsonl"]
+    files += sorted(Path("annotations/corpus/extra").glob("*_units.jsonl"))
     extra = Path("annotations/corpus/units.jsonl")
     if extra.exists():
         files.append(extra)

@@ -24,7 +24,11 @@ FILES = [
 
 def main() -> int:
     out, rows = [], []
-    for doc, path in FILES:
+    # extras downloaded in bulk: annotations/corpus/extra/*_units.jsonl
+    files = list(FILES)
+    for extra in sorted(Path("annotations/corpus/extra").glob("*_units.jsonl")):
+        files.append((extra.stem.replace("_units", "") + ".pdf", str(extra)))
+    for doc, path in files:
         p = Path(path)
         if not p.exists():
             print("missing:", path)

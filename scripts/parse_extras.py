@@ -24,10 +24,17 @@ def main() -> int:
         with pymupdf.open(pdf) as doc:
             pages = doc.page_count
         t0 = time.time()
-        result = subprocess.run(
-            [PYTHON, "-u", "scripts/build_unit_corpus.py", "--pdf", str(pdf),
-             "--out", str(dest), "--to", str(min(pages, 400))],
-            capture_output=True, text=True)
+        if dest.with_suffix(".timeout").exists():
+            continue
+        try:
+            result = subprocess.run(
+                [PYTHON, "-u", "scripts/build_unit_corpus.py", "--pdf", str(pdf),
+                 "--out", str(dest), "--to", str(min(pages, 400))],
+                capture_output=True, text=True, timeout=600)
+        except subprocess.TimeoutExpired:
+            dest.with_suffix(".timeout").write_text("parse exceeded 600 s")
+            print(f"[{i}/{len(pdfs)}] {pdf.name}: TIMEOUT (>600 s), skipped", flush=True)
+            continue
         units = sum(1 for _ in dest.open()) if dest.exists() else 0
         print(f"[{i}/{len(pdfs)}] {pdf.name}: {pages} pp → {units} units "
               f"in {time.time()-t0:.0f}s" +
