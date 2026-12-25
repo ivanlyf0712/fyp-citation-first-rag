@@ -55,6 +55,8 @@ def main() -> int:
                     help="questions run concurrently; independent by construction")
     ap.add_argument("--sections", action="store_true",
                     help="attach page-heading context to every unit")
+    ap.add_argument("--sufficiency", action="store_true",
+                    help="level 4: check the cited evidence covers the question's obligations")
     ap.add_argument("--rerank", action="store_true",
                     help="give the expansion tool a cross-encoder reranker")
     ap.add_argument("--semantic", action="store_true",
@@ -86,7 +88,8 @@ def main() -> int:
     if args.rerank:
         from sentence_transformers import CrossEncoder
         reranker = CrossEncoder("BAAI/bge-reranker-base")
-    tools = Tools(units, vector_index=vector_index, reranker=reranker)
+    tools = Tools(units, vector_index=vector_index, reranker=reranker,
+                  sufficiency=args.sufficiency)
 
     def ask_one(q: dict) -> dict:
         if args.stub:

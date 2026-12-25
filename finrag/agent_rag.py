@@ -146,6 +146,7 @@ class Tools:
     vector_index: Any | None = None
     expander: Any | None = None
     reranker: Any | None = None
+    sufficiency: bool = False
     _by_id: dict = field(init=False, default_factory=dict)
     _bm25: Bm25Index | None = field(init=False, default=None)
     _headers: dict = field(init=False, default_factory=dict)
@@ -389,7 +390,7 @@ def column_failures(question: str, cited: list, numbers: list[float],
 
 def verify_answer(answer: str, citations: list[str], units: dict,
                   headers: dict | None = None, question: str = "",
-                  graph=None) -> dict:
+                  graph=None, sufficiency: bool = False) -> dict:
     """Is this sentence supported by the units it cites?"""
     failures: list[str] = []
     cited = [units[c] for c in citations if c in units]
@@ -427,6 +428,12 @@ def verify_answer(answer: str, citations: list[str], units: dict,
     if graph is not None:
         failures.extend(graph.scope_problems(question or "", citations))
 
+    if sufficiency and citations:
+        from .obligations import sufficiency_problems
+        failures.extend(sufficiency_problems(
+            question or "", [units[c] for c in citations if c in units],
+            headers or {}, numbers=numbers))
+
     segment_users = [u for u in cited
                      if any(h in getattr(u, "section", "").lower()
                             for h in SEGMENT_HINTS)]
@@ -442,7 +449,7 @@ def verify_answer(answer: str, citations: list[str], units: dict,
             failures.extend(column)
             bad_column = True
 
-    ok = not unsupported and not missing and not bad_column
+    ok = not failures          # any failed check rejects, L3 and L4 included
     return {"status": "accepted" if ok else "rejected",
             "accepted": ok, "failures": failures, "numbers": numbers}
 
@@ -496,7 +503,8 @@ def run(question: str, client, tools: Tools, max_calls: int = MAX_TOOL_CALLS,
 
     verification = verify_answer(answer, citations, tools._by_id,
                                  headers=tools._headers, question=question,
-                                 graph=getattr(tools, "_kg", None))
+                                 graph=getattr(tools, "_kg", None),
+                                 sufficiency=getattr(tools, "sufficiency", False))
     # The draft is what the model said; `answer` is what the user is allowed to
     # see. With enforcement off they are the same, which is exactly the condition
     # the project measures against.
