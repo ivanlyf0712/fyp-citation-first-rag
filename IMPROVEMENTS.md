@@ -1,0 +1,55 @@
+# Accuracy — what was tried, and what it did
+
+Bohai, three question sets: concept (14), paraphrase A (19), paraphrase B (10).
+Baseline for comparison: **0.86 / 0.67 / 0.60** (citation-first, one run each;
+concept is the mean of three).
+
+| attempt | concept | para A | para B | verdict |
+|---|---|---|---|---|
+| baseline | 0.86 | 0.67 | 0.60 | reference |
+| **stronger model for selection** (`deepseek-reasoner`) | — | **0.76** | — | **works** |
+| self-consistency: 3 samples, temperature 0.7, keep ≥2 agreeing | 12/14 | 13/19 | — | no gain; coverage 0.95, accuracy-when-shown 0.72 |
+| few-shot: 3 nearest annotated questions → their answering rows | — | 0.63 | 0.60 | no gain; more rejections (4 and 3) |
+| label choice then code reads the value | 8/14 | 5/19 | 3/10 | failed — candidate labels missing or wrong |
+| table-level context (whole statement) | 0.54… | — | — | worse than row-level |
+| graph promotion (note twins into pool) | 11/9 vs 12.7 | — | — | worse |
+| model-free: label embedding top-1 | 0.43 | 0.26 | 0.50 | far below the agent — the model is doing real work |
+| model-free: reranker top-1 | 0.07 | 0.00 | 0.20 | worse |
+| model-free: BM25 top-1 row | 0.00 | 0.05 | 0.00 | worse |
+| retrieval: expansion + rerank | value-R@5 0.20 → 0.80 | — | — | works (before answering) |
+
+## Why accuracy stalls
+
+1. **Selection, not retrieval.** The right figure is in the top 5 for 80–90% of
+   questions; the model quotes a neighbour. No deterministic selector we tried
+   beats it; a stronger model lifts paraphrases by 9 points.
+2. **Question ambiguity.** Three of ten paraphrases allow two answers; nine
+   label-derived "compare with 2023" questions carry 2024 gold. Audited in
+   [AUDIT.md](AUDIT.md).
+3. **Resolution.** 14–19 questions per set: one question is 5–7 points.
+4. **Table structure.** Merged headers, dropped cells, and a 1024-step decode
+   limit on large tables. Every deterministic check inherits this floor.
+5. **`checked` checks reject correct answers too.** L3/L4 trade wrong answers for
+   refusals: L4 costs 9/65 sufficient answers.
+
+## If the base model is the problem, the remaining levers
+
+- **Selection-only model use** (already measured): reasoner for picking the row,
+  chat for prose — 0.67 → 0.76, cost ~3×.
+- **Fine-tune a reranker** on the annotated question→row pairs (~150 positives,
+  hard negatives from same-label twins). Not tried yet; cheap on M4.
+- **Canonical metric dictionary** per document: map question phrases to the
+  document's line-item labels (we did this partially: "gross loans", "impairment
+  losses" synonyms lifted two cases).
+- **Answer from a validated cell** (year + scope + obligation), not from a model
+  transcription — makes the model choose a *reference*, not a *number*.
+- **Entity obligation** for cross-document questions: without the company name
+  retrieval returns another bank's row at 5× scale (value-R@5 0.06, [SCALE.md](SCALE.md)).
+- **Blind question set** (30, second annotator) — the only way to know whether
+  these numbers survive a new author.
+
+## Barrier that is not an accuracy barrier
+
+The bottleneck for *defensible* accuracy is the test set, not the model. A
+30-question blind set and an entity-scoped merged-corpus evaluation would tell us
+more than any further prompt tweak.

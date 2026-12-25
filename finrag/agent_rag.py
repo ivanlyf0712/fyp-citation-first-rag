@@ -473,10 +473,16 @@ def verify_answer(answer: str, citations: list[str], units: dict,
 # the loop
 # --------------------------------------------------------------------------
 def run(question: str, client, tools: Tools, max_calls: int = MAX_TOOL_CALLS,
-        enforce: bool = True) -> dict:
+        enforce: bool = True, examples: list[dict] | None = None) -> dict:
     if tools.expander is None:
         tools.expander = lambda q: expand_query(client, q)
-    messages = [{"role": "system", "content": SYSTEM_PROMPT},
+    system = SYSTEM_PROMPT
+    if examples:
+        block = ["", "Examples of similar questions and the row that answered them:"]
+        for ex in examples:
+            block.append(f"Q: {ex['question']}\nRow: {ex['row']}")
+        system = SYSTEM_PROMPT + "\n" + "\n".join(block)
+    messages = [{"role": "system", "content": system},
                 {"role": "user", "content": question}]
     trace: list[dict] = []
     answer, citations = "", []

@@ -39,12 +39,20 @@ def main() -> int:
     ap.add_argument("--to", dest="end", type=int, default=277)
     ap.add_argument("--out", default=str(OUT))
     ap.add_argument("--pdf", default=str(PDF))
+    ap.add_argument("--ocr", action="store_true",
+                    help="run OCR (slow); off by default because filings have a text layer")
     args = ap.parse_args()
 
-    from docling.document_converter import DocumentConverter
+    from docling.datamodel.base_models import InputFormat
+    from docling.datamodel.pipeline_options import PdfPipelineOptions
+    from docling.document_converter import DocumentConverter, PdfFormatOption
 
     pdf_path = Path(args.pdf)
-    converter = DocumentConverter()
+    pipeline = PdfPipelineOptions()
+    pipeline.do_ocr = args.ocr
+    pipeline.do_table_structure = True
+    converter = DocumentConverter(
+        format_options={InputFormat.PDF: PdfFormatOption(pipeline_options=pipeline)})
     out_path = Path(args.out)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     started = time.time()
