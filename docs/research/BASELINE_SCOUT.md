@@ -3,6 +3,7 @@
 **Date:** 2026-12-26  
 **Scope:** three PDFs in [`samples/`](/Users/ivanlee/Documents/FYP/6-Code/samples): Bohai Bank 2024, BOC HK 2024, Tencent 2025.  
 **Status:** scouting only for this agent. I installed nothing and changed no project code.
+
 **A parallel job changed the tree during the scan; see "Current state" below.** Dependency resolutions below are `uv pip install --dry-run` results from before that job.
 
 ## Recommendation
@@ -62,6 +63,11 @@ those files.
   numbers, or the optional citation engine.
 - `finrag/agent_rag.py` was edited at 00:46:40, after `BASELINE_LLAMAINDEX.md` was
   written; rerun before quoting the baseline numbers.
+
+The 8/14 versus the chunk baseline's 12/14 should not be read as LlamaIndex being a
+worse system: the parallel run has no BM25, no reranker, a different chunk size, and
+the same short answer prompt as the chunk baseline. It is an external naive-RAG
+reference, not a matched-budget contest.
 
 Two labels matter. The existing implementation is **not** unmodified default
 chunking (512/64 versus LlamaIndex's default 1024/200), and it uses LlamaIndex for
@@ -572,5 +578,7 @@ rather than spending the timebox on it.
   [FinMRAGBench](https://github.com/sqyangit/FinMRAGBench).
 
 Star counts and package versions in this report were checked on 26 Dec 2026. The
-only result quoted is the parallel job's 8/14 and 8/19 Bohai baseline; the
-extensions in this plan still need to be run.
+only new result quoted is the parallel job's 8/14 and 8/19 Bohai baseline; the
+12/14 comparison comes from the existing
+[`BASELINE_CHUNK.md`](/Users/ivanlee/Documents/FYP/6-Code/BASELINE_CHUNK.md), and
+the extensions in this plan still need to be run.

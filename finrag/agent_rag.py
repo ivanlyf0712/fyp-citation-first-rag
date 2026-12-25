@@ -40,6 +40,7 @@ To use a tool (prefer search_expanded — it rewrites the question and reranks):
 {"tool": "find_row", "label": "gross loans and advances to customers"}
 {"tool": "read_table", "unit_id": "U:abc123"}
 {"tool": "related_rows", "unit_id": "U:abc123"}
+{"tool": "unit_scope", "unit_id": "U:abc123"}
 
 To answer:
 {"answer": "The Group's net profit was RMB5,255,815 thousand in 2024.",
@@ -54,6 +55,8 @@ Rules:
 - Units beginning "[chart]" are extracted from an image by a vision model. Their
   values are written "panel: label value"; use them when the question asks for a
   share or percentage shown in a chart.
+- If a question asks about the Group, the Bank or a total, call unit_scope on a
+  row to see which statement it belongs to before citing it.
 - A single row cannot be judged. If a row looks right, call read_table on it to
   see the whole statement, then answer from the row that matches the question.
 - If a search returns nothing useful, try search_expanded, which rewrites the
@@ -253,6 +256,16 @@ class Tools:
         return [unit_view(unit, self._headers.get((unit.doc, unit.page), ""))
                 for _score, unit in scored[:k]]
 
+    def unit_scope(self, unit_id: str) -> dict:
+        """Where a unit sits: statement family, note topic, section."""
+        if self._kg is None:
+            return {"error": "graph unavailable"}
+        scope = self._kg.scope_of(unit_id)
+        unit = self._kg.unit(unit_id)
+        return {"unit_id": unit_id, **scope,
+                "statement_kind": unit.get("statement_kind", ""),
+                "page": unit.get("page")}
+
     def related_rows(self, unit_id: str, limit: int = 8) -> list[dict]:
         """Rows linked to this one: same label elsewhere, then the same table."""
         if self._graph is None:
@@ -288,6 +301,8 @@ class Tools:
         if name == "search_semantic":
             return {"units": self.search_semantic(str(args.get("query", "")),
                                                   int(args.get("k", 5)))}
+        if name == "unit_scope":
+            return {"scope": self.unit_scope(str(args.get("unit_id", "")))}
         if name == "related_rows":
             return {"units": self.related_rows(str(args.get("unit_id", "")))}
         if name == "read_table":
