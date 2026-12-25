@@ -2,7 +2,8 @@
 
 **Date:** 2026-12-26  
 **Scope:** three PDFs in [`samples/`](/Users/ivanlee/Documents/FYP/6-Code/samples): Bohai Bank 2024, BOC HK 2024, Tencent 2025.  
-**Status:** research only. No packages were installed and no project code was changed. Dependency resolutions below are `uv pip install --dry-run` results.
+**Status:** scouting only for this agent. I installed nothing and changed no project code.
+**A parallel job changed the tree during the scan; see "Current state" below.** Dependency resolutions below are `uv pip install --dry-run` results from before that job.
 
 ## Recommendation
 
@@ -13,6 +14,8 @@ retrieval, `deepseek-chat` at temperature 0, local `bge-small-en-v1.5` for Engli
 Read each PDF page with the existing PyMuPDF text layer and record page metadata.
 The LLM, embedder and top-5 budget are deliberately fixed to match the existing
 comparison; chunking, retrieval and the synthesis prompt are LlamaIndex defaults.
+An initial LlamaIndex implementation now exists in the tree (see Current state);
+keep it and extend it rather than rebuilding from scratch.
 
 This is deliberately the standard, untuned "naïve RAG" point. It is not expected to
 beat the citation-first pipeline; it provides the recognised external implementation
@@ -37,24 +40,56 @@ Microsoft GraphRAG (maintenance mode, Python <3.14, costly indexing),
 FinQA/TAT-QA (oracle table-plus-text task, not end-to-end document QA), and the
 2026 PageIndex project (promising, but Alpha and an unverified DeepSeek route).
 
+## Current state at the end of the scan
+
+While this report was being written, a **parallel job** installed LlamaIndex and
+created a baseline in the working tree. This agent installed nothing and did not edit
+those files.
+
+- New: [`scripts/baseline_llamaindex.py`](/Users/ivanlee/Documents/FYP/6-Code/scripts/baseline_llamaindex.py)
+  (00:45) and [`BASELINE_LLAMAINDEX.md`](/Users/ivanlee/Documents/FYP/6-Code/BASELINE_LLAMAINDEX.md)
+  (00:46).
+- Installed by the parallel job (observed at 00:47): `llama-index-core 0.14.26`,
+  `llama-index-embeddings-huggingface 0.9.0`, `llama-index-llms-openai 0.9.1` and
+  `openai 3.76.1`. `llama-index-llms-deepseek` is still absent; pandas remains
+  3.1.1.
+- Recorded Bohai results: **8/14 concept, 8/19 paraphrase**, with one declined in
+  each set.
+- Configuration: 277 page documents, `SentenceSplitter(512, 64)`, bge-small,
+  top-5, **the same short prompt and direct DeepSeek HTTP call as the chunk
+  baseline**.
+- It does not yet cover BOC HK, Tencent, the evidence-removed probe, unsupported
+  numbers, or the optional citation engine.
+- `finrag/agent_rag.py` was edited at 00:46:40, after `BASELINE_LLAMAINDEX.md` was
+  written; rerun before quoting the baseline numbers.
+
+Two labels matter. The existing implementation is **not** unmodified default
+chunking (512/64 versus LlamaIndex's default 1024/200), and it uses LlamaIndex for
+indexing/retrieval but not its response synthesizer. It is better described as
+"LlamaIndex retrieval with the shared chunk-baseline prompt", not "LlamaIndex
+default RAG". If the thesis needs the latter label, rerun with the library defaults;
+if it needs a controlled external retrieval baseline, the current configuration is
+defensible and should be described precisely.
+
 ## Environment evidence
 
 | Check | Result |
 |---|---|
 | Hardware | Apple M4, 16 GB RAM, 52 GiB free at scan |
-| Project Python | `.venv314` = Python 3.14.4; has torch 2.15.0, sentence-transformers 6.2.0, transformers 5.22.2, pymupdf 2.1, pypdf 6.21.4, pandas 3.1.1; lacks `openai`, LlamaIndex and Haystack |
+| Project Python | `.venv314` = Python 3.14.4; has torch 2.15.0, sentence-transformers 6.2.0, transformers 5.22.2, pymupdf 2.1, pypdf 6.21.4, pandas 3.1.1. At scan start it lacked `openai`, LlamaIndex and Haystack; the parallel job then installed LlamaIndex core/embeddings and `openai`. Haystack and `llama-index-llms-deepseek` remain absent. |
 | Cached models | `BAAI/bge-small-en-v1.5` (133 MB weights), `BAAI/bge-m3` (4.3 GB cache), `BAAI/bge-reranker-base` (1.1 GB cache) |
 | Offline check | bge-small loaded with `HF_HUB_OFFLINE=1`, `TRANSFORMERS_OFFLINE=1` and `local_files_only=True`; 384-d vector produced. No new model download needed. |
 | Docker | CLI exists at `/usr/local/bin/docker`, but the daemon is not running |
-| Existing baselines | custom chunk RAG, verification-off agent, CLIP page retrieval ([`BASELINE_CHUNK.md`](/Users/ivanlee/Documents/FYP/6-Code/BASELINE_CHUNK.md), [`BASELINE_NO_CHECK.md`](/Users/ivanlee/Documents/FYP/6-Code/BASELINE_NO_CHECK.md), [`BASELINE_PAGE.md`](/Users/ivanlee/Documents/FYP/6-Code/BASELINE_PAGE.md)) |
+| Existing baselines | custom chunk RAG, verification-off agent, CLIP page retrieval, and now the parallel LlamaIndex retrieval baseline ([`BASELINE_CHUNK.md`](/Users/ivanlee/Documents/FYP/6-Code/BASELINE_CHUNK.md), [`BASELINE_NO_CHECK.md`](/Users/ivanlee/Documents/FYP/6-Code/BASELINE_NO_CHECK.md), [`BASELINE_PAGE.md`](/Users/ivanlee/Documents/FYP/6-Code/BASELINE_PAGE.md), [`BASELINE_LLAMAINDEX.md`](/Users/ivanlee/Documents/FYP/6-Code/BASELINE_LLAMAINDEX.md)) |
 | PDFs | Bohai 277 pp / 754,562 chars; BOC HK 313 pp / 699,781 chars; Tencent 282 pp / 193,138 chars — 872 pages, ~1.65 M chars |
 
 The HF cache path matters: LlamaIndex's `HuggingFaceEmbedding` defaults its
 `cache_folder` to LlamaIndex's own cache directory, not `~/.cache/huggingface/hub`.
 Pass the latter explicitly. This was tested directly with SentenceTransformers and
-works with all three cached models. The current LlamaIndex PDF reader is also
-PyMuPDF-based and emits one document per page, so our page loader is consistent with
-that behaviour without installing the reader package.
+the existing bge-small snapshot; bge-m3 and the reranker are in the same cache. The
+current LlamaIndex PDF reader is also PyMuPDF-based and emits one document per
+page, so our page loader is consistent with that behaviour without installing the
+reader package.
 
 ## Candidate shortlist
 
@@ -64,7 +99,7 @@ existing venv and no new model weights.
 
 | Candidate | What it is / evidence | Install path | What it would produce on our 3 PDFs | 2–4 h? | Offline likelihood |
 |---|---|---|---|---|---|
-| **LlamaIndex 0.14.26** | Open-source Python data/RAG framework; **53,383★**, MIT, active ([repo](https://github.com/run-llama/llama_index), [PyPI](https://pypi.org/project/llama-index-core/)). Has native DeepSeek and Hugging Face integrations, and a built-in `CitationQueryEngine`. | `pip` core + two integrations; dry-run adds 38 small packages, removes nothing. | One top-5 chunk-RAG index per PDF; 58–109 answers plus source-node pages; optional inline `[n]` citations; no verification / withholding. | **Yes, ~2.5–3.5 h** | **High** — cached embedders, no Docker, only DeepSeek API at runtime |
+| **LlamaIndex 0.14.26** | Open-source Python data/RAG framework; **53,383★**, MIT, active ([repo](https://github.com/run-llama/llama_index), [PyPI](https://pypi.org/project/llama-index-core/)). Has native DeepSeek and Hugging Face integrations, and a built-in `CitationQueryEngine`. | `pip` core + two integrations; dry-run adds 38 small packages, removes nothing. A parallel job has since installed core + embeddings and produced the first run. | One top-5 index per PDF; the existing Bohai run records 8/14 concept and 8/19 paraphrase (512/64 split, shared prompt); optional inline `[n]` citations; no verification. BOC HK/Tencent still to run. | **Yes, already implemented once** | **High** — cached embedders, no Docker, only DeepSeek API at runtime |
 | **Haystack 3.6.0** | Deepset's modular RAG/orchestration framework; **27,328★**, Apache-2.0, active ([repo](https://github.com/deepset-ai/haystack), [PyPI](https://pypi.org/project/haystack-ai/)). | `pip` `haystack-ai` + `sentence-transformers-haystack`; dry-run adds 11 packages, removes nothing. | Explicit component pipeline (PDF → chunk → embed → retrieve → generate); page metadata and answers; no built-in citation engine, no verification. | **Yes, ~2–3 h** | **High** |
 | **PageIndex 0.8.13** | Recent vectorless, reasoning-based RAG by VectifyAI; **41,428★**, MIT, active ([repo](https://github.com/VectifyAI/PageIndex)). Builds a hierarchical tree and has an LLM search it. Local mode supports text PDFs with page-level citations. | `pip install pageindex` (pypdfium2, LiteLLM, openai-agents, MCP, etc.); no local embedding model needed. | Per-document tree index + page search answers with page citations. Closer in spirit to citation-first retrieval, but not a numeric-checked system. | Borderline, 3–6 h | Medium–high; LLM calls for tree summary/search; DeepSeek via LiteLLM needs a probe |
 
@@ -144,6 +179,14 @@ the reader package).
 
 ## Recommended baseline — exact plan
 
+The core retrieval half of this plan has effectively been run in parallel: see
+[`BASELINE_LLAMAINDEX.md`](/Users/ivanlee/Documents/FYP/6-Code/BASELINE_LLAMAINDEX.md).
+That implementation uses LlamaIndex indexing/retrieval plus the shared short prompt,
+not the native LLM or citation engine. The material below is the from-scratch
+full-framework configuration and the extension path for the parts still missing
+(other filings, removal probe, citations). Do not overwrite the existing script
+without checking with the lead.
+
 ### Controlled configuration
 
 - **Corpus:** index each PDF separately; do not mix documents in one index.
@@ -191,6 +234,10 @@ path. Exclude both from this text-only baseline.
 ### Install and environment
 
 Run only when no other job is installing into `.venv314`.
+At the time of writing, `llama-index-core` and `llama-index-embeddings-huggingface`
+are already installed; the command below will only add what is missing (including
+the optional DeepSeek integration used by the reference sketch). Verify with a dry
+run first.
 
 ```bash
 cd /Users/ivanlee/Documents/FYP/6-Code
@@ -224,7 +271,11 @@ environment and all three integrations resolved successfully in the dry run.
 
 ### Code sketch
 
-Add as `scripts/baseline_llamaindex.py` (the file is a sketch, not yet present).
+The existing [`scripts/baseline_llamaindex.py`](/Users/ivanlee/Documents/FYP/6-Code/scripts/baseline_llamaindex.py)
+uses LlamaIndex for indexing/retrieval and a direct DeepSeek HTTP call for
+generation. The sketch below is a **reference full-framework variant** that adds the
+native DeepSeek LLM, `CitationQueryEngine` and the removal probe. Prefer extending
+the existing script unless the lead wants this variant.
 
 ```python
 #!/usr/bin/env python3
@@ -418,14 +469,18 @@ cd /Users/ivanlee/Documents/FYP/6-Code
   `annotations/corpus/units.jsonl` for Bohai and `annotations/corpus/bochk_units.jsonl`
   for BOC HK). Tencent has no `required_units`. Treat this as page-level recall only;
   it is not a replacement for the citation-first unit recall.
-- Write the final table to a new root-level `BASELINE_LLAMAINDEX.md` and keep the
-  JSONL records under `results/baseline_llamaindex/`. Do not overwrite the existing
-  baseline reports.
+- The parallel run already created a root-level `BASELINE_LLAMAINDEX.md`. Extend that
+  report (with the lead's agreement) and keep per-answer JSONL under
+  `results/baseline_llamaindex/`; do not overwrite the non-LlamaIndex baselines.
 - The optional citation arm's `[n]` markers are stripped before numeric scoring;
   record the source pages separately. It has citations but no verification, so do
   not describe it as a citation-first or verified system.
 
 ### Timebox
+
+From a clean start, this plan fits the 2–4 hour budget. The core LlamaIndex retrieval
+baseline is already in the tree, so the remaining work is the extension below rather
+than a rebuild.
 
 | Step | Estimate |
 |---|---:|
@@ -438,6 +493,18 @@ cd /Users/ivanlee/Documents/FYP/6-Code
 
 If the first hour is consumed by an install or API problem, switch to Haystack
 rather than spending the timebox on it.
+
+### What remains, in order
+
+1. Decide whether the existing 512/64 run is labelled "LlamaIndex retrieval with
+   the shared prompt" or rerun at LlamaIndex's defaults; do not call it default RAG
+   while the chunk size differs.
+2. Rerun the Bohai baseline after the `value_matches` edit so the recorded numbers
+   and the code agree.
+3. Add BOC HK (10 questions) and Tencent (15 questions, bge-m3).
+4. Add the 14-question evidence-removed probe and record unsupported-number counts.
+5. If time allows, run the optional `CitationQueryEngine` arm and/or the 1024/200
+   default-chunking arm.
 
 ### Main risks and mitigations
 
@@ -504,5 +571,6 @@ rather than spending the timebox on it.
 - Benchmarks: [FinRAGBench-V](https://arxiv.org/abs/2505.17471),
   [FinMRAGBench](https://github.com/sqyangit/FinMRAGBench).
 
-Star counts and package versions in this report were checked on 26 Dec 2026. No
-result is claimed here; the plan still needs to be run.
+Star counts and package versions in this report were checked on 26 Dec 2026. The
+only result quoted is the parallel job's 8/14 and 8/19 Bohai baseline; the
+extensions in this plan still need to be run.
