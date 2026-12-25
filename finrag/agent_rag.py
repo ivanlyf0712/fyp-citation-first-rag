@@ -537,8 +537,11 @@ def value_matches(claim: float, gold: float, rel: float = 1e-3) -> bool:
     without accepting a genuinely different figure.
     """
     g = abs(gold)
+    if g == 0:
+        return abs(claim) < 1e-9
     for factor in (1.0, 1e3, 1e6, 1e-3, 1e-6):
-        if abs(abs(claim) * factor - g) <= max(0.5, rel * g):
+        # relative only: a 0.5 absolute floor let 7,777,777 match 8.04 via 1e-6
+        if abs(abs(claim) * factor - g) <= rel * g:
             return True
     return False
 

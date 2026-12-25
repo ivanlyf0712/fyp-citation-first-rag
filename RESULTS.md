@@ -92,6 +92,28 @@ Indexing the header with each row was the difference: 0.20 → 0.73, because the
 year is a column heading and matched nothing before. The agent answers 7 of 15,
 with 4 wrong and 4 rejected. Detail in [TENCENT.md](TENCENT.md).
 
+## The verification ladder (controlled cases)
+
+Cases built from real Bohai rows; counts are accepted/total under each level
+([SUFFICIENCY_BENCH.md](SUFFICIENCY_BENCH.md)).
+
+| condition | L1 | +L2 | +L3 | +L4 |
+|---|---|---|---|---|
+| sufficient (true answer) | 65/65 | 65/65 | 65/65 | **56/65** |
+| fabricated number | 0/65 | 0/65 | 0/65 | 0/65 |
+| wrong year (real value, other column) | 20/20 | **0/20** | 0/20 | 0/20 |
+| wrong scope (real value, note/segment) | 14/25 | 14/25 | **0/25** | 0/25 |
+
+- L2 closes the wrong-year case; L3 closes the wrong-scope case; L1 closes fabrication.
+- **L4 costs 9 of 65 sufficient answers** (14% over-refusal) while adding no
+  extra rejection beyond L3 on this set — the price of the sufficiency contract,
+  and the number a risk–coverage curve should report.
+- **Nine label-derived questions are ambiguous**: "How did X compare with 2023?"
+  carries the 2024 value as gold. They are skipped in the benchmark and recorded.
+
+The ladder is the contribution in one table: each level closes one error class,
+and the last one now has a measured cost.
+
 ## Charts
 
 BOC's board-composition chart is read once by a vision model (32 values, all
@@ -110,6 +132,7 @@ reranker — only the unit and the checks differ ([BASELINE_CHUNK.md](BASELINE_C
 | paraphrases (19) | 9 correct, **10 wrong** | 12.7 correct, 4–6 wrong |
 | **evidence removed (14)** | **7 wrong, 4 declined** | **2 wrong, 12 refused** |
 | page-image retrieval, CLIP (14 / 19) | 3 / 4 correct | 12 / 12.7 correct |
+| LlamaIndex default RAG (14 / 19) | 8 / 8 correct | 12 / 12.7 correct |
 
 So the baseline is not a straw man: it matches on easy questions and beats
 nothing. The difference appears where it matters — paraphrase selection, and

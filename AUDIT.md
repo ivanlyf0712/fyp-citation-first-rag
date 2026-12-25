@@ -44,3 +44,15 @@ numbers from two adjacent rows, and the check accepted both because both are in
 the cited quotes. A label-alignment rule — prefer the number whose row label
 matches the question's metric — is the deterministic fix, and it is the same
 mechanism as the scope weighting.
+
+## Second audit — the label-derived set (26 December 2026)
+
+Nine of the 31 label-derived questions read "How did <metric> compare with 2023?"
+but were generated with the **2024** value as gold, because the generator took the
+first numeric column for every template. A 2023 comparison must answer from the
+2023 column; the gold is wrong for those nine.
+
+They are now flagged and skipped by the sufficiency benchmark, and they explain
+all nine L2 "false rejections" seen before the audit: the check was right, the
+label was wrong. Both the questions and the gold should be regenerated with the
+period taken from the template, not from the first column.

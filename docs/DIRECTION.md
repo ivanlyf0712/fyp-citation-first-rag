@@ -18,8 +18,8 @@ that question, not as an end in itself.
 |---|---|---|
 | **L1 · support** | every number in the answer appears in a cited quote (scale- and sign-tolerant) | built, measured |
 | **L2 · column** | the cited row holds that number in the year the question names | built, measured |
-| **L3 · scope** | the row belongs to the entity/scope the question asks about (Group vs note, Bank vs segment) | **in development** — the graph is the instrument |
-| **L4 · sufficiency** | the visible evidence is enough to answer at all | not yet built; needs a judge, affects auditability |
+| **L3 · scope** | the row belongs to the entity/scope the question asks about (Group vs note, Bank vs segment) | **built** — typed graph (7,048 nodes / 14,701 edges), closes 25/25 scope cases |
+| **L4 · sufficiency** | the visible evidence is enough to answer at all | **prototype** — obligation checks (period, operands, metric); costs 9/65 sufficient answers |
 
 ## What is measured today
 
@@ -35,16 +35,33 @@ that question, not as an end in itself.
   all weaker except on the easiest questions. LLM judge agrees 0.93–0.95
   (kappa 0.81–0.87).
 
-## The direction (per the progress report)
+## What changed since the progress report (26 December)
 
-1. **L3 scope check over headers, sections and entities** — compare a cited row's
-   section, entity and statement with what the question asks. A "Group total"
-   question may not be answered from a note or a segment row.
-2. **Blind set of 30 questions**, written with a second annotator, to test
-   whether accuracy depends on the author's own knowledge.
-3. **Chart reading at query time** (today figures are extracted once, at parse
-   time) and a **page-image retrieval arm**.
-4. Then final report and presentation (April 2027).
+- **L3 is built**: a typed knowledge graph (documents, statements, notes, tables,
+  units, metrics) with section families and note topics; a scope check rejects
+  segment/related-party evidence for questions that do not ask about it, and
+  statement-of-changes-in-equity rows for questions that are not about equity.
+- **L4 prototype**: obligation coverage (year column, two operands for a computed
+  ratio, metric naming). On 65 controlled questions it rejects 0 fabricated, all
+  wrong-year and wrong-scope cases; it costs 9/65 sufficient answers.
+- **External baselines**: LlamaIndex default RAG (8/14, 8/19), chunk RAG, CLIP
+  page-image, verification-off variant.
+- **Corpus**: parsed filings enlarged (see CORPUS.md).
+
+## The direction now (per the literature, Dec 2026)
+
+1. **Selling point: deterministic evidence-sufficiency contracts.** Parse a
+   question into obligations (metric, entity, period, unit, accounting scope,
+   operands) and admit an answer only when the cited set covers all of them.
+   L3 scope and L4 sufficiency are two classes; L1/L2 the base. The field measures
+   support at passage level or sufficiency with model autoraters; no one has a
+   post-hoc, deterministic, table-aware sufficiency gate.
+2. **Risk–coverage evaluation**: false acceptance by perturbation *and* false
+   rejection of sufficient answers, with retrieval fixed.
+3. **A paired perturbation benchmark** (same-number swaps, wrong year, wrong
+   scope, evidence removal) — our SUFFICIENCY_BENCH is a first version.
+4. Blind 30-question set with a second annotator; charts at query time only if
+   time remains (see [research/LITERATURE.md](research/LITERATURE.md)).
 
 ## Why the graph is now the instrument for L3
 

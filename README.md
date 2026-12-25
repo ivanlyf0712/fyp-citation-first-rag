@@ -128,6 +128,12 @@ three runs per set:
 | ten more, balance sheet (10) | **0.60** | 3–4 |
 | multi-hop ratios (5) | **1.00** | 0 |
 
+Verification is a **ladder**: L1 support (a number must be quoted), L2 year column,
+L3 scope (statement family / note topic, via a knowledge graph), L4 sufficiency
+(evidence obligations). On controlled cases each level closes one error class:
+fabrication 0/65 at L1, wrong year 0/20 at L2, wrong scope 0/25 at L3; L4 costs
+9 of 65 sufficient answers ([SUFFICIENCY_BENCH.md](SUFFICIENCY_BENCH.md)).
+
 Against a chunk-RAG baseline with no checks: equal on easy questions (12/14),
 better on paraphrases (12.7 vs 9), and with the evidence removed it answers
 wrongly 2 times where the baseline does so 7 ([BASELINE_CHUNK.md](BASELINE_CHUNK.md)).
@@ -137,6 +143,8 @@ insufficient-evidence case ([BASELINE_NO_CHECK.md](BASELINE_NO_CHECK.md)).
 A page-image baseline (CLIP over rendered pages, top-3) scores 3/14 and 4/19 —
 generic image retrieval cannot read dense financial text, though a document-image
 model would do better ([BASELINE_PAGE.md](BASELINE_PAGE.md)).
+A mainstream open-source framework baseline (LlamaIndex 0.14.26, default RAG)
+scores 8/14 and 8/19 ([BASELINE_LLAMAINDEX.md](BASELINE_LLAMAINDEX.md)).
 An LLM judge agrees with the deterministic scorer 0.93–0.95 (kappa 0.81–0.87) and
 finds every answer faithful to its citations ([JUDGE.md](JUDGE.md)).
 | second English filing (BOC HK, 10) | **0.60** | 4 |
