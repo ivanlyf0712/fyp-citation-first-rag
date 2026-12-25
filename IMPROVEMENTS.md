@@ -19,6 +19,7 @@ concept is the mean of three).
 | retrieval: expansion + rerank | value-R@5 0.20 → 0.80 | — | — | works (before answering) |
 | learned selector: logistic regression on 5 features, trained on 31 questions | 0.43 | 0.05 | 0.30 | too little data; LLM far ahead |
 | fine-tuned reranker: 180 pairs, 2 epochs, bge-reranker-base | — | 0.00 | 0.20 | base reranker 0.00 / 0.10 — no signal from 45 questions |
+| paraphrase → line-item dictionary (18 new mappings) | — | 0.63 | — | no gain; extra variants crowd the 5-slot expansion |
 
 ## Why accuracy stalls
 

@@ -87,6 +87,25 @@ FINANCE_SYNONYMS = {
     "deposit": "gross deposits from customers",
     "impairment": "impairment losses on assets",
     "charge": "impairment losses on assets",
+    # question phrasing -> the line item a filing actually uses
+    "cost to run": "operating expenses",
+    "core lending": "net interest income",
+    "non-lending": "net non-interest income",
+    "fee and other": "net non-interest income",
+    "set aside for loans": "impairment losses on assets",
+    "tax charge": "income tax expense",
+    "profit before the tax": "profit before taxation",
+    "profit before any tax": "profit before taxation",
+    "bottom line": "net profit",
+    "what did the bank actually make": "net profit",
+    "lending after paying for funding": "net interest income",
+    "income before costs": "operating income",
+    "fee income before costs": "fee and commission income",
+    "interest spread on loans": "net interest spread",
+    "workforce cost": "employee benefit expenses",
+    "lend out after provisions": "loans and advances to customers",
+    "keep with the bank": "gross deposits from customers",
+    "share of total assets was loans": "loans and advances to customers",
 }
 
 
