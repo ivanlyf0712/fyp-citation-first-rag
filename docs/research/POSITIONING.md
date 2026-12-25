@@ -49,6 +49,14 @@ are passage-level attribution.
 Sources: [SUFFICIENCY_BENCH.md](../../SUFFICIENCY_BENCH.md), [LADDER.md](../../LADDER.md).
 The graph behind scope has 7,048 nodes and 14,701 edges for the Bohai filing.
 
+## Evidence at scale
+
+Merging the five English filings (75,591 units) drops value-R@5 from ~0.9 to
+**0.06** for the same questions without a company name: retrieval returns another
+bank's row. Entity scope at the document level is the same failure as L3 one
+scale up ([SCALE.md](../../SCALE.md)). It adds a further obligation class —
+*entity* — to the contract.
+
 ## Experiments that would make it a paper
 
 1. **Expand to 120–150 paired cases across three filings** (Bohai, BOC HK and a
