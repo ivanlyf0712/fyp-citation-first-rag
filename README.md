@@ -117,25 +117,17 @@ Each step exists because of a measured failure:
 
 ## Corpus
 
-Eight annual reports, **2,313 pages and 102,691 units** (23,398 table rows,
-1,170 figure regions) — five English bank/transport filings, one Chinese
-telecoms, one Chinese exchange, one Chinese bank. Every page parsed without
-failure ([CORPUS.md](CORPUS.md)).
+**88 annual reports, 17,430 pages, 574,430 units** (115,754 table rows, 5,103
+figure regions) — banks, property, REITs, utilities, retail, expressways,
+shipping, telecoms, pharma and more, in English and Chinese. 80 HKEX filings
+were added in bulk and parsed with OCR off; six image-heavy filings timed out
+and are recorded as skipped. Every parsed page succeeded without failure
+([CORPUS.md](CORPUS.md)).
 
-| filing | pages | units |
-|---|---|---|
-| HSBC 2024 | 460 | 34,435 |
-| CMB 2024 | 317 | 13,944 |
-| MTR 2024 | 272 | 12,404 |
-| Tencent 2025 | 277 | 10,052 |
-| BOC HK 2024 | 310 | 9,819 |
-| HKEX 2024 | 237 | 9,397 |
-| CNOOC 2024 | 163 | 7,651 |
-| Bohai Bank 2024 | 277 | 4,989 |
-
-At this scale a question without a company name retrieves the wrong company's
-row: value-R@5 falls from 0.9 on one filing to 0.10 on the merged five — entity
-scope is the same failure as L3, one level up ([SCALE.md](SCALE.md)).
+On this scale, a question without a company name retrieves another company's
+row: value-R@5 falls from ~0.9 on one filing to 0.06 on five merged filings —
+entity scope is the same failure as L3, one level up ([SCALE.md](SCALE.md),
+[ENTITY_SCOPE.md](ENTITY_SCOPE.md)).
 
 ## Results
 

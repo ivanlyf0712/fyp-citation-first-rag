@@ -46,7 +46,7 @@ class DeepSeekClient:
                 "an offline run.")
         # reasoning models spend hidden tokens before the answer; the 700 cap
         # that serves chat models returns empty content for them
-        if "reasoner" in self.model and self.max_tokens < 4000:
+        if any(tag in self.model for tag in ("reasoner", "v4-pro")) and self.max_tokens < 4000:
             self.max_tokens = 4000
 
     def complete(self, messages: list[dict]) -> tuple[str, dict]:
