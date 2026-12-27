@@ -21,3 +21,6 @@ samples/*.pdf
 # the local venv (symlink or directory)
 .venv314
 .venv
+
+# local model checkpoints
+models/

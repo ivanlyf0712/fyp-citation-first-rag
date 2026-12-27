@@ -20,6 +20,8 @@ concept is the mean of three).
 | learned selector: logistic regression on 5 features, trained on 31 questions | 0.43 | 0.05 | 0.30 | too little data; LLM far ahead |
 | fine-tuned reranker: 180 pairs, 2 epochs, bge-reranker-base | — | 0.00 | 0.20 | base reranker 0.00 / 0.10 — no signal from 45 questions |
 | paraphrase → line-item dictionary (18 new mappings) | — | 0.63 | — | no gain; extra variants crowd the 5-slot expansion |
+| v4-pro vs chat, 15-question subset (cap raised) | — | — | — | 10 vs 11 correct — no gain, more rejections |
+| domain-adapted bge-small (1,788 generated Qs from 14 other filings), dense value-R@5 | 0.57→**0.79** | 0.26→0.26 | 0.70→0.50 | helps label-word questions, not paraphrases |
 
 | selection-only reasoner: top-8 rows listed, reasoner picks by index | 0.36 | 0.26 | 0.30 | worse than the agent with tools |
 | entity obligation: document filter on the merged corpus | 1.00 doc-precision; value-R@5 0.00 → 0.58 (BM25) | — | — | **necessary** at scale; company name in text does not work, a metadata filter does |

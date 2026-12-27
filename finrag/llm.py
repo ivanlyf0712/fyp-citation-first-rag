@@ -37,6 +37,8 @@ class DeepSeekClient:
     temperature: float = 0.0
     max_tokens: int = 700
     timeout: float = 60.0
+    base_url: str = field(default_factory=lambda: os.environ.get(
+        "DEEPSEEK_BASE_URL", "https://api.deepseek.com").rstrip("/"))
     calls: list[dict] = field(default_factory=list)
 
     def __post_init__(self) -> None:
@@ -58,7 +60,7 @@ class DeepSeekClient:
         for attempt in range(2):
             try:
                 started = time.perf_counter()
-                response = requests.post(DEEPSEEK_URL, headers=headers,
+                response = requests.post(f"{self.base_url}/chat/completions", headers=headers,
                                          json=payload, timeout=self.timeout)
                 if response.status_code >= 500:
                     raise RuntimeError(f"server error {response.status_code}")
