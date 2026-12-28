@@ -10,6 +10,7 @@ may I answer from" to "may I say this sentence at all".
 from __future__ import annotations
 
 import json
+import os
 import re
 from dataclasses import dataclass, field
 from typing import Any
@@ -152,7 +153,10 @@ def expand_query(client, question: str) -> list[str]:
             [{"role": "user", "content": EXPAND_PROMPT.format(question=question)}])
         turn = parse_turn(text) or {}
         variants = [str(v).strip() for v in turn.get("queries", []) if str(v).strip()]
-        for key in ("hyde", "label"):
+        mode = os.environ.get("EXPANSION_MODE", "none")
+        keys = {"multi": ("hyde", "label"), "label": ("label",),
+                "hyde": ("hyde",), "none": ()}.get(mode, ("hyde", "label"))
+        for key in keys:
             value = str(turn.get(key, "") or "").strip()
             if value:
                 variants.append(value)
