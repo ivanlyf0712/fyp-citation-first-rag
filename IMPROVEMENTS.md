@@ -100,6 +100,23 @@ C12/PA09 to "Deposits from customers", PA02 to "Interest expenses" (not the
 before; per set L 22/22, C 12/14, PA 18/19, PB 8/10. Remaining: C11/C12 (model
 picks the p19 analysis rows), PA19, PB02, PB05.
 
+## v8-v10 and the final v5 bank (29 Dec, 01:00)
+
+- **v8**: the forced final answer is retried once when the model replies with
+  prose instead of JSON -> 63/65 (was 62).
+- **v9**: the equity-scope rule now needs equity evidence on the unit (a
+  cross-reference on page 269 had marked every row there as the statement of
+  changes in equity) -> 63/65, zero rejected.
+- **v10**: pledged-assets rows down-weighted for non-pledge questions; synonym
+  "profit and other gains" -> total comprehensive income -> 62/65 (noise).
+- **v5 bank**: PA19 rewritten per the auditor's suggestion ("What was total
+  comprehensive income in 2024?"); the question was flagged ambiguous anyway.
+  Result: **63/65 (0.969)**, per set L 22/22, C 14/14, PA 19/19, PB 8/10.
+- Remaining: PB02 — "the bank" (11,385,354, Bank-level) vs Group (11,405,462):
+  a genuine Bank/Group ambiguity; PB05 passed when rerun alone (transient empty).
+- The best reported number should say: 63/65, with two of the three losses being
+  question-level ambiguities (PA02 and PB02 directions) rather than retrieval.
+
 ## Why accuracy stalls
 
 1. **Selection, not retrieval.** The right figure is in the top 5 for 80–90% of

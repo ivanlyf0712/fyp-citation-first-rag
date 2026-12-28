@@ -142,6 +142,7 @@ FINANCE_SYNONYMS = {
     "lent to individual": "personal loans",
     "financial investment portfolio": "financial investments",
     "on deposit with other banks": "deposits with banks and other financial institutions",
+    "profit and other gains": "total comprehensive income",
 }
 
 
@@ -309,6 +310,10 @@ class Tools:
             unit = self._by_id[uid]
             w = caption_weight(getattr(unit, "table_caption", ""), query)
             w *= label_weight(unit.quote.split(" | ")[0], query)
+            loc = (getattr(unit, "section", "") + " " +
+                   getattr(unit, "note_topic", "")).lower()
+            if "pledged" in loc and "pledge" not in query.lower():
+                w *= 0.4                      # pledged assets, not the balance itself
             if group_query:
                 w *= scope_weight(getattr(unit, "section", ""), query)
             return w
@@ -748,11 +753,15 @@ def run(question: str, client, tools: Tools, max_calls: int = MAX_TOOL_CALLS,
         messages += [{"role": "assistant", "content": json.dumps(turn)},
                      {"role": "user", "content": json.dumps({"tool_result": result})}]
     else:
-        messages.append({"role": "user", "content":
-                         'No tool calls left. Answer now with '
-                         '{"answer": "...", "citations": ["U:..."]}'})
-        text, _usage = client.complete(messages)
-        turn = _parse(text) or {}
+        turn = {}
+        for _attempt in range(2):
+            messages.append({"role": "user", "content":
+                             'No tool calls left. Answer now with '
+                             '{"answer": "...", "citations": ["U:..."]}'})
+            text, _usage = client.complete(messages)
+            turn = _parse(text) or {}
+            if "answer" in turn:
+                break
         answer = str(turn.get("answer", ""))
         citations = [str(c) for c in turn.get("citations", []) or []]
         computation = turn.get("computation")

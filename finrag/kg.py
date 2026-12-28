@@ -134,7 +134,15 @@ class KnowledgeGraph:
                         f"{uid} is from a segment/related-party note "
                         f"({scope['note_topic'] or scope['context'][:40]}), "
                         "which the question does not ask about")
-            if node.get("statement_kind") == "equity":
+            loc = " ".join(x or "" for x in (
+                scope.get("section", ""), scope.get("context", ""),
+                scope.get("note_topic", ""))).lower()
+            equity_evidence = (
+                ("changes in" in loc and ("equity" in loc or "shareholder" in loc))
+                # pages whose statement_kind leaked from a cross-reference have a
+                # section; the true statement page has no section at all
+                or (node.get("statement_kind") == "equity" and not loc.strip()))
+            if equity_evidence:
                 if not any(w in q for w in ("equity", "reserve", "shareholder",
                                             "dividend", "changes in equity")):
                     problems.append(
