@@ -69,6 +69,9 @@ Rules:
 - Units beginning "[chart]" are extracted from an image by a vision model. Their
   values are written "panel: label value"; use them when the question asks for a
   share or percentage shown in a chart.
+- If the question names a line item (for example "Operating income"), call
+  find_row with that exact label first. Search often returns section headings
+  that repeat the label but carry no number; find_row returns the actual row.
 - If a question asks about the Group, the Bank or a total, call unit_scope on a
   row to see which statement it belongs to before citing it.
 - A single row cannot be judged. If a row looks right, call read_table on it to
@@ -135,6 +138,10 @@ FINANCE_SYNONYMS = {
     "lend out after provisions": "loans and advances to customers",
     "keep with the bank": "gross deposits from customers",
     "share of total assets was loans": "loans and advances to customers",
+    "individual customers": "personal loans",
+    "lent to individual": "personal loans",
+    "financial investment portfolio": "financial investments",
+    "on deposit with other banks": "deposits with banks and other financial institutions",
 }
 
 

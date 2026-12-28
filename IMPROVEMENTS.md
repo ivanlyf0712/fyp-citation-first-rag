@@ -36,6 +36,26 @@ exact figure, but across 22-question batches the score is 17/22 both **with** an
 empty). The rule is kept; robustly closing the gap needs a scorer that accepts
 "same row, rounded" or a model that copies the cell.
 
+## v3 — find_row-first rule and four synonyms (28 Dec)
+
+- The prompt now says: for a named line item call `find_row` first, because
+  search often returns section headings that repeat the label with no number
+  (this was the cause of two "Operating income" failures).
+- Synonyms: individual customers -> personal loans; financial investment
+  portfolio -> financial investments; on deposit with other banks -> deposits
+  with banks and other financial institutions.
+- Result: **53/65 -> 56/65, repeat 57/65; clean subset 34/41 -> 39/41**.
+
+| set | v3 (repeat) |
+|---|---|
+| label-derived | 22/22 |
+| concept | 12/14 |
+| paraphrase A | 15/19 |
+| paraphrase B | 8/10 |
+
+The remaining failures are almost all the flagged ambiguous-gold items (C11/C12
+gross vs net, PA02 "funding", PA08 "after provisions", PA09, PA19, PB02).
+
 ## Synthetic paraphrase training (28 Dec)
 
 593 base questions → 3 casual rewrites each → 5,193 pairs (right row + 2 wrong
