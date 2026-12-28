@@ -9,6 +9,11 @@ result; earlier files are in `results/history/`.
   (period 31, measure 24, scope 3). Mechanically cleaned bank: 45 questions got
   an explicit "in 2024"; 41/65 clean. Clean subset: 34/41 then 32/41.
 - **v3 refinement** (find_row-first rule + synonyms): all 65 **56/65**, repeat 57/65; clean 41 **39/41** (per set: L 22/22, C 12/14, PA 15/19, PB 8/10).
+- **Codebook-sourced gold corrections** (HKEX/IFRS conventions; see CODEBOOK_SOURCES.md):
+  five flagged rows corrected — default is the balance-sheet net line when "gross"
+  is not asked, "after provisions" = net, "funding" = Interest expenses not
+  "Changes in interest expense". **v4: 60/65 (0.92)**; per set L 22/22, C 12/14,
+  PA 18/19, PB 8/10.
 - **Comparison on the v2 bank (65 questions, explicit period)**: agent **53/65**,
   verification-off 55/65, chunk RAG 42/65, LlamaIndex default 38/65,
   LlamaIndex CitationQueryEngine 36/65, CLIP 20/65. McNemar vs agent:

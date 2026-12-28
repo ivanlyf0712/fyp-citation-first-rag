@@ -74,6 +74,15 @@ No end-to-end gain; a small ranking improvement (+2 items, within noise on 29).
 Recorded as a negative for selection; the synthetic data did teach the reranker
 something, just not enough to change answers.
 
+## Codebook-sourced corrections (28 Dec)
+
+Five flagged gold rows were corrected from authoritative definitions
+([CODEBOOK_SOURCES.md](docs/CODEBOOK_SOURCES.md)): C11/PA08 default to net loans,
+C12/PA09 to "Deposits from customers", PA02 to "Interest expenses" (not the
+"Changes in interest expense" variance table). **v4: 60/65 (0.92)** vs 56-57/65
+before; per set L 22/22, C 12/14, PA 18/19, PB 8/10. Remaining: C11/C12 (model
+picks the p19 analysis rows), PA19, PB02, PB05.
+
 ## Why accuracy stalls
 
 1. **Selection, not retrieval.** The right figure is in the top 5 for 80–90% of
