@@ -40,6 +40,26 @@ def _vertical_gap(a, b) -> float:
     return min(abs(a[3] - b[1]), abs(b[3] - a[1]))
 
 
+def figure_caption(units: list, figure) -> str:
+    """The text line above a figure that describes it, else the nearest below."""
+    page_units = [u for u in units
+                  if getattr(u, "doc", None) == getattr(figure, "doc", None)
+                  and getattr(u, "page", None) == getattr(figure, "page", None)]
+    texts = [u for u in page_units if getattr(u, "channel", "") == "text"
+             and (getattr(u, "quote", "") or "").strip()]
+    if not texts:
+        return ""
+    above = [t for t in texts if t.bbox[1] >= figure.bbox[3] - 2]
+    if above:
+        best = min(above, key=lambda t: t.bbox[1] - figure.bbox[3])
+        return best.quote.strip()
+    below = [t for t in texts if t.bbox[1] <= figure.bbox[1] + 2]
+    if below:
+        best = min(below, key=lambda t: figure.bbox[1] - t.bbox[1])
+        return best.quote.strip()
+    return min(texts, key=lambda t: _vertical_gap(figure.bbox, t.bbox)).quote.strip()
+
+
 def link_figures(units: list) -> list[FigureLink]:
     """For each figure, the text unit that describes it."""
     by_page: dict[tuple, list] = {}

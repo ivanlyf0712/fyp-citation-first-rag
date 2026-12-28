@@ -66,3 +66,17 @@ def test_read_chart_attaches_values():
     assert "80.0" in figure.quote
     assert 80.0 in figure.numbers
     assert tools.read_chart("U:missing")["error"]
+
+
+def test_figure_caption_linking():
+    """Figure units get the caption line above them so search can find them."""
+    text = SimpleNamespace(unit_id="U:t", doc="d.pdf", page=86, channel="text",
+                           quote="An analysis of the Board's composition is set out below:",
+                           numbers=[], value=None, value_flag="", source="docling-text",
+                           bbox=(0, 700, 100, 720), section="", context="", note_topic="")
+    figure = SimpleNamespace(unit_id="U:f", doc="d.pdf", page=86, channel="figure",
+                             quote="[figure]", numbers=[], value=None, value_flag="",
+                             source="docling-figure", bbox=(0, 600, 100, 690),
+                             section="", context="", note_topic="")
+    tools = Tools([text, figure])
+    assert "Board's composition" in tools._by_id["U:f"].quote

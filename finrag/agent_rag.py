@@ -248,6 +248,18 @@ class Tools:
 
     def __post_init__(self) -> None:
         self._by_id = {u.unit_id: u for u in self.units}
+        # figures have no text of their own: give them the caption line above
+        # them so a question can find the figure and read_chart can read it
+        try:
+            from .figures import figure_caption
+            for u in self.units:
+                if (getattr(u, "channel", "") == "figure"
+                        and (getattr(u, "quote", "") or "").strip() in ("", "[figure]")):
+                    caption = figure_caption(self.units, u)
+                    if caption:
+                        u.quote = f"[figure] {caption[:200]}"
+        except Exception:                                 # noqa: BLE001
+            pass
         index = Bm25Index()
         for unit in self.units:
             index.add(Chunk(doc_id=unit.unit_id, page=unit.page,
