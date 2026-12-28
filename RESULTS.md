@@ -9,6 +9,9 @@ result; earlier files are in `results/history/`.
   (period 31, measure 24, scope 3). Mechanically cleaned bank: 45 questions got
   an explicit "in 2024"; 41/65 clean. Clean subset: 34/41 then 32/41.
 - **v3 refinement** (find_row-first rule + synonyms): all 65 **56/65**, repeat 57/65; clean 41 **39/41** (per set: L 22/22, C 12/14, PA 15/19, PB 8/10).
+- **v7 (table-context ranking)**: section/table-caption fixes, down-weighting
+  interest-rate tables and unasked "gross" rows → **62/65 (0.95)**, zero wrong;
+  per set L 22/22, C 14/14, PA 17/19, PB 9/10.
 - **Codebook-sourced gold corrections** (HKEX/IFRS conventions; see CODEBOOK_SOURCES.md):
   five flagged rows corrected — default is the balance-sheet net line when "gross"
   is not asked, "after provisions" = net, "funding" = Interest expenses not

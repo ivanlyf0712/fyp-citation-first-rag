@@ -49,7 +49,7 @@ def _statement_kind(page_units) -> str:
         if kind in found:
             return kind
     return ""
-_MARKER = re.compile(r"^(?:[IVX]+\.|\(\w+\)|\d+\.|Notes to|\(Unit:|[A-Z][A-Z0-9 ,&()'’\-]+$)")
+_MARKER = re.compile(r"^(?:[IVX]+\.|\(\w+\)|\d+\.|Notes to|[A-Z][A-Z0-9 ,&()'’\-]+$)")
 
 
 def is_heading(unit) -> bool:
@@ -58,6 +58,8 @@ def is_heading(unit) -> bool:
         return False
     quote = unit["quote"].strip()
     if not quote or len(quote) > HEADING_MAX or quote.endswith("."):
+        return False
+    if quote.startswith("(Unit") or quote.startswith("Unit:"):
         return False
     letters = [c for c in quote if c.isalpha()]
     upper_ratio = sum(c.isupper() for c in letters) / max(1, len(letters))
@@ -73,6 +75,10 @@ def attach_sections(units: list[dict]) -> list[dict]:
     for page_units in pages.values():
         headings = sorted((u for u in page_units if is_heading(u)),
                           key=lambda u: u["bbox"][3])   # bottom-to-top
+        captions = sorted((u for u in page_units
+                           if u.get("channel") == "text"
+                           and (u.get("quote") or "").lower().startswith("the following table")),
+                          key=lambda u: u["bbox"][3])
         page_kind = _statement_kind(page_units)
         for unit in page_units:
             unit["statement_kind"] = page_kind
@@ -87,4 +93,7 @@ def attach_sections(units: list[dict]) -> list[dict]:
             # within the notes, the nearest numbered note title (e.g. "47 RELATED PARTIES")
             titles = [h for h in above if _NOTE_TITLE.match(h["quote"].strip())]
             unit["note_topic"] = (titles[0]["quote"][:HEADING_MAX] if titles else "")
+            # the caption line of the table the unit sits in ("The following table ...")
+            cap_above = [c for c in captions if c["bbox"][3] >= top - 1.0]
+            unit["table_caption"] = (cap_above[0]["quote"][:200] if cap_above else "")
     return units

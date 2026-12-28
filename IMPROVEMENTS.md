@@ -74,6 +74,23 @@ No end-to-end gain; a small ranking improvement (+2 items, within noise on 29).
 Recorded as a negative for selection; the synthetic data did teach the reranker
 something, just not enough to change answers.
 
+## v7 — table context (28 Dec, late)
+
+The last remaining misses were the same label in several tables: p19 interest-rate
+tables (average balances), p24 composition tables, p269 pledged assets. Fixes:
+
+- `sections.py`: "(Unit: RMB'000)" is no longer a heading (it was becoming the
+  section of the table rows), and every row gets its table caption ("The
+  following table sets forth ...").
+- `caption_weight`: for questions that are not about rates/yields, rows from
+  interest-earning/average-balance tables are down-weighted (×0.35).
+- `label_weight`: a "Gross ..." row is down-weighted (×0.5) unless the question
+  says gross; `find_row` prefers the label with the fewest extra words.
+- Result: **62/65 (0.95)**, zero wrong: L 22/22, C 14/14, PA 17/19, PB 9/10. The
+  three non-correct are two empty answers and one "profit and other gains" decline.
+- A repeat run was started but killed after ~25 min of slow responses; single-run
+  caveat applies.
+
 ## Codebook-sourced corrections (28 Dec)
 
 Five flagged gold rows were corrected from authoritative definitions

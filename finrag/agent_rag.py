@@ -162,6 +162,27 @@ def scope_weight(section: str, query: str) -> float:
     return 1.0
 
 
+_RATE_TABLE = re.compile(
+    r"interest-earning assets|interest-bearing liabilities|average balance|average yield",
+    re.I)
+_RATE_WORDS = ("average", "yield", "margin", "interest rate", "spread", "cost of funds")
+
+
+def label_weight(label: str, query: str) -> float:
+    """A 'Gross ...' row is not the default balance-sheet line unless asked."""
+    if label.lower().startswith("gross ") and "gross" not in query.lower():
+        return 0.5
+    return 1.0
+
+
+def caption_weight(caption: str, query: str) -> float:
+    """Down-weight interest-rate tables for questions that ask for a balance."""
+    if _RATE_TABLE.search(caption or "") and not any(
+            w in query.lower() for w in _RATE_WORDS):
+        return 0.35
+    return 1.0
+
+
 def rrf_fuse(rankings: list[list[str]], k: int = 60) -> list[str]:
     """Reciprocal rank fusion; equal weights, as corpchat's fusion does."""
     scores: dict[str, float] = {}
@@ -200,6 +221,9 @@ def unit_view(unit, header: str = "") -> dict[str, Any]:
     section = getattr(unit, "section", "")
     if section:
         view["section"] = section
+    caption = getattr(unit, "table_caption", "")
+    if caption:
+        view["table_caption"] = caption[:160]
     if header and header != unit.quote:
         view["table_header"] = header[:200]
     return view
@@ -278,11 +302,19 @@ class Tools:
         if not rankings:
             return []
         fused = [uid for uid in rrf_fuse(rankings) if uid in self._by_id]
-        if any(w in query.lower() for w in ("group", "bank", "total")):
-            position = {uid: i for i, uid in enumerate(fused)}
-            fused.sort(key=lambda uid: -(
-                1.0 / (60 + position[uid] + 1)
-                * scope_weight(getattr(self._by_id[uid], "section", ""), query)))
+        position = {uid: i for i, uid in enumerate(fused)}
+        group_query = any(w in query.lower() for w in ("group", "bank", "total"))
+
+        def weight(uid):
+            unit = self._by_id[uid]
+            w = caption_weight(getattr(unit, "table_caption", ""), query)
+            w *= label_weight(unit.quote.split(" | ")[0], query)
+            if group_query:
+                w *= scope_weight(getattr(unit, "section", ""), query)
+            return w
+
+        fused.sort(key=lambda uid: -(
+            1.0 / (60 + position[uid] + 1) * weight(uid)))
         if self.reranker is not None and fused:
             candidates = fused[:30]
             pairs = [(query, self._by_id[uid].quote) for uid in candidates]
@@ -314,7 +346,13 @@ class Tools:
             text = unit.quote.split(" | ")[0].lower()
             hits = sum(1 for w in words if w in text)
             if hits:
-                scored.append((hits / len(words), unit))
+                # prefer the label that adds the fewest extra words; a "Gross"
+                # label is not the balance-sheet line unless the query says gross
+                extra = len(set(re.findall(r"[a-z]{3,}", text)) - set(words))
+                score = hits / len(words) - 0.05 * min(extra, 5)
+                if text.startswith("gross ") and "gross" not in words:
+                    score -= 0.15
+                scored.append((score, unit))
         scored.sort(key=lambda pair: -pair[0])
         return [unit_view(unit, self._headers.get((unit.doc, unit.page), ""))
                 for _score, unit in scored[:k]]
