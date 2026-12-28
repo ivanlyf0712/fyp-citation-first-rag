@@ -50,11 +50,13 @@ def load_env():
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--system", required=True)
+    ap.add_argument("--questions", default="annotations/questions_bohai_65.jsonl")
+    ap.add_argument("--tag", default="")
     args = ap.parse_args()
     system = args.system
     log = load_env()
     OUT.mkdir(exist_ok=True)
-    questions = load_jsonl(QS)
+    questions = load_jsonl(Path(args.questions))
 
     raw = attach_sections(load_jsonl(Path("annotations/corpus/units.jsonl")))
     units = [SimpleNamespace(**u) for u in raw]
@@ -224,7 +226,7 @@ def main() -> int:
     else:
         raise SystemExit(f"unknown system {system}")
 
-    path = OUT / f"compare_{system}.jsonl"
+    path = OUT / f"compare_{system}{args.tag}.jsonl"
     path.write_text("\n".join(json.dumps(r) for r in rows) + "\n")
     n = len(rows)
     print(f"{system}: {sum(r['correct'] for r in rows)}/{n} correct → {path}")

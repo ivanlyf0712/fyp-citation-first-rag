@@ -3,6 +3,26 @@
 Every number below comes from this one setup. Nothing else in the repository is a
 result; earlier files are in `results/history/`.
 
+## Status — 28 December 2026
+
+- **Question bank audit** (LLM item auditor + codebook): 35/65 items flagged
+  (period 31, measure 24, scope 3). Mechanically cleaned bank: 45 questions got
+  an explicit "in 2024"; 41/65 clean. Clean subset: 34/41 then 32/41.
+- **Comparison on the v2 bank (65 questions, explicit period)**: agent **53/65**,
+  verification-off 55/65, chunk RAG 42/65, LlamaIndex default 38/65,
+  LlamaIndex CitationQueryEngine 36/65, CLIP 20/65. McNemar vs agent:
+  LlamaIndex p=0.005, chunk p=0.037, CitationQueryEngine p=0.002, CLIP <0.001,
+  verification-off p=0.617. (On the earlier wording the LlamaIndex difference was
+  not significant, p=0.31.) See [COMPARE_V2.md](COMPARE_V2.md).
+- **Structured judge** on paired cases: 168/175 agreement with construction
+  labels; on natural answers without gold it cannot see wrong values
+  (46/54 correct accepted, 9/11 wrong accepted).
+- **Query-time chart arm**: 5/5 (vision reads the board chart per question);
+  offline extraction 3/5. Oracle figure localisation.
+- **Aggregate / rank / find-all** tools with computation-verified answers;
+  smoke test 6/6.
+- **Corpus**: 88 filings, 17,430 pages, 574,430 units.
+
 ## Configuration
 
 | component | setting |
