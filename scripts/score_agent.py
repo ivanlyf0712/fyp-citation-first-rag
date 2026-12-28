@@ -51,6 +51,8 @@ def main() -> int:
     ap.add_argument("--units", default=None,
                     help="JSONL unit corpus; otherwise pages are parsed/cached")
     ap.add_argument("--model", default=None, help="override the chat model")
+    ap.add_argument("--max-tokens", type=int, default=0,
+                    help="answer token budget (default: client's 700)")
     ap.add_argument("--workers", type=int, default=4,
                     help="questions run concurrently; independent by construction")
     ap.add_argument("--sections", action="store_true",
@@ -106,7 +108,9 @@ def main() -> int:
                             "citations": [hit["unit_id"]]}),
             ])
         else:
-            client = DeepSeekClient(model=args.model) if args.model else DeepSeekClient()
+            extra = {"max_tokens": args.max_tokens} if args.max_tokens else {}
+            client = (DeepSeekClient(model=args.model, **extra) if args.model
+                      else DeepSeekClient(**extra))
 
         result = run(q["question"], client, tools)
         result["_units"] = tools._by_id

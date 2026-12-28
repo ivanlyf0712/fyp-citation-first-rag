@@ -26,6 +26,16 @@ concept is the mean of three).
 | selection-only reasoner: top-8 rows listed, reasoner picks by index | 0.36 | 0.26 | 0.30 | worse than the agent with tools |
 | entity obligation: document filter on the merged corpus | 1.00 doc-precision; value-R@5 0.00 → 0.58 (BM25) | — | — | **necessary** at scale; company name in text does not work, a metadata filter does |
 
+## Rounding (28 Dec)
+
+The exact-wording set lost one question because the model wrote "RMB77 million"
+for 77,215 thousand. A system-prompt rule now forbids rounding or rescaling and
+asks for the quoted digits with sign. In single-question runs this produces the
+exact figure, but across 22-question batches the score is 17/22 both **with** and
+**without** the rule (run-to-run variance dominates; some questions come back
+empty). The rule is kept; robustly closing the gap needs a scorer that accepts
+"same row, rounded" or a model that copies the cell.
+
 ## Why accuracy stalls
 
 1. **Selection, not retrieval.** The right figure is in the top 5 for 80–90% of

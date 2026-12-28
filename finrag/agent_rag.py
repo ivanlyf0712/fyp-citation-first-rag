@@ -51,6 +51,9 @@ Rules:
   which, usually 2024 | 2023 | Change. The FIRST numeric column is the current
   year; the second is the prior year. Read the column the question asks for.
 - Every number in your answer must appear in a quote you cite.
+- Never round or rescale a figure. Copy the digits exactly as the cited quote
+  writes them, sign included: "RMB77,215 thousand", not "RMB77 million";
+  "(10,488,740)" when the row is negative.
 - Cite only unit ids that a tool returned to you.
 - Units beginning "[chart]" are extracted from an image by a vision model. Their
   values are written "panel: label value"; use them when the question asks for a
