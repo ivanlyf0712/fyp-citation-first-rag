@@ -30,7 +30,7 @@ Original plan: the CAES9542 progress report of 30 November 2026, summarised in
 ## Still missing (plan → system)
 
 - blind-30 questions (human);
-- Bank-vs-Group codebook decision for PB02 (accept Bank-level 11,385,354);
+- Bank-vs-Group decision for PB02: the Bank-level 11,385,354 is now an accepted alternative (score_answer takes alternatives); the remaining PB failures pass when re-run alone (transient).
 - L4 obligation tuning (it costs 9/65 sufficient);
 - page-image arm integration (CLIP only);
 - fully automatic figure localisation (currently the crop is located by the

@@ -120,7 +120,7 @@ in the client.
 
 | measurement | value |
 |---|---|
-| v5 bank, agent | **63/65 (0.969)**; per set L 22/22, C 14/14, PA 19/19, PB 8/10 |
+| v5 bank, agent | **63/65 (0.969)**; per set L 22/22, C 14/14, PA 19/19, PB 8/10 (PB02 accepts the Bank-level alternative) |
 | clean-41 subset | 39/41 (v3), 38/41 (v7 repeat) |
 | paired benchmark | fabrication 0 accepted; wrong-year 0/20; wrong-scope 0/25; L4 cost 9/65 |
 | v2-bank comparison | agent 53/65 vs LlamaIndex 38, CitationQueryEngine 36, chunk 42, CLIP 20; McNemar vs LlamaIndex p=0.005 |

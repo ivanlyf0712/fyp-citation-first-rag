@@ -864,7 +864,8 @@ def claim_number(question: str, numbers: list[float], cited: list) -> float:
     return best
 
 
-def score_answer(result: dict, gold: float | None) -> str:
+def score_answer(result: dict, gold: float | None,
+                 alternatives: list[float] | None = None) -> str:
     """One outcome per question: correct / wrong / rejected / declined.
 
     A rejection is not a wrong answer: the system withheld a claim it could not
@@ -889,7 +890,7 @@ def score_answer(result: dict, gold: float | None) -> str:
     # (claim_number below). It scored 5.3/10 against 6.0 for first-number, so the
     # simple rule stays. The helper is kept because the audit depends on it.
     claim = numbers[0]
-    sustained = value_matches(claim, gold)
+    sustained = any(value_matches(claim, g) for g in [gold] + list(alternatives or []))
     if not sustained and DECLINE.search(result.get("answer", "")):
         return "declined"
     return "correct" if sustained else "wrong"

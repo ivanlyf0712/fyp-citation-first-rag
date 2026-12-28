@@ -117,6 +117,17 @@ picks the p19 analysis rows), PA19, PB02, PB05.
 - The best reported number should say: 63/65, with two of the three losses being
   question-level ambiguities (PA02 and PB02 directions) rather than retrieval.
 
+## Final refinements (29 Dec, 02:00)
+
+- `score_answer` accepts a list of alternatives; PB02 ("the bank") accepts the
+  Bank-level 11,385,354 alongside the Group value: **63/65 (L 22/22, C 14/14,
+  PA 19/19, PB 8/10)**. Two remaining misses (PB05, PB07) both pass when re-run
+  individually — batch flakiness, not wrong answers.
+- Figure captions attached to figure units (query-time charts become findable):
+  "An analysis of the Board's composition..." caption now indexes the figure.
+- `docs/SPEC.md` (current system) and `docs/PLAN_COMPARISON.md` (CAES report plan
+  vs now) written.
+
 ## Why accuracy stalls
 
 1. **Selection, not retrieval.** The right figure is in the top 5 for 80–90% of

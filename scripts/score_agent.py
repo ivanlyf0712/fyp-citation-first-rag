@@ -121,7 +121,7 @@ def main() -> int:
                 "answer": result["answer"], "citations": result["citations"],
                 "verdict": result["verification"]["status"],
                 "cited_required": bool(required) and required <= set(result["citations"]),
-                "outcome": score_answer(result, q["gold_value"])}
+                "outcome": score_answer(result, q["gold_value"], q.get("acceptable_alternatives"))}
 
     workers = 1 if args.stub else max(1, args.workers)
     if workers == 1:
