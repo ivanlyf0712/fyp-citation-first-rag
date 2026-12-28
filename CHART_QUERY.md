@@ -11,3 +11,10 @@ Vision model: `deepseek-flash`; the chart crop is read per question (no offline 
 | V05 | 80 | 80.0 | yes | Geographical location chart shows Hong Kong, China at 80% (8 directors) |
 
 Correct: 5/5
+
+## Caveat
+
+The crop was located from the known figure unit (oracle figure localisation, page 86);
+the missing piece for deployment is retrieving which figure answers the question —
+the board chart has no caption text. In the app this would come from the section
+heading ("Corporate Governance Report") plus a figure shortlist, not from oracle ids.
