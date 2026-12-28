@@ -50,3 +50,19 @@ def test_computation_is_verified():
     bad2 = verify_answer("The total was 15,542,470.", ["U:a", "U:b"], units,
                          computation={"op": "sum", "unit_ids": ["U:a", "U:b"]})
     assert not bad2["accepted"]
+
+
+def test_read_chart_attaches_values():
+    """The read_chart tool turns a figure unit into quantified evidence."""
+    figure = SimpleNamespace(unit_id="U:fig", doc="d.pdf", page=86, channel="figure",
+                             quote="[figure]", numbers=[], value=None, value_flag="",
+                             source="docling-figure", bbox=(0, 0, 100, 100),
+                             section="", context="", note_topic="")
+    tools = Tools([figure], vision=lambda u: {
+        "kind": "pie", "title": "Board composition",
+        "values": [{"label": "Male: 8", "value": 80.0}]})
+    record = tools.read_chart("U:fig")
+    assert record["values"][0]["value"] == 80.0
+    assert "80.0" in figure.quote
+    assert 80.0 in figure.numbers
+    assert tools.read_chart("U:missing")["error"]

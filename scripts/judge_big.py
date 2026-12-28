@@ -63,9 +63,15 @@ def kappa(a, b):
 
 
 def main() -> int:
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--questions", default="annotations/questions_bohai_65.jsonl")
+    ap.add_argument("--pattern", default="compare_*.jsonl")
+    ap.add_argument("--out", default="COMPARE_BIG.md")
+    args = ap.parse_args()
     questions = {}
     from finrag.real_eval import load_jsonl  # local import to keep path simple
-    for q in load_jsonl(Path("annotations/questions_bohai_65.jsonl")):
+    for q in load_jsonl(Path(args.questions)):
         questions[q["qid"]] = q
     lines = ["# Comparison on 65 questions with an LLM judge", "",
              "Bohai, 65 questions (22 label-derived, 14 concept, 29 paraphrase). "
@@ -73,8 +79,8 @@ def main() -> int:
              "`deepseek-chat` grading against the gold and the cited evidence.", "",
              "| system | n | deterministic correct | judge correct | judge faithful | "
              "agreement det–judge |", "|---|---|---|---|---|---|"]
-    for path in sorted(Path("results").glob("compare_*.jsonl")):
-        system = path.stem.replace("compare_", "")
+    for path in sorted(Path("results").glob(args.pattern)):
+        system = path.stem.replace("compare_", "").replace("_v2", "")
         rows = [json.loads(l) for l in path.read_text().splitlines()]
         for r in rows:
             q = questions.get(r["qid"], {})
@@ -88,7 +94,7 @@ def main() -> int:
         n = len(rows)
         lines.append(f"| {NAMES.get(system, system)} | {n} | {sum(det)} | "
                      f"{sum(jc)} | {sum(jf)} | {kappa(det, jc):.2f} |")
-    Path("COMPARE_BIG.md").write_text("\n".join(lines) + "\n")
+    Path(args.out).write_text("\n".join(lines) + "\n")
     print("\n".join(lines))
     return 0
 

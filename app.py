@@ -27,6 +27,7 @@ sys.path.insert(0, str(ROOT))
 from finrag import annotations  # noqa: E402
 from finrag.agent_rag import Tools, run as run_agent, score_answer  # noqa: E402
 from finrag.llm import DeepSeekClient  # noqa: E402
+from finrag.vision import read_chart_image  # noqa: E402
 from finrag.vectors import UnitIndex  # noqa: E402
 from finrag.ingest import load_cache, parse_pdf, save_cache  # noqa: E402
 from finrag.overlay import overlay_page  # noqa: E402
@@ -315,9 +316,14 @@ with tab_ask:
                 vector_index, note = semantic_index(pool)
                 st.session_state["ask-index-note"] = note
                 started = time.perf_counter()
+                def _vision(unit):
+                    image = crop_region(pdf_path.parent, pdf_path.name, unit.page,
+                                        unit.bbox, dpi=140, pad=0)
+                    return read_chart_image(image, api_key)
+
                 result = run_agent(question, client,
                                    Tools(pool, vector_index=vector_index,
-                                         reranker=load_reranker()))
+                                         reranker=load_reranker(), vision=_vision))
                 result["latency_ms"] = round((time.perf_counter() - started) * 1000, 1)
                 result["outcome"] = score_answer(result, None)
                 st.session_state["ask-result"] = result

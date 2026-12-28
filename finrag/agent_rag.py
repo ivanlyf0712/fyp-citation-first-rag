@@ -45,6 +45,7 @@ To use a tool (prefer search_expanded — it rewrites the question and reranks):
 {"tool": "aggregate", "unit_ids": ["U:aaa", "U:bbb"], "op": "sum"}
 {"tool": "find_all", "query": "loans and advances", "k": 10}
 {"tool": "rank_rows", "query": "segment", "k": 8, "descending": true}
+{"tool": "read_chart", "unit_id": "U:abc123"}
 
 To answer:
 {"answer": "The Group's net profit was RMB5,255,815 thousand in 2024.",
@@ -82,6 +83,8 @@ Rules:
   in the answer, with all of them cited.
 - For "rank" / "order" questions, call rank_rows and give the ordered list with
   the values from the rows; cite each row.
+- If a question asks about a chart or figure and the figure unit has no numbers,
+  call read_chart on that unit to read it with the vision model.
 - Do not use outside knowledge. Do not guess.
 - A figure in the notes may belong to a segment or a subsidiary. If the question
   asks about the Group or the Bank, prefer units whose "section" names a
@@ -201,6 +204,7 @@ class Tools:
     vector_index: Any | None = None
     expander: Any | None = None
     reranker: Any | None = None
+    vision: Any | None = None
     sufficiency: bool = False
     _by_id: dict = field(init=False, default_factory=dict)
     _bm25: Bm25Index | None = field(init=False, default=None)
@@ -344,6 +348,28 @@ class Tools:
             return {"error": f"unknown unit {unit_id}"}
         return unit_view(unit, self._headers.get((unit.doc, unit.page), ""))
 
+    def read_chart(self, unit_id: str) -> dict:
+        """Read a figure crop with the vision model and attach its values."""
+        u = self._by_id.get(unit_id)
+        if u is None or getattr(u, "channel", "") != "figure":
+            return {"error": "not a figure unit"}
+        if self.vision is None:
+            return {"error": "vision model not configured"}
+        try:
+            record = self.vision(u)
+        except Exception as exc:                         # noqa: BLE001
+            return {"error": f"vision failed: {exc}"}
+        values = [v for v in (record.get("values") or [])
+                  if isinstance(v, dict) and isinstance(v.get("value"), (int, float))]
+        text = "; ".join(f"{v.get('label', '')}: {v['value']}" for v in values)
+        if text:
+            u.quote = (u.quote + " " + text).strip()
+            from .ingest import parse_numbers
+            nums, _flag = parse_numbers(text)
+            u.numbers = list(u.numbers) + nums
+        return {"unit_id": unit_id, "kind": record.get("kind"),
+                "title": record.get("title", ""), "values": values[:40]}
+
     def aggregate(self, unit_ids: list[str], op: str = "sum") -> dict:
         """Compute over row values; the operation is recorded so it can be checked."""
         vals, missing = [], []
@@ -433,6 +459,8 @@ class Tools:
         if name == "find_row":
             return {"units": self.find_row(str(args.get("label", "")),
                                            int(args.get("k", 5)))}
+        if name == "read_chart":
+            return self.read_chart(str(args.get("unit_id", "")))
         if name == "aggregate":
             return self.aggregate([str(x) for x in args.get("unit_ids", [])],
                                   str(args.get("op", "sum")))
