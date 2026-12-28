@@ -36,6 +36,22 @@ exact figure, but across 22-question batches the score is 17/22 both **with** an
 empty). The rule is kept; robustly closing the gap needs a scorer that accepts
 "same row, rounded" or a model that copies the cell.
 
+## Synthetic paraphrase training (28 Dec)
+
+593 base questions → 3 casual rewrites each → 5,193 pairs (right row + 2 wrong
+rows from the same filing); fine-tuned bge-reranker-base. On the 29 paraphrase
+questions:
+
+| | base reranker | paraphrase-trained |
+|---|---|---|
+| end-to-end answer correct | 19/29 | 19/29 |
+| ranking top-1 value correct | 5/29 | 7/29 |
+| value in ranking top-5 | 9/29 | 11/29 |
+
+No end-to-end gain; a small ranking improvement (+2 items, within noise on 29).
+Recorded as a negative for selection; the synthetic data did teach the reranker
+something, just not enough to change answers.
+
 ## Why accuracy stalls
 
 1. **Selection, not retrieval.** The right figure is in the top 5 for 80–90% of

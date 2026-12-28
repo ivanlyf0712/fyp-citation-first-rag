@@ -61,6 +61,8 @@ def main() -> int:
                     help="level 4: check the cited evidence covers the question's obligations")
     ap.add_argument("--rerank", action="store_true",
                     help="give the expansion tool a cross-encoder reranker")
+    ap.add_argument("--reranker-model", default="BAAI/bge-reranker-base",
+                    help="cross-encoder to load when --rerank is set")
     ap.add_argument("--semantic", action="store_true",
                     help="give the agent the embedding tool as well as BM25")
     args = ap.parse_args()
@@ -89,7 +91,7 @@ def main() -> int:
     reranker = None
     if args.rerank:
         from sentence_transformers import CrossEncoder
-        reranker = CrossEncoder("BAAI/bge-reranker-base")
+        reranker = CrossEncoder(args.reranker_model)
     tools = Tools(units, vector_index=vector_index, reranker=reranker,
                   sufficiency=args.sufficiency)
 
