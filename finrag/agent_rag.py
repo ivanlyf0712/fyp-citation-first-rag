@@ -42,10 +42,19 @@ To use a tool (prefer search_expanded — it rewrites the question and reranks):
 {"tool": "read_table", "unit_id": "U:abc123"}
 {"tool": "related_rows", "unit_id": "U:abc123"}
 {"tool": "unit_scope", "unit_id": "U:abc123"}
+{"tool": "aggregate", "unit_ids": ["U:aaa", "U:bbb"], "op": "sum"}
+{"tool": "find_all", "query": "loans and advances", "k": 10}
+{"tool": "rank_rows", "query": "segment", "k": 8, "descending": true}
 
 To answer:
 {"answer": "The Group's net profit was RMB5,255,815 thousand in 2024.",
  "citations": ["U:4bf507ea4a"]}
+
+For a computed total:
+{"answer": "The total of net interest income and net non-interest income was
+ RMB25,481,589 thousand.",
+ "citations": ["U:aaa", "U:bbb"],
+ "computation": {"op": "sum", "unit_ids": ["U:aaa", "U:bbb"]}}
 
 Rules:
 - Financial tables have several numeric columns. The header row says which is
@@ -66,6 +75,13 @@ Rules:
 - If a search returns nothing useful, try search_expanded, which rewrites the
   question into the wording annual reports use ("charge" -> "losses").
 - If the evidence does not contain the answer, say so and cite nothing.
+- For "sum up" / "total" questions, call aggregate on the operand rows; the
+  answer must state the computed result and cite every operand row, and include
+  the same "computation" object.
+- For "find all" / "list" questions, call find_all and include every matching row
+  in the answer, with all of them cited.
+- For "rank" / "order" questions, call rank_rows and give the ordered list with
+  the values from the rows; cite each row.
 - Do not use outside knowledge. Do not guess.
 - A figure in the notes may belong to a segment or a subsidiary. If the question
   asks about the Group or the Bank, prefer units whose "section" names a
@@ -328,6 +344,77 @@ class Tools:
             return {"error": f"unknown unit {unit_id}"}
         return unit_view(unit, self._headers.get((unit.doc, unit.page), ""))
 
+    def aggregate(self, unit_ids: list[str], op: str = "sum") -> dict:
+        """Compute over row values; the operation is recorded so it can be checked."""
+        vals, missing = [], []
+        for uid in unit_ids:
+            u = self._by_id.get(uid)
+            if u is None or not u.numbers:
+                missing.append(uid)
+                continue
+            vals.append(u.numbers[0])
+        if not vals:
+            return {"error": "no numeric operands"}
+        if op == "sum":
+            result = sum(vals)
+        elif op == "mean":
+            result = sum(vals) / len(vals)
+        elif op == "count":
+            result = float(len(vals))
+        elif op == "min":
+            result = min(vals)
+        elif op == "max":
+            result = max(vals)
+        else:
+            return {"error": f"unknown op {op}"}
+        return {"op": op, "operands": vals, "result": result,
+                "unit_ids": unit_ids, "missing": missing}
+
+    def _label_rows(self, query: str) -> list:
+        tokens = [t for t in re.findall(r"[a-z]{3,}", query.lower()) if t]
+        scored = []
+        for u in self.units:
+            if getattr(u, "source", "") != "docling-row":
+                continue
+            label = u.quote.split(" | ")[0].strip().lower()
+            hit = sum(1 for t in tokens if t in label)
+            if hit:
+                scored.append((hit, u))
+        scored.sort(key=lambda x: (-x[0], x[1].page))
+        return [u for _, u in scored]
+
+    def find_all(self, query: str, k: int = 12) -> list[dict]:
+        """Rows whose label matches the query words; output is the candidate list."""
+        out, seen = [], set()
+        for u in self._label_rows(query):
+            label = u.quote.split(" | ")[0].strip().lower()
+            if label in seen:
+                continue
+            seen.add(label)
+            out.append(unit_view(u, self._headers.get((u.doc, u.page), "")))
+            if len(out) >= k:
+                break
+        return out
+
+    def rank_rows(self, query: str, k: int = 8, descending: bool = True) -> list[dict]:
+        """Rows matching the query, sorted by their first numeric value."""
+        rows, seen = [], set()
+        for u in self._label_rows(query):
+            if not u.numbers:
+                continue
+            label = u.quote.split(" | ")[0].strip().lower()
+            if label in seen:
+                continue
+            seen.add(label)
+            rows.append(u)
+        rows.sort(key=lambda u: u.numbers[0], reverse=descending)
+        out = []
+        for u in rows[:k]:
+            view = unit_view(u, self._headers.get((u.doc, u.page), ""))
+            view["value"] = u.numbers[0]
+            out.append(view)
+        return out
+
     def call(self, name: str, args: dict) -> dict:
         if name == "search_semantic" and self.vector_index is None:
             return {"error": "semantic index not loaded for this run; use search_bm25"}
@@ -346,6 +433,16 @@ class Tools:
         if name == "find_row":
             return {"units": self.find_row(str(args.get("label", "")),
                                            int(args.get("k", 5)))}
+        if name == "aggregate":
+            return self.aggregate([str(x) for x in args.get("unit_ids", [])],
+                                  str(args.get("op", "sum")))
+        if name == "find_all":
+            return {"units": self.find_all(str(args.get("query", "")),
+                                           int(args.get("k", 12)))}
+        if name == "rank_rows":
+            return {"units": self.rank_rows(str(args.get("query", "")),
+                                            int(args.get("k", 8)),
+                                            bool(args.get("descending", True)))}
         if name == "search_expanded":
             return {"units": self.search_expanded(str(args.get("query", "")),
                                                   int(args.get("k", 5)))}
@@ -441,7 +538,8 @@ def column_failures(question: str, cited: list, numbers: list[float],
 
 def verify_answer(answer: str, citations: list[str], units: dict,
                   headers: dict | None = None, question: str = "",
-                  graph=None, sufficiency: bool = False) -> dict:
+                  graph=None, sufficiency: bool = False,
+                  computation: dict | None = None) -> dict:
     """Is this sentence supported by the units it cites?"""
     failures: list[str] = []
     cited = [units[c] for c in citations if c in units]
@@ -469,11 +567,32 @@ def verify_answer(answer: str, citations: list[str], units: dict,
         # number that is not one of the unit's parsed values
         text_numbers, _flag = parse_numbers(unit.quote)
         allowed.extend(abs(v) for v in text_numbers)
+    # a total computed from cited rows is allowed *if* it is stated and matches
+    computed: list[float] = []
+    if computation:
+        ids = [str(x) for x in computation.get("unit_ids", [])]
+        op = str(computation.get("op", "sum"))
+        if not ids or any(i not in citations for i in ids) or op not in (
+                "sum", "mean", "count", "min", "max"):
+            failures.append("computation is invalid or uses uncited operands")
+        else:
+            vals = [units[i].numbers[0] for i in ids
+                    if i in units and units[i].numbers]
+            if len(vals) != len(ids):
+                failures.append("computation operand has no number")
+            else:
+                agg = {"sum": sum, "mean": lambda v: sum(v) / len(v),
+                       "count": lambda v: float(len(v)), "min": min,
+                       "max": max}[op]
+                computed.append(float(agg(vals)))
     # scale-aware support: "5,256 million" restates a quote holding 5,255,815
     unsupported = [n for n in numbers
-                   if not any(value_matches(n, v) for v in allowed)]
+                   if not any(value_matches(n, v) for v in allowed)
+                   and not any(value_matches(n, v) for v in computed)]
     if unsupported:
         failures.append(f"numbers not in cited quotes: {unsupported}")
+    if computed and not any(value_matches(n, computed[0]) for n in numbers):
+        failures.append("answer does not state the computed result")
 
     bad_column = False
     if graph is not None:
@@ -495,7 +614,11 @@ def verify_answer(answer: str, citations: list[str], units: dict,
         failures.append("a Group-level question cited segment/related-party evidence")
 
     if headers and not unsupported:
-        column = column_failures(question, cited, numbers, headers)
+        # a computed total is not a cell of the cited row: keep it out of the
+        # column check, or a correct sum is rejected for not matching its operand
+        direct = [n for n in numbers
+                  if not any(value_matches(n, c) for c in computed)]
+        column = column_failures(question, cited, direct, headers)
         if column:
             failures.extend(column)
             bad_column = True
@@ -522,6 +645,7 @@ def run(question: str, client, tools: Tools, max_calls: int = MAX_TOOL_CALLS,
                 {"role": "user", "content": question}]
     trace: list[dict] = []
     answer, citations = "", []
+    computation = None
     repaired = False
 
     for _step in range(max_calls + 1):
@@ -540,6 +664,7 @@ def run(question: str, client, tools: Tools, max_calls: int = MAX_TOOL_CALLS,
         if "answer" in turn:
             answer = str(turn.get("answer", ""))
             citations = [str(c) for c in turn.get("citations", []) or []]
+            computation = turn.get("computation")
             break
 
         name = str(turn.get("tool", ""))
@@ -557,11 +682,13 @@ def run(question: str, client, tools: Tools, max_calls: int = MAX_TOOL_CALLS,
         turn = _parse(text) or {}
         answer = str(turn.get("answer", ""))
         citations = [str(c) for c in turn.get("citations", []) or []]
+        computation = turn.get("computation")
 
     verification = verify_answer(answer, citations, tools._by_id,
                                  headers=tools._headers, question=question,
                                  graph=getattr(tools, "_kg", None),
-                                 sufficiency=getattr(tools, "sufficiency", False))
+                                 sufficiency=getattr(tools, "sufficiency", False),
+                                 computation=computation if isinstance(computation, dict) else None)
     # The draft is what the model said; `answer` is what the user is allowed to
     # see. With enforcement off they are the same, which is exactly the condition
     # the project measures against.
@@ -572,6 +699,7 @@ def run(question: str, client, tools: Tools, max_calls: int = MAX_TOOL_CALLS,
             "withheld": withheld,
             "citations": citations,
             "verification": verification, "trace": trace,
+            "computation": computation,
             "tool_calls": len(trace),
             "usage": getattr(client, "calls", [])}
 
