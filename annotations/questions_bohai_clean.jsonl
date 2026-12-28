@@ -1,0 +1,41 @@
+{"gold_value": 5255815.0, "qid": "L01", "question": "What was the Group's net profit in 2024?", "required_units": ["U:4bf507ea4a"], "set": "L"}
+{"gold_value": 5255815.0, "qid": "L02", "question": "How much did the bank earn in 2024?", "required_units": ["U:4bf507ea4a"], "set": "L"}
+{"gold_value": 5255815.0, "qid": "L03", "question": "What was the Group's bottom line for the year in 2024?", "required_units": ["U:4bf507ea4a"], "set": "L"}
+{"gold_value": 5255815.0, "qid": "L04", "question": "How much profit did the Group make after tax in 2024?", "required_units": ["U:4bf507ea4a"], "set": "L"}
+{"gold_value": 15542470.0, "qid": "L05", "question": "What was the Net interest income for the Group in 2024?", "required_units": ["U:9b5e7bf35c"], "set": "L"}
+{"gold_value": 15542470.0, "qid": "L06", "question": "How much was Net interest income in 2024?", "required_units": ["U:9b5e7bf35c"], "set": "L"}
+{"gold_value": 9939119.0, "qid": "L07", "question": "What was the Net non-interest income for the Group in 2024?", "required_units": ["U:b898786b75"], "set": "L"}
+{"gold_value": 9939119.0, "qid": "L08", "question": "How much was Net non-interest income in 2024?", "required_units": ["U:b898786b75"], "set": "L"}
+{"gold_value": 25481589.0, "qid": "L09", "question": "What was the Operating income for the Group in 2024?", "required_units": ["U:6d0b409659"], "set": "L"}
+{"gold_value": 25481589.0, "qid": "L10", "question": "How much was Operating income in 2024?", "required_units": ["U:6d0b409659"], "set": "L"}
+{"gold_value": -10488740.0, "qid": "L11", "question": "What was the Operating expenses for the Group in 2024?", "required_units": ["U:137cbd6cdd"], "set": "L"}
+{"gold_value": -10488740.0, "qid": "L12", "question": "How much was Operating expenses in 2024?", "required_units": ["U:137cbd6cdd"], "set": "L"}
+{"gold_value": -9659819.0, "qid": "L13", "question": "What was the Impairment losses on assets for the Group in 2024?", "required_units": ["U:9a460511a8"], "set": "L"}
+{"gold_value": -9659819.0, "qid": "L14", "question": "How much was Impairment losses on assets in 2024?", "required_units": ["U:9a460511a8"], "set": "L"}
+{"gold_value": 5333030.0, "qid": "L15", "question": "What was the Profit before taxation for the Group in 2024?", "required_units": ["U:1a3eef7488"], "set": "L"}
+{"gold_value": 5333030.0, "qid": "L16", "question": "How much was Profit before taxation in 2024?", "required_units": ["U:1a3eef7488"], "set": "L"}
+{"gold_value": -77215.0, "qid": "L17", "question": "What was the Income tax expense for the Group in 2024?", "required_units": ["U:0924aa4a53"], "set": "L"}
+{"gold_value": -77215.0, "qid": "L18", "question": "How much was Income tax expense in 2024?", "required_units": ["U:0924aa4a53"], "set": "L"}
+{"gold_value": 5255815.0, "qid": "L19", "question": "What was the Net profit for the Group in 2024?", "required_units": ["U:4bf507ea4a"], "set": "L"}
+{"gold_value": 5255815.0, "qid": "L20", "question": "How much was Net profit in 2024?", "required_units": ["U:4bf507ea4a"], "set": "L"}
+{"gold_value": 5675967.0, "qid": "L21", "question": "What was the Total comprehensive income for the Group in 2024?", "required_units": ["U:50c82d6562"], "set": "L"}
+{"gold_value": 5675967.0, "qid": "L22", "question": "How much was Total comprehensive income in 2024?", "required_units": ["U:50c82d6562"], "set": "L"}
+{"gold_value": 5255815.0, "qid": "C01", "question": "What was the bank's net profit in 2024?", "required_units": ["U:1c278d0db6"], "set": "C"}
+{"gold_value": 25481589.0, "qid": "C02", "question": "What was the operating income in 2024?", "required_units": ["U:ec30ea814c"], "set": "C"}
+{"gold_value": -10488740.0, "qid": "C03", "question": "What were the operating expenses in 2024?", "required_units": ["U:137cbd6cdd"], "set": "C"}
+{"gold_value": 39.01, "qid": "C04", "question": "What was the cost-to-income ratio in 2024?", "required_units": ["U:96ad20e117"], "set": "C"}
+{"gold_value": 1.31, "qid": "C05", "question": "What was the net interest margin in 2024?", "required_units": ["U:9aa3962e58"], "set": "C"}
+{"gold_value": 1.76, "qid": "C06", "question": "What was the non-performing loan ratio in 2024?", "required_units": ["U:8d4bb41481"], "set": "C"}
+{"gold_value": 11.63, "qid": "C08", "question": "What was the capital adequacy ratio in 2024?", "required_units": ["U:0e3a8c42e7"], "set": "C"}
+{"gold_value": 1843842128.0, "qid": "C10", "question": "What were the total assets in 2024?", "required_units": ["U:3afb7c067c"], "set": "C"}
+{"gold_value": 15542470.0, "qid": "PA01", "question": "How much did the bank make from lending after paying for funding in 2024?", "required_units": ["U:9b5e7bf35c"], "set": "PA"}
+{"gold_value": 148162149.0, "qid": "PA07", "question": "How much did the bank hold in cash and balances with the central bank in 2024?", "required_units": ["U:574f119b96"], "set": "PA"}
+{"gold_value": 5255815.0, "qid": "PA18", "question": "What did the bank keep as profit for the year in 2024?", "required_units": ["U:1c278d0db6"], "set": "PA"}
+{"gold_value": 11405462.0, "qid": "PB02", "question": "How much did the bank have on deposit with other banks in 2024?", "required_units": ["U:1bab1765b0"], "set": "PB"}
+{"gold_value": 2448184.0, "qid": "PB03", "question": "What was the value of the bank's derivative financial assets in 2024?", "required_units": ["U:22d7145e3b"], "set": "PB"}
+{"gold_value": 654736013.0, "qid": "PB04", "question": "How much was lent to corporate borrowers in 2024?", "required_units": ["U:d5bdd4b2d9"], "set": "PB"}
+{"gold_value": 222027091.0, "qid": "PB05", "question": "How much was lent to individual customers in 2024?", "required_units": ["U:82e059d5b8"], "set": "PB"}
+{"gold_value": 50.19, "qid": "PB06", "question": "What share of total assets was loans to customers in 2024?", "required_units": ["U:98da5636bc"], "set": "PB"}
+{"gold_value": 700438320.0, "qid": "PB07", "question": "What was the bank's financial investment portfolio worth in 2024?", "required_units": ["U:b15f1542e6"], "set": "PB"}
+{"gold_value": 12362922.0, "qid": "PB08", "question": "What was the deferred tax asset in 2024?", "required_units": ["U:a010d6279d"], "set": "PB"}
+{"gold_value": 59727587.0, "qid": "PB09", "question": "How much was held in discounted bills in 2024?", "required_units": ["U:6d4aab4427"], "set": "PB"}

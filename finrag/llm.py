@@ -68,6 +68,10 @@ class DeepSeekClient:
                 body = response.json()
                 text = body["choices"][0]["message"]["content"]
                 usage = body.get("usage", {})
+                if not (text or "").strip() and attempt == 0:
+                    # the gateway sometimes returns empty content; retry once
+                    time.sleep(2)
+                    continue
                 self.calls.append({
                     "model": self.model, "latency_ms": round((time.perf_counter() - started) * 1000, 1),
                     "tokens_in": usage.get("prompt_tokens"), "tokens_out": usage.get("completion_tokens"),
