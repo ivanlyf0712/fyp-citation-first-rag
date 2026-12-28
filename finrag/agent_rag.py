@@ -74,7 +74,13 @@ Rules:
 
 EXPAND_PROMPT = """Rewrite the question as three short search queries, using the
 wording an annual report would use. Prefer the formal line-item names.
-Reply with JSON only: {{"queries": ["...", "...", "..."]}}
+Also write:
+- "hyde": one sentence the annual report would plausibly contain that answers
+  the question (you may invent the number; use the report's wording);
+- "label": the single line-item name the report would use, exactly as a row
+  label would look.
+Reply with JSON only:
+{{"queries": ["...", "...", "..."], "hyde": "...", "label": "..."}}
 
 Question: {question}"""
 
@@ -146,9 +152,13 @@ def expand_query(client, question: str) -> list[str]:
             [{"role": "user", "content": EXPAND_PROMPT.format(question=question)}])
         turn = parse_turn(text) or {}
         variants = [str(v).strip() for v in turn.get("queries", []) if str(v).strip()]
+        for key in ("hyde", "label"):
+            value = str(turn.get(key, "") or "").strip()
+            if value:
+                variants.append(value)
         extra = [canonical for stem, canonical in FINANCE_SYNONYMS.items()
                  if stem in question.lower() and canonical not in variants]
-        return list(dict.fromkeys([question] + variants + extra))[:5]
+        return list(dict.fromkeys([question] + variants + extra))[:8]
     except Exception:                                    # noqa: BLE001
         return [question]
 
