@@ -56,6 +56,8 @@ empty). The rule is kept; robustly closing the gap needs a scorer that accepts
 The remaining failures are almost all the flagged ambiguous-gold items (C11/C12
 gross vs net, PA02 "funding", PA08 "after provisions", PA09, PA19, PB02).
 
+A tool-call budget of 8 instead of 6 scored 55/65 — no gain, so the budget stays 6.
+
 ## Synthetic paraphrase training (28 Dec)
 
 593 base questions → 3 casual rewrites each → 5,193 pairs (right row + 2 wrong
