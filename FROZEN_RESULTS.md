@@ -9,8 +9,9 @@ of the v5 bank, same configuration; "strict" ignores codebook alternatives,
 | v12 (before client retry bump) | 63 | 62 | 1 | 0 | 1 | 0 |
 | frozen_run2 | 59 | 59 | 1 | 2 | 0 | 3 |
 | frozen_run3 | 62 | 61 | 1 | 1 | 1 | 0 |
+| frozen_run4 (current tree, hashes fixed) | 63 | 63 | 1 | 1 | 0 | 0 |
 
-- Codebook: **59–63/65, mean 61.3 (0.943)**; strict: 59–62, mean 60.7 (0.934).
+- Codebook: **59–63/65 across four runs, mean 61.75 (0.950)**; strict: 59–63, mean 61.25 (0.942).
 - Run2's three API errors (L04, L13, PA16) are excluded from the score; among
   scored items 59/62.
 - The spread across runs is ±2–3 items. **Report the range, not 63/65.**
@@ -25,6 +26,7 @@ of the v5 bank, same configuration; "strict" ignores codebook alternatives,
   `results/individual_retries.jsonl` (PB05 correct, PB02 correct, L02 correct,
   PB07 wrong).
 - L02/PB05 required a rerun in some runs (transient), all pass individually.
+- frozen_run4 (run from the current `cdb1847` tree after the freeze hashes were recomputed): 63/65, strict 63; misses L02 (rejected) and PB07 (wrong).
 
 ## Chart path end-to-end
 

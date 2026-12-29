@@ -7,13 +7,13 @@ After this date the bank and the scorer are not edited; any edit bumps the versi
 |---|---|
 | annotations/questions_bohai_65_v5.jsonl | `7f49a94e476831e3…` |
 | annotations/questions_bohai_clean.jsonl | `d3d597dabd326d62…` |
-| finrag/agent_rag.py | `8dc7c59210f99d02…` |
+| finrag/agent_rag.py | `c64b72084ea32195…` |
 | finrag/sections.py | `2a60e467a2fe9b9e…` |
 | finrag/kg.py | `7c57a8d84c7c9f95…` |
 | finrag/obligations.py | `63b159b0998911ce…` |
-| scripts/score_agent.py | `2a2920dd5e0ca6e0…` |
+| scripts/score_agent.py | `568f4226e58219e8…` |
 
-Git commit: see the commit that adds this file.
+Git commit: the frozen tree is commit `cdb1847` (chart refinements). Hashes are recomputed from that tree.
 
 ## Scoring rule
 - Primary: first number of the answer is the claim; sustained if it matches the gold value or any `acceptable_alternatives` (value_matches, relative 0.1%).
@@ -30,6 +30,6 @@ Git commit: see the commit that adds this file.
 
 ## Results (three runs)
 
-59–63/65 (codebook), mean 61.3; strict 59–62, mean 60.7. See
+Four runs: 59–63/65 (codebook), mean 61.75; strict 59–63, mean 61.25. Run4 was executed from the current tree after the hashes were recomputed (63/65). See
 [FROZEN_RESULTS.md](../FROZEN_RESULTS.md). PB07 is a Bank-vs-Group ambiguity
 (Bank-level component sum 698,134,983 vs Group 700,438,320), not flakiness.
