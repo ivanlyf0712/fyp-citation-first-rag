@@ -62,7 +62,7 @@ def main() -> int:
     model = CLIPModel.from_pretrained("openai/clip-vit-base-patch32")
     processor = CLIPProcessor.from_pretrained("openai/clip-vit-base-patch32")
     data = np.load(CACHE, allow_pickle=True)
-    page_vecs, texts = data["vecs"], list(data["texts"])
+    page_vecs = data["vecs"]
     questions = load_jsonl(Path(args.questions))
     if args.limit:
         questions = questions[:args.limit]

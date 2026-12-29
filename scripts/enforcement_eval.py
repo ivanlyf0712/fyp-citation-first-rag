@@ -15,7 +15,6 @@ withheld. This is the measurement the whole project rests on.
 from __future__ import annotations
 
 import argparse
-import json
 import sys
 from pathlib import Path
 from types import SimpleNamespace

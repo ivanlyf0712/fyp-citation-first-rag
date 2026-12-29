@@ -94,7 +94,7 @@ tables (average balances), p24 composition tables, p269 pledged assets. Fixes:
 ## Codebook-sourced corrections (28 Dec)
 
 Five flagged gold rows were corrected from authoritative definitions
-([CODEBOOK_SOURCES.md](docs/CODEBOOK_SOURCES.md)): C11/PA08 default to net loans,
+([CODEBOOK_SOURCES.md](../docs/CODEBOOK_SOURCES.md)): C11/PA08 default to net loans,
 C12/PA09 to "Deposits from customers", PA02 to "Interest expenses" (not the
 "Changes in interest expense" variance table). **v4: 60/65 (0.92)** vs 56-57/65
 before; per set L 22/22, C 12/14, PA 18/19, PB 8/10. Remaining: C11/C12 (model

@@ -31,7 +31,7 @@ Git commit: the frozen tree is commit `cdb1847` (chart refinements). Hashes are 
 ## Results (three runs)
 
 Four runs: 59–63/65 (codebook), mean 61.75; strict 59–63, mean 61.25. Run4 was executed from the current tree after the hashes were recomputed (63/65). See
-[FROZEN_RESULTS.md](../FROZEN_RESULTS.md). PB07 is a Bank-vs-Group ambiguity
+[FROZEN_RESULTS.md](../reports/FROZEN_RESULTS.md). PB07 is a Bank-vs-Group ambiguity
 (Bank-level component sum 698,134,983 vs Group 700,438,320), not flakiness.
 
 

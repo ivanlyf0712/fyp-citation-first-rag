@@ -37,7 +37,7 @@ divide.
 | net margin on operating income | p12 + p18 | 0.2063 | 0.2063 ✓ |
 
 **5/5**, with two citations per answer and no language-model arithmetic.
-[scripts/multihop_eval.py](scripts/multihop_eval.py), [MULTIHOP.md](MULTIHOP.md).
+[scripts/multihop_eval.py](../scripts/multihop_eval.py), [MULTIHOP.md](MULTIHOP.md).
 
 ## What failed
 

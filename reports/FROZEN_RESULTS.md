@@ -1,6 +1,6 @@
 # Frozen-bank results (29 Dec 2026)
 
-See [docs/FREEZE.md](docs/FREEZE.md) for hashes and the scoring rule. Three runs
+See [docs/FREEZE.md](../docs/FREEZE.md) for hashes and the scoring rule. Three runs
 of the v5 bank, same configuration; "strict" ignores codebook alternatives,
 "codebook" accepts them (PB02 Bank-level 11,385,354).
 

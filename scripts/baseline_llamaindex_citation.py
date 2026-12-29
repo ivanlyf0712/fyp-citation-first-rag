@@ -16,7 +16,6 @@ from pathlib import Path
 import re
 
 import pymupdf
-import requests
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
@@ -35,7 +34,6 @@ Answer:"""
 
 
 def main() -> int:
-    import llama_index.core as core
     from llama_index.core import Document, VectorStoreIndex
     from llama_index.core.node_parser import SentenceSplitter
     from llama_index.core.prompts import PromptTemplate
@@ -72,7 +70,7 @@ def main() -> int:
             try:
                 response = engine.query(q["question"])
                 text = str(response)
-            except Exception as exc:                       # noqa: BLE001
+            except Exception:                              # noqa: BLE001
                 text = ""
             text = re.sub(r"\[\d+\]", " ", text)      # citation markers, not claims
             nums = answer_numbers(text)

@@ -5,15 +5,15 @@ Original plan: the CAES9542 progress report of 30 November 2026, summarised in
 
 | original plan (from the report) | current state | evidence |
 |---|---|---|
-| Four verification levels: support, year column, scope, sufficiency | **All four exist**; L1–L3 are in the main loop, L4 is opt-in and over-refuses | paired benchmark; 175 cases; [JUDGE_OBLIGATIONS.md](../JUDGE_OBLIGATIONS.md) |
+| Four verification levels: support, year column, scope, sufficiency | **All four exist**; L1–L3 are in the main loop, L4 is opt-in and over-refuses | paired benchmark; 175 cases; [JUDGE_OBLIGATIONS.md](../reports/JUDGE_OBLIGATIONS.md) |
 | **L3 scope check** (Dec 2026) | Built: typed graph (7,048 nodes / 14,701 edges), statement family, note topic, equity rule; captures segment/related-party and equity-scope errors | wrong-scope 0/25 accepted; v7 fixes |
 | **Blind 30 with a second annotator** (Jan 2027) | Protocol + template written; not collected — **human dependency** | [BLIND_PROTOCOL.md](BLIND_PROTOCOL.md) |
-| **Charts at query time** (Feb–Mar 2027) | `read_chart` tool + vision model; automatic localisation via `search_figures` (labels printed inside the figure): gold figure top-1 4/5, top-2 5/5. Agent end-to-end 5/5 with no oracle id. Local Qwen 3B reads the top crop 4/5 (V05 top-1 is the logo). CLIP pixels alone 3/5 top-1 | [CHART_QUERY.md](../CHART_QUERY.md), [CHART_AGENT.md](../CHART_AGENT.md), [CHART_AUTO.md](../CHART_AUTO.md), [FIGURE_PIXELS.md](../FIGURE_PIXELS.md) |
-| **Page-image arm** | Pooled CLIP baseline 16/65 (retrieval ceiling 19/65 top-2); tiling the page 3x3 lifts the ceiling to 35/65 top-2 with the same CLIP weights and no OCR; the reading arm has not been rerun on the tiled retriever | [BASELINE_PAGE.md](../BASELINE_PAGE.md), [PAGE_PIXELS.md](../PAGE_PIXELS.md) |
-| Single filing (Bohai) | **88 filings, 17,430 pages, 574,430 units** | [CORPUS.md](../CORPUS.md) |
-| "Baselines weaker except easy questions" | LlamaIndex default RAG, CitationQueryEngine, chunk RAG, CLIP, verification-off; **significant advantage on the cleaned bank** | [COMPARE_V2.md](../COMPARE_V2.md) |
+| **Charts at query time** (Feb–Mar 2027) | `read_chart` tool + vision model; automatic localisation via `search_figures` (labels printed inside the figure): gold figure top-1 4/5, top-2 5/5. Agent end-to-end 5/5 with no oracle id. Local Qwen 3B reads the top crop 4/5 (V05 top-1 is the logo). CLIP pixels alone 3/5 top-1 | [CHART_QUERY.md](../reports/CHART_QUERY.md), [CHART_AGENT.md](../reports/CHART_AGENT.md), [CHART_AUTO.md](../reports/CHART_AUTO.md), [FIGURE_PIXELS.md](../reports/FIGURE_PIXELS.md) |
+| **Page-image arm** | Pooled CLIP baseline 16/65 (retrieval ceiling 19/65 top-2); tiling the page 3x3 lifts the ceiling to 35/65 top-2 with the same CLIP weights and no OCR; the reading arm has not been rerun on the tiled retriever | [BASELINE_PAGE.md](../reports/BASELINE_PAGE.md), [PAGE_PIXELS.md](../reports/PAGE_PIXELS.md) |
+| Single filing (Bohai) | **88 filings, 17,430 pages, 574,430 units** | [CORPUS.md](../reports/CORPUS.md) |
+| "Baselines weaker except easy questions" | LlamaIndex default RAG, CitationQueryEngine, chunk RAG, CLIP, verification-off; **significant advantage on the cleaned bank** | [COMPARE_V2.md](../reports/COMPARE_V2.md) |
 | Selling point: evidence-sufficiency contracts | Positioned against the 2026 literature; **L2 cell matching is prior art** (Kaya 2026); the contract + cost is the claim | [POSITIONING.md](research/POSITIONING.md) |
-| Question quality not planned | **Audited**: 35/65 flagged; codebook + 5 sourced gold corrections; clean subset | [AUDIT_QUESTION_BANK.md](../AUDIT_QUESTION_BANK.md), [CODEBOOK_SOURCES.md](CODEBOOK_SOURCES.md) |
+| Question quality not planned | **Audited**: 35/65 flagged; codebook + 5 sourced gold corrections; clean subset | [AUDIT_QUESTION_BANK.md](../reports/AUDIT_QUESTION_BANK.md), [CODEBOOK_SOURCES.md](CODEBOOK_SOURCES.md) |
 
 ## What this round refined in the program
 
@@ -26,13 +26,13 @@ Original plan: the CAES9542 progress report of 30 November 2026, summarised in
 3. **Fixed ranking from the audit**: interest-rate/average-balance tables
    ×0.35, "Gross …" labels ×0.5, pledged-assets rows ×0.4, equity-scope rule
    narrowed (a page cross-reference had marked whole pages as equity).
-4. **Chart localisation** ([CHART_AUTO.md](../CHART_AUTO.md)): a figure now has
+4. **Chart localisation** ([CHART_AUTO.md](../reports/CHART_AUTO.md)): a figure now has
    its own BM25 index over the labels printed inside its box. In the general
    index a chart is never found (its few label words lose to thousands of body
    words); label search puts the gold figure first on 4/5 questions and top-2
    on 5/5, so `read_chart` no longer needs an oracle unit id. Figure captions
    are a fallback. Pixel-level CLIP on the crops gets 3/5
-   ([FIGURE_PIXELS.md](../FIGURE_PIXELS.md)): the labels are text-layer, so
+   ([FIGURE_PIXELS.md](../reports/FIGURE_PIXELS.md)): the labels are text-layer, so
    pixels are the fallback for image-only charts, not the primary localiser.
 
 ## Still missing (plan → system)
@@ -44,7 +44,7 @@ Original plan: the CAES9542 progress report of 30 November 2026, summarised in
   (top-2 19/65 -> 35/65) but the 16/65 arm was run on pooled CLIP;
 - image-only charts (no text-layer labels): the pixel localiser is weak
   (CLIP 3/5 top-1) even though page tiling helps; pixel retrieval is measured in
-  [FIGURE_PIXELS.md](../FIGURE_PIXELS.md) and [PAGE_PIXELS.md](../PAGE_PIXELS.md);
+  [FIGURE_PIXELS.md](../reports/FIGURE_PIXELS.md) and [PAGE_PIXELS.md](../reports/PAGE_PIXELS.md);
 - second-annotator validation of the codebook.
 
 ## Timeline check (from the report)

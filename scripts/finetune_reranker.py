@@ -13,7 +13,6 @@ from __future__ import annotations
 
 import random
 import sys
-from collections import Counter
 from pathlib import Path
 from types import SimpleNamespace
 

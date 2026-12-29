@@ -5,7 +5,7 @@ Same filings, same questions, same answer model (`deepseek-chat`), same scoring
 
 | system | concept (14) | paraphrase (19) | verification | source |
 |---|---|---|---|---|
-| **citation-first pipeline (ours)** | **12.7** | **12.7** | L1–L2, L3 in progress | [RESULTS.md](RESULTS.md) |
+| **citation-first pipeline (ours)** | **12.7** | **12.7** | L1–L2, L3 in progress | [RESULTS.md](../RESULTS.md) |
 | LlamaIndex 0.14.26 — CitationQueryEngine | 10 | 12 | inline `[n]`, none checked | [BASELINE_LLAMAINDEX_CITATION.md](BASELINE_LLAMAINDEX_CITATION.md) |
 | LlamaIndex 0.14.26 — default RAG | 9 | 11 | none | [BASELINE_LLAMAINDEX.md](BASELINE_LLAMAINDEX.md) |
 | chunk RAG (same retrieval budget) | 12 | 9 | none | [BASELINE_CHUNK.md](BASELINE_CHUNK.md) |

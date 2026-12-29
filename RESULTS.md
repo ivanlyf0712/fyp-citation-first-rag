@@ -22,7 +22,7 @@ result; earlier files are in `results/history/`.
   LlamaIndex CitationQueryEngine 36/65, CLIP 20/65. McNemar vs agent:
   LlamaIndex p=0.005, chunk p=0.037, CitationQueryEngine p=0.002, CLIP <0.001,
   verification-off p=0.617. (On the earlier wording the LlamaIndex difference was
-  not significant, p=0.31.) See [COMPARE_V2.md](COMPARE_V2.md).
+  not significant, p=0.31.) See [COMPARE_V2.md](reports/COMPARE_V2.md).
 - **Structured judge** on paired cases: 168/175 agreement with construction
   labels; on natural answers without gold it cannot see wrong values
   (46/54 correct accepted, 9/11 wrong accepted).
@@ -53,7 +53,7 @@ result; earlier files are in `results/history/`.
 Rates: concept-first **0.90**, paraphrase **0.60** overall.
 
 **Corrected for question quality:** three of the ten paraphrase questions are
-ambiguous (see [AUDIT.md](AUDIT.md)). On the seven well-posed ones the three runs
+ambiguous (see [AUDIT.md](reports/AUDIT.md)). On the seven well-posed ones the three runs
 score 6/7, 7/7, 4/7 — **mean 0.81**. Report both numbers; the gap is the
 instrument, not the system.
 
@@ -104,7 +104,7 @@ items), not invented numbers.
 BOC Hong Kong Holdings 2024, 313 pages, 9,819 units, 10 machine-mapped questions
 (reviewed): **6 correct, 4 wrong** — 0.60, against 0.86 on the concept set for
 Bohai. The failures are the same class: one ambiguous metric and three
-period/version picks. [BOCHK.md](BOCHK.md).
+period/version picks. [BOCHK.md](reports/BOCHK.md).
 
 ## A second document (Chinese)
 
@@ -119,12 +119,12 @@ Chinese questions, by arm:
 
 Indexing the header with each row was the difference: 0.20 → 0.73, because the
 year is a column heading and matched nothing before. The agent answers 7 of 15,
-with 4 wrong and 4 rejected. Detail in [TENCENT.md](TENCENT.md).
+with 4 wrong and 4 rejected. Detail in [TENCENT.md](reports/TENCENT.md).
 
 ## The verification ladder (controlled cases)
 
 Cases built from real Bohai rows; counts are accepted/total under each level
-([SUFFICIENCY_BENCH.md](SUFFICIENCY_BENCH.md)).
+([SUFFICIENCY_BENCH.md](reports/SUFFICIENCY_BENCH.md)).
 
 | condition | L1 | +L2 | +L3 | +L4 |
 |---|---|---|---|---|
@@ -148,12 +148,12 @@ and the last one now has a measured cost.
 BOC's board-composition chart is read once by a vision model (32 values, all
 correct), stored on the figure unit, and cited like any other evidence. Five
 chart-only questions: **3/5** (3/4 once the ambiguous attendance question is
-excluded), stable over three runs. [CHARTS.md](CHARTS.md).
+excluded), stable over three runs. [CHARTS.md](reports/CHARTS.md).
 
 ## Baseline: chunk RAG without verification
 
 1,366 text chunks (700 chars), same model, same questions, same top-5 budget and
-reranker — only the unit and the checks differ ([BASELINE_CHUNK.md](BASELINE_CHUNK.md)).
+reranker — only the unit and the checks differ ([BASELINE_CHUNK.md](reports/BASELINE_CHUNK.md)).
 
 | set | chunk RAG | citation-first |
 |---|---|---|

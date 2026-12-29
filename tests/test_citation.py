@@ -2,12 +2,11 @@
 
 from __future__ import annotations
 
-import pytest
 
-from finrag.citations import Citation, check_coverage, check_support, verify
-from finrag.estate import CELL_METRIC
-from finrag.pipeline import CITATION_FIRST, PASSAGE_FIRST, CitationFirst
-from finrag.units import build_units, required_for_total
+from finrag.legacy.citations import Citation, check_coverage, check_support
+from finrag.legacy.estate import CELL_METRIC
+from finrag.legacy.pipeline import CITATION_FIRST, PASSAGE_FIRST, CitationFirst
+from finrag.legacy.units import build_units, required_for_total
 
 
 def test_units_cover_every_observation(corpus):
@@ -49,7 +48,7 @@ def test_passage_first_returns_a_partial_sum(corpus, corpus_dir):
     pipe = CitationFirst(corpus, corpus_dir)
     answer = pipe.ask("What is the total exposure for Harbour Finance for FY2024?",
                       PASSAGE_FIRST)
-    cells = sum(1 for u in pipe.units
+    _cells = sum(1 for u in pipe.units
                 if u.entity == "Harbour Finance" and u.metric == CELL_METRIC)
     if answer.status == "answered":
         assert answer.coverage is not None

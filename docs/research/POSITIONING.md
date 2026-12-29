@@ -46,7 +46,7 @@ are passage-level attribution.
 | scope | statement family / note topic matches the question | wrong scope 0/25 accepted (was 14/25) |
 | sufficiency | operands, metric, year column for a computed answer | costs 9/65 sufficient answers (14%) |
 
-Sources: [SUFFICIENCY_BENCH.md](../../SUFFICIENCY_BENCH.md), [LADDER.md](../../LADDER.md).
+Sources: [SUFFICIENCY_BENCH.md](../../reports/SUFFICIENCY_BENCH.md), [LADDER.md](../../reports/LADDER.md).
 The graph behind scope has 7,048 nodes and 14,701 edges for the Bohai filing.
 
 ## Evidence at scale
@@ -54,7 +54,7 @@ The graph behind scope has 7,048 nodes and 14,701 edges for the Bohai filing.
 Merging the five English filings (75,591 units) drops value-R@5 from ~0.9 to
 **0.06** for the same questions without a company name: retrieval returns another
 bank's row. Entity scope at the document level is the same failure as L3 one
-scale up ([SCALE.md](../../SCALE.md)). It adds a further obligation class —
+scale up ([SCALE.md](../../reports/SCALE.md)). It adds a further obligation class —
 *entity* — to the contract.
 
 ## A correction on model choice (26 Dec)
@@ -64,7 +64,7 @@ The earlier `deepseek-reasoner` paraphrase gain (0.76) was measured with the
 the time. With the cap raised to 4,000: concept 0.64, paraphrase A 0.58,
 paraphrase B 0.50 — no better than `deepseek-chat` (0.86 / 0.67 / 0.60), and more
 rejections. **Changing the selection model is not an accuracy lever.** Records:
-[IMPROVEMENTS.md](../../IMPROVEMENTS.md).
+[IMPROVEMENTS.md](../../reports/IMPROVEMENTS.md).
 
 ## Experiments that would make it a paper
 

@@ -2,7 +2,6 @@
 """Fine-tune the reranker on the generated paraphrase training pairs."""
 from __future__ import annotations
 
-import json
 import random
 import sys
 from pathlib import Path

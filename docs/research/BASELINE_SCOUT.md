@@ -20,7 +20,7 @@ keep it and extend it rather than rebuilding from scratch.
 
 This is deliberately the standard, untuned "naïve RAG" point. It is not expected to
 beat the citation-first pipeline; it provides the recognised external implementation
-that the project's hand-written [`BASELINE_CHUNK.md`](/Users/ivanlee/Documents/FYP/6-Code/BASELINE_CHUNK.md)
+that the project's hand-written [`BASELINE_CHUNK.md`](../../reports/BASELINE_CHUNK.md)
 does not. That file already supplies the matched-retrieval-budget comparator
 (700-character chunks, BM25 + dense + RRF, reranker, top-5). The new baseline answers
 the separate question: *what does a mainstream framework's out-of-the-box RAG do on
@@ -48,7 +48,7 @@ created a baseline in the working tree. This agent installed nothing and did not
 those files.
 
 - New: [`scripts/baseline_llamaindex.py`](/Users/ivanlee/Documents/FYP/6-Code/scripts/baseline_llamaindex.py)
-  (00:45) and [`BASELINE_LLAMAINDEX.md`](/Users/ivanlee/Documents/FYP/6-Code/BASELINE_LLAMAINDEX.md)
+  (00:45) and [`BASELINE_LLAMAINDEX.md`](../../reports/BASELINE_LLAMAINDEX.md)
   (00:46).
 - Installed by the parallel job (observed at 00:47): `llama-index-core 0.14.26`,
   `llama-index-embeddings-huggingface 0.9.0`, `llama-index-llms-openai 0.9.1` and
@@ -86,7 +86,7 @@ defensible and should be described precisely.
 | Cached models | `BAAI/bge-small-en-v1.5` (133 MB weights), `BAAI/bge-m3` (4.3 GB cache), `BAAI/bge-reranker-base` (1.1 GB cache) |
 | Offline check | bge-small loaded with `HF_HUB_OFFLINE=1`, `TRANSFORMERS_OFFLINE=1` and `local_files_only=True`; 384-d vector produced. No new model download needed. |
 | Docker | CLI exists at `/usr/local/bin/docker`, but the daemon is not running |
-| Existing baselines | custom chunk RAG, verification-off agent, CLIP page retrieval, and now the parallel LlamaIndex retrieval baseline ([`BASELINE_CHUNK.md`](/Users/ivanlee/Documents/FYP/6-Code/BASELINE_CHUNK.md), [`BASELINE_NO_CHECK.md`](/Users/ivanlee/Documents/FYP/6-Code/BASELINE_NO_CHECK.md), [`BASELINE_PAGE.md`](/Users/ivanlee/Documents/FYP/6-Code/BASELINE_PAGE.md), [`BASELINE_LLAMAINDEX.md`](/Users/ivanlee/Documents/FYP/6-Code/BASELINE_LLAMAINDEX.md)) |
+| Existing baselines | custom chunk RAG, verification-off agent, CLIP page retrieval, and now the parallel LlamaIndex retrieval baseline ([`BASELINE_CHUNK.md`](../../reports/BASELINE_CHUNK.md), [`BASELINE_NO_CHECK.md`](../../reports/BASELINE_NO_CHECK.md), [`BASELINE_PAGE.md`](../../reports/BASELINE_PAGE.md), [`BASELINE_LLAMAINDEX.md`](../../reports/BASELINE_LLAMAINDEX.md)) |
 | PDFs | Bohai 277 pp / 754,562 chars; BOC HK 313 pp / 699,781 chars; Tencent 282 pp / 193,138 chars — 872 pages, ~1.65 M chars |
 
 The HF cache path matters: LlamaIndex's `HuggingFaceEmbedding` defaults its
@@ -186,7 +186,7 @@ the reader package).
 ## Recommended baseline — exact plan
 
 The core retrieval half of this plan has effectively been run in parallel: see
-[`BASELINE_LLAMAINDEX.md`](/Users/ivanlee/Documents/FYP/6-Code/BASELINE_LLAMAINDEX.md).
+[`BASELINE_LLAMAINDEX.md`](../../reports/BASELINE_LLAMAINDEX.md).
 That implementation uses LlamaIndex indexing/retrieval plus the shared short prompt,
 not the native LLM or citation engine. The material below is the from-scratch
 full-framework configuration and the extension path for the parts still missing
@@ -202,7 +202,7 @@ without checking with the lead.
 - **Chunking:** LlamaIndex default `SentenceSplitter` (1,024 tokens, 200 overlap).
   With one page per document, most pages become one chunk; this is the deliberately
   untuned page-level "naïve RAG" point. The existing matched-chunk baseline is
-  [`BASELINE_CHUNK.md`](/Users/ivanlee/Documents/FYP/6-Code/BASELINE_CHUNK.md).
+  [`BASELINE_CHUNK.md`](../../reports/BASELINE_CHUNK.md).
 - **Retrieval:** default dense retriever, `similarity_top_k=5`. No BM25, no reranker,
   no query expansion. (The existing pipeline uses all three; the existing chunk
   baseline includes BM25/RRF/reranker.)
@@ -580,5 +580,5 @@ rather than spending the timebox on it.
 Star counts and package versions in this report were checked on 26 Dec 2026. The
 only new result quoted is the parallel job's 8/14 and 8/19 Bohai baseline; the
 12/14 comparison comes from the existing
-[`BASELINE_CHUNK.md`](/Users/ivanlee/Documents/FYP/6-Code/BASELINE_CHUNK.md), and
+[`BASELINE_CHUNK.md`](../../reports/BASELINE_CHUNK.md), and
 the extensions in this plan still need to be run.

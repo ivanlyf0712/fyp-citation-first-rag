@@ -23,11 +23,10 @@ from __future__ import annotations
 
 import hashlib
 import json
-import math
 import re
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any, Iterable
+from typing import Any
 
 import pymupdf
 from PIL import Image, ImageDraw, ImageFont
@@ -454,7 +453,7 @@ def verify_text_layer(corpus: Corpus, out_dir: Path) -> dict[str, Any]:
     Returns a report; raises `AssertionError` on any violation.
     """
     out_dir = Path(out_dir)
-    docs = {d.doc_id: d for d in corpus.documents}
+    _docs = {d.doc_id: d for d in corpus.documents}
     by_page: dict[tuple[str, int], list[Observation]] = {}
     for fact in corpus.facts.values():
         for obs in fact.observations:

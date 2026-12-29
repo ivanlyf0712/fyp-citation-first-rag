@@ -26,7 +26,7 @@ from .citations import Citation, Coverage, Verdict, verify
 from .documents import Corpus
 from .estate import CELL_METRIC, COUNTERPARTIES, DESKS, ENTITIES, PERIOD
 from .probes import Probe
-from .retrieve import Bm25Index, Chunk
+from ..retrieve import Bm25Index, Chunk
 from .units import Unit, build_units, required_for_total
 
 CITATION_FIRST = "citation_first"

@@ -18,7 +18,7 @@ from __future__ import annotations
 from collections import defaultdict
 from typing import Any, Iterable
 
-from . import metrics
+from .. import metrics
 
 ANSWERED = {"answered"}
 
@@ -48,7 +48,7 @@ def citation_quality(records: Iterable[dict]) -> dict[str, Any]:
             continue
         cited_values = [c["value"] for c in r["citations"] if c["value"] is not None]
         required = r.get("required_scopes") or []
-        cited_scopes = len({c["doc_id"] + str(c["page"]) for c in r["citations"]})
+        _cited_scopes = len({c["doc_id"] + str(c["page"]) for c in r["citations"]})
         per_mode[r["mode"]].append({
             "coverage": (r["coverage"] or {}).get("ratio", 1.0),
             "precision": metrics.citation_precision_recall(

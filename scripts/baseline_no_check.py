@@ -18,7 +18,7 @@ from types import SimpleNamespace
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from finrag.agent_rag import Tools, run, score_answer, value_matches  # noqa: E402
+from finrag.agent_rag import Tools, run, score_answer  # noqa: E402
 from finrag.llm import DeepSeekClient  # noqa: E402
 from finrag.real_eval import load_jsonl  # noqa: E402
 from finrag.sections import attach_sections  # noqa: E402

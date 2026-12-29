@@ -17,7 +17,7 @@ sys.path.insert(0, str(ROOT))
 
 @pytest.fixture(scope="session")
 def built(tmp_path_factory):
-    from finrag.documents import build_corpus, verify_text_layer
+    from finrag.legacy.documents import build_corpus, verify_text_layer
 
     out = tmp_path_factory.mktemp("corpus")
     corpus = build_corpus(out)

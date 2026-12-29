@@ -17,8 +17,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from finrag.documents import build_corpus, verify_text_layer  # noqa: E402
-from finrag.estate import PERIOD, SEED, build_positions, gold_totals  # noqa: E402
+from finrag.legacy.documents import build_corpus, verify_text_layer  # noqa: E402
+from finrag.legacy.estate import PERIOD, SEED, build_positions, gold_totals  # noqa: E402
 
 
 def main() -> int:

@@ -12,7 +12,6 @@ countable; a mis-transcription becomes impossible.
 
 from __future__ import annotations
 
-import re
 
 from .agent_rag import Tools, verify_answer
 from .ingest import parse_numbers

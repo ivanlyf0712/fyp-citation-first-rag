@@ -15,7 +15,6 @@ so the numbers can be eyeballed rather than trusted.
 from __future__ import annotations
 
 import argparse
-import sys
 import time
 from pathlib import Path
 
@@ -122,7 +121,7 @@ def main() -> int:
         if best >= 0.5:
             matched += 1
 
-    lines = [f"# Table extraction on a real filing", "",
+    lines = ["# Table extraction on a real filing", "",
              f"`{pdf.name}`, first {args.pages} pages.", "",
              "| tool | tables | cells | mean cells/table | time |",
              "|---|---|---|---|---|"]

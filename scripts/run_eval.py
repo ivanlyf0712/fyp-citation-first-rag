@@ -15,10 +15,10 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from finrag.documents import load_corpus  # noqa: E402
-from finrag.evaluate import outcome, summarise  # noqa: E402
-from finrag.pipeline import CITATION_FIRST, PASSAGE_FIRST, CitationFirst, run_probe  # noqa: E402
-from finrag.probes import build_probes, probe_digest  # noqa: E402
+from finrag.legacy.documents import load_corpus  # noqa: E402
+from finrag.legacy.evaluate import outcome, summarise  # noqa: E402
+from finrag.legacy.pipeline import CITATION_FIRST, PASSAGE_FIRST, CitationFirst, run_probe  # noqa: E402
+from finrag.legacy.probes import build_probes, probe_digest  # noqa: E402
 
 
 def main() -> int:

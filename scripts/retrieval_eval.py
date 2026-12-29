@@ -17,8 +17,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from finrag.documents import load_corpus  # noqa: E402
-from finrag.probes import build_probes  # noqa: E402
+from finrag.legacy.documents import load_corpus  # noqa: E402
+from finrag.legacy.probes import build_probes  # noqa: E402
 from finrag.retrieve import Bm25Index, evaluate  # noqa: E402
 
 

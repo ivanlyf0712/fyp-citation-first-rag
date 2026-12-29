@@ -13,7 +13,7 @@ the annotated pairs, the LLM is not needed for that step.
 from __future__ import annotations
 
 import sys
-from collections import Counter, defaultdict
+from collections import defaultdict
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -69,7 +69,6 @@ def main() -> int:
     def features(question: str, qv, idxs: list[int]) -> np.ndarray:
         pairs = [(question, labels[i]) for i in idxs]
         cross = reranker.predict(pairs) if pairs else []
-        bm = {int(d): s for d, s in zip(*[iter([])] * 2)}  # placeholder
         out = []
         for i, c in zip(idxs, cross):
             label = labels[i]

@@ -2,7 +2,6 @@
 """Statistics for every parsed filing; writes CORPUS.md."""
 from __future__ import annotations
 
-import json
 import sys
 from pathlib import Path
 

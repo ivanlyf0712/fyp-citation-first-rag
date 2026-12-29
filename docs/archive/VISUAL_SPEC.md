@@ -62,4 +62,4 @@ merged into the units (`scripts/apply_figures.py`), so a chart answer cites the
 figure and is checked against its extracted numbers.
 
 Five chart-only questions: **2 correct, 1 wrong, 1 rejected, 1 declined**
-([CHARTS.md](../CHARTS.md)). The failures are question wording, not vision.
+([CHARTS.md](../../reports/CHARTS.md)). The failures are question wording, not vision.

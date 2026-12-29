@@ -17,7 +17,6 @@ scores it; this module takes the prior step and makes it a first-class *input*.
 from __future__ import annotations
 
 from dataclasses import dataclass
-from pathlib import Path
 from typing import Iterable
 
 from .documents import Corpus

@@ -2,7 +2,6 @@
 """External validation: run the agent on the open FinanceBench questions."""
 from __future__ import annotations
 
-import argparse
 import json
 import re
 import sys
@@ -15,7 +14,7 @@ from types import SimpleNamespace
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from finrag.agent_rag import Tools, answer_numbers, run, score_answer, value_matches  # noqa: E402
+from finrag.agent_rag import Tools, answer_numbers, run, value_matches  # noqa: E402
 from finrag.llm import DeepSeekClient  # noqa: E402
 from finrag.real_eval import load_jsonl  # noqa: E402
 from finrag.sections import attach_sections  # noqa: E402
@@ -37,9 +36,6 @@ def gold_number(text: str) -> float | None:
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--limit", type=int, default=0)
-    args = ap.parse_args()
     from sentence_transformers import CrossEncoder
     reranker = CrossEncoder("BAAI/bge-reranker-base")
 

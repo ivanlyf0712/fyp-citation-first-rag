@@ -19,10 +19,10 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from finrag import metrics  # noqa: E402
-from finrag.documents import load_corpus  # noqa: E402
-from finrag.probes import build_probes  # noqa: E402
+from finrag.legacy.documents import load_corpus  # noqa: E402
+from finrag.legacy.probes import build_probes  # noqa: E402
 from finrag.retrieve import Bm25Index  # noqa: E402
-from finrag.visual import ClipIndex, render_pages  # noqa: E402
+from finrag.legacy.visual import ClipIndex, render_pages  # noqa: E402
 
 
 def score(ranked_fn) -> dict:

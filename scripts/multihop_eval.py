@@ -15,8 +15,7 @@ from types import SimpleNamespace
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from finrag.agent_rag import value_matches  # noqa: E402
-from finrag.graph import UnitGraph, is_primary  # noqa: E402
+from finrag.graph import is_primary  # noqa: E402
 from finrag.ingest import parse_numbers  # noqa: E402
 from finrag.real_eval import load_jsonl  # noqa: E402
 from finrag.retrieve import Bm25Index, Chunk  # noqa: E402
@@ -47,7 +46,6 @@ def value_of(quote: str) -> float | None:
 def main() -> int:
     raw = attach_sections(load_jsonl(Path("annotations/corpus/units.jsonl")))
     rows = [SimpleNamespace(**u) for u in raw if u.get("source") == "docling-row"]
-    graph = UnitGraph.build(rows)
 
     index = Bm25Index()
     for u in rows:

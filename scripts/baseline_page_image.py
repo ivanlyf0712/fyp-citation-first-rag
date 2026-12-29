@@ -44,7 +44,7 @@ def main() -> int:
     processor = CLIPProcessor.from_pretrained(model_id)
 
     print("rendering pages…", flush=True)
-    images, texts, numbers = [], [], []
+    images, texts = [], []
     with pymupdf.open(PDF) as doc:
         for page in doc:
             pix = page.get_pixmap(dpi=72)

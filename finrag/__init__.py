@@ -1,6 +1,7 @@
-"""finrag — a multimodal graph pipeline for financial documents.
+"""finrag — citation-first verification over financial documents.
 
-Milestone 1 covers the corpus, the facts and the graph. See docs/SPEC.md.
+Current specification: docs/SPEC.md. The archived synthetic-corpus / permission
+direction lives in finrag/legacy and is not imported by the current pipeline.
 """
 
-__version__ = "0.1.0-m1"
+__version__ = "0.2.0"

@@ -51,7 +51,7 @@ def main() -> int:
     rows = sum(1 for u in units if u.source == "docling-row")
     print(f"  {len(units):,} units from {len({u.page for u in units})} pages "
           f"({rows:,} table rows)")
-    print(f"  each unit = page, box, quote, value")
+    print("  each unit = page, box, quote, value")
 
     npz = sorted(pathlib.Path("annotations/vectors").rglob("*.npz"),
                  key=lambda p: p.stat().st_mtime)

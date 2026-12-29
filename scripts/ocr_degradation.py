@@ -32,7 +32,7 @@ import pymupdf
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from finrag.documents import load_corpus  # noqa: E402
+from finrag.legacy.documents import load_corpus  # noqa: E402
 
 NUM = re.compile(r"\d[\d,]*")
 
@@ -97,7 +97,6 @@ def main() -> int:
                 with pymupdf.open(path) as pdf:
                     truth = pdf[page - 1].get_text("text")
                 hypothesis = ocr_page(path, page, dpi, tmp)
-                truth_nums = {int(n.replace(",", "")) for n in NUM.findall(truth)}
                 ocr_nums = {int(n.replace(",", "")) for n in NUM.findall(hypothesis)}
                 needed = by_page[(doc.doc_id, page)]
                 rows.append({"doc": doc.doc_id, "page": page,

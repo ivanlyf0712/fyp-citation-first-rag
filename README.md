@@ -122,12 +122,12 @@ figure regions) — banks, property, REITs, utilities, retail, expressways,
 shipping, telecoms, pharma and more, in English and Chinese. 80 HKEX filings
 were added in bulk and parsed with OCR off; six image-heavy filings timed out
 and are recorded as skipped. Every parsed page succeeded without failure
-([CORPUS.md](CORPUS.md)).
+([CORPUS.md](reports/CORPUS.md)).
 
 On this scale, a question without a company name retrieves another company's
 row: value-R@5 falls from ~0.9 on one filing to 0.06 on five merged filings —
-entity scope is the same failure as L3, one level up ([SCALE.md](SCALE.md),
-[ENTITY_SCOPE.md](ENTITY_SCOPE.md)).
+entity scope is the same failure as L3, one level up ([SCALE.md](reports/SCALE.md),
+[ENTITY_SCOPE.md](reports/ENTITY_SCOPE.md)).
 
 ## Results
 
@@ -148,22 +148,22 @@ Verification is a **ladder**: L1 support (a number must be quoted), L2 year colu
 L3 scope (statement family / note topic, via a knowledge graph), L4 sufficiency
 (evidence obligations). On controlled cases each level closes one error class:
 fabrication 0/65 at L1, wrong year 0/20 at L2, wrong scope 0/25 at L3; L4 costs
-9 of 65 sufficient answers ([SUFFICIENCY_BENCH.md](SUFFICIENCY_BENCH.md)).
+9 of 65 sufficient answers ([SUFFICIENCY_BENCH.md](reports/SUFFICIENCY_BENCH.md)).
 
 Against a chunk-RAG baseline with no checks: equal on easy questions (12/14),
 better on paraphrases (12.7 vs 9), and with the evidence removed it answers
-wrongly 2 times where the baseline does so 7 ([BASELINE_CHUNK.md](BASELINE_CHUNK.md)).
+wrongly 2 times where the baseline does so 7 ([BASELINE_CHUNK.md](reports/BASELINE_CHUNK.md)).
 With verification switched off on the agent itself, the checks almost never fire
 on ordinary questions (0 unsupported), so their value is concentrated in the
-insufficient-evidence case ([BASELINE_NO_CHECK.md](BASELINE_NO_CHECK.md)).
+insufficient-evidence case ([BASELINE_NO_CHECK.md](reports/BASELINE_NO_CHECK.md)).
 A page-image baseline (CLIP over rendered pages, top-3) scores 3/14 and 4/19 —
 generic image retrieval cannot read dense financial text, though a document-image
-model would do better ([BASELINE_PAGE.md](BASELINE_PAGE.md)).
+model would do better ([BASELINE_PAGE.md](reports/BASELINE_PAGE.md)).
 A mainstream open-source framework baseline (LlamaIndex 0.14.26, default RAG)
 scores 9/14 and 11/19; its citation-aware engine 10/14 and 12/19 — close to ours
-([BASELINES.md](BASELINES.md)).
+([BASELINES.md](reports/BASELINES.md)).
 An LLM judge agrees with the deterministic scorer 0.93–0.95 (kappa 0.81–0.87) and
-finds every answer faithful to its citations ([JUDGE.md](JUDGE.md)).
+finds every answer faithful to its citations ([JUDGE.md](reports/JUDGE.md)).
 | second English filing (BOC HK, 10) | **0.60** | 4 |
 | Chinese filing, 15 questions | **0.47** (7/15) | 4 |
 | chart questions, answered from images (5) | **0.60** (3/5, 3/4 fair) | 0–1 |
@@ -180,23 +180,23 @@ the question:
 | invented a number in no quote | 4 | **0 shown** |
 | real number from the wrong row, year or entity | 4 | **4 still shown** |
 
-[ENFORCEMENT.md](ENFORCEMENT.md), [RESTRICTION.md](RESTRICTION.md).
+[ENFORCEMENT.md](reports/ENFORCEMENT.md), [RESTRICTION.md](reports/RESTRICTION.md).
 
 ## Limitations
 
 - **One English document.** A second (Chinese) filing parses into 10,052 units and
   retrieves at 0.73 once its header context is indexed and `bge-m3` is used, but
-  the agent answers only 7 of 15 ([TENCENT.md](TENCENT.md)).
+  the agent answers only 7 of 15 ([TENCENT.md](reports/TENCENT.md)).
 - **Two English filings** (Bohai, BOC HK) and one Chinese; the second is small
   (10 questions, machine-mapped) and lands at 0.60.
 - **60 questions, written by the author.** Three of the ten paraphrases are
-  ambiguous; [AUDIT.md](AUDIT.md) lists them and reports both scores.
+  ambiguous; [AUDIT.md](reports/AUDIT.md) lists them and reports both scores.
 - **Charts are read on demand.** `search_figures` finds the figure from the
   labels printed inside it and `read_chart` reads the crop with the vision model:
   5/5 end-to-end on the five BOC board-composition chart questions
-  ([CHART_AGENT.md](CHART_AGENT.md)). Label search uses the PDF text layer, not
+  ([CHART_AGENT.md](reports/CHART_AGENT.md)). Label search uses the PDF text layer, not
   OCR; image-only charts still have a weak pixel localiser
-  ([FIGURE_PIXELS.md](FIGURE_PIXELS.md)). "Multimodal" here means tables plus
+  ([FIGURE_PIXELS.md](reports/FIGURE_PIXELS.md)). "Multimodal" here means tables plus
   charts, not a general image model.
 - **Permissions are simulated** by removing evidence, not enforced by an access
   model.
@@ -205,7 +205,7 @@ the question:
 - **Negative results are documented** rather than hidden: table-level context
   (0.54), select-then-extract (0.16–0.36), label-similarity checks (unusable),
   graph promotion (worse) —
-  see [TABLE_CONTEXT.md](TABLE_CONTEXT.md), [SELECT_EXTRACT.md](SELECT_EXTRACT.md).
+  see [TABLE_CONTEXT.md](reports/TABLE_CONTEXT.md), [SELECT_EXTRACT.md](reports/SELECT_EXTRACT.md).
 
 ## Reproduce
 
@@ -217,20 +217,28 @@ bash scripts/reproduce.sh        # corpus, 3 runs per set, restriction, tests
 ## Tests
 
 ```bash
-python -m pytest -q              # 60 passed, no network
+python -m pytest -q              # 70 passed, no network
 ```
 
 ## Layout
 
 ```
 app.py            annotation bench and Ask tab
-finrag/           ingest, retrieval, vectors, agent, verification, metrics
-scripts/          corpus build, evaluations, restriction, smoke test
-tests/            60 tests
-docs/             specs: project, agent, retrieval, accuracy, evidence
-*.md              results and audits — start with RESULTS.md
+finrag/           ingest, retrieval, vectors, agent, verification, vision,
+                  scoring, graph, obligations
+finrag/legacy/    archived synthetic-corpus / permission-aware modules
+scripts/          corpus build, evaluations, baselines, experiments
+tests/            70 tests
+docs/             current specs and protocols (SPEC.md, DIRECTION.md, ...)
+docs/archive/     superseded specs
+docs/research/    literature, positioning, baseline scout
+reports/          every result/evidence document (index: reports/README.md)
+RESULTS.md        the single source of truth (history in it)
+reports/FROZEN_RESULTS.md  frozen-bank four-run results
 annotations/      question sets and accepted units (generated data gitignored)
 ```
 
-Earlier synthetic-corpus experiments from the previous topic remain in
-`finrag/` and `scripts/` for provenance; they are not part of the pipeline above.
+Uploaded filings and generated corpora (`samples/`, `annotations/corpus/`,
+`annotations/vectors/`) are gitignored where they can be regenerated; the
+FinanceBench source PDFs were downloaded (63 of 84) and are in
+`samples/financebench/`.

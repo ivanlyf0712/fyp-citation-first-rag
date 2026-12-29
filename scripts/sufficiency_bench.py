@@ -26,7 +26,6 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from finrag.agent_rag import verify_answer  # noqa: E402
 from finrag.kg import SEGMENT_HINTS, KnowledgeGraph  # noqa: E402
-from finrag.obligations import sufficiency_problems  # noqa: E402
 from finrag.real_eval import load_jsonl  # noqa: E402
 from finrag.sections import attach_sections  # noqa: E402
 

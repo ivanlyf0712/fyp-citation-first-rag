@@ -54,7 +54,7 @@ def main() -> int:
     ap.add_argument("--tag", default="")
     args = ap.parse_args()
     system = args.system
-    log = load_env()
+    load_env()
     OUT.mkdir(exist_ok=True)
     questions = load_jsonl(Path(args.questions))
 
@@ -151,7 +151,6 @@ def main() -> int:
                 return {"qid": q["qid"], "answer": text, "quotes": quotes,
                         "correct": correct(text, q["gold_value"])}
         else:
-            from llama_index.core.prompts import PromptTemplate
             from llama_index.core.query_engine import CitationQueryEngine
             from llama_index.llms.openai_like import OpenAILike
             import re

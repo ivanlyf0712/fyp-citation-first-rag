@@ -820,7 +820,6 @@ def verify_answer(answer: str, citations: list[str], units: dict,
     if unsupported:
         failures.append(f"numbers not in cited quotes: {unsupported}")
 
-    bad_column = False
     if graph is not None:
         failures.extend(graph.scope_problems(question or "", citations))
 
@@ -847,7 +846,6 @@ def verify_answer(answer: str, citations: list[str], units: dict,
         column = column_failures(question, cited, direct, headers)
         if column:
             failures.extend(column)
-            bad_column = True
 
     ok = not failures          # any failed check rejects, L3 and L4 included
     return {"status": "accepted" if ok else "rejected",

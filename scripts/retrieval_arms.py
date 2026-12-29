@@ -13,7 +13,6 @@ Reports, per question set, the rank of the unit that actually answers.
 
 from __future__ import annotations
 
-import json
 import sys
 from pathlib import Path
 
@@ -23,7 +22,7 @@ from finrag import metrics  # noqa: E402
 from finrag.agent_rag import value_matches  # noqa: E402
 from finrag.real_eval import load_jsonl  # noqa: E402
 from finrag.retrieve import Bm25Index, Chunk  # noqa: E402
-from finrag.vectors import UnitIndex, unit_contexts  # noqa: E402
+from finrag.vectors import UnitIndex  # noqa: E402
 
 UNITS = Path("annotations/corpus/units.jsonl")
 import os  # noqa: E402

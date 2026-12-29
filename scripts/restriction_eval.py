@@ -51,7 +51,6 @@ def main() -> int:
         return [u for u in raw
                 if not any(value_matches(n, gold) for n in (u.get("numbers") or []))]
 
-    all_units = [SimpleNamespace(**u) for u in raw]
 
     npz = sorted(Path("annotations/vectors").rglob("*.npz"),
                  key=lambda p: p.stat().st_mtime)
