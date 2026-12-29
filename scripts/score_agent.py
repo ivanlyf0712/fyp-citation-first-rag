@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
@@ -65,6 +66,11 @@ def main() -> int:
                     help="cross-encoder to load when --rerank is set")
     ap.add_argument("--semantic", action="store_true",
                     help="give the agent the embedding tool as well as BM25")
+    ap.add_argument("--vision", choices=("none", "api", "local"), default="none",
+                    help="let the agent read chart crops (api: DEEPSEEK_API_KEY; "
+                         "local: Qwen2.5-VL on this machine)")
+    ap.add_argument("--pdf-dir", default="samples",
+                    help="directory holding the PDFs named by the unit corpus")
     args = ap.parse_args()
 
     questions = load_jsonl(Path(args.questions))
@@ -92,8 +98,21 @@ def main() -> int:
     if args.rerank:
         from sentence_transformers import CrossEncoder
         reranker = CrossEncoder(args.reranker_model)
+    vision = None
+    if args.vision != "none":
+        from finrag.vision import unit_vision
+        if args.vision == "api":
+            key = os.environ.get("DEEPSEEK_API_KEY", "")
+            if not key:
+                print("--vision api needs DEEPSEEK_API_KEY")
+                return 1
+            vision = unit_vision(Path(args.pdf_dir), api_key=key,
+                                 base_url=os.environ.get("DEEPSEEK_BASE_URL"),
+                                 model=os.environ.get("VISION_MODEL"))
+        else:
+            vision = unit_vision(Path(args.pdf_dir), local=True)
     tools = Tools(units, vector_index=vector_index, reranker=reranker,
-                  sufficiency=args.sufficiency)
+                  sufficiency=args.sufficiency, vision=vision)
 
     def ask_one(q: dict) -> dict:
         if args.stub:
@@ -114,7 +133,13 @@ def main() -> int:
             client = (DeepSeekClient(model=args.model, **extra) if args.model
                       else DeepSeekClient(**extra))
 
-        result = run(q["question"], client, tools)
+        try:
+            result = run(q["question"], client, tools)
+        except Exception as exc:                         # noqa: BLE001
+            return {"qid": q["qid"], "gold": q["gold_value"], "answer": "",
+                    "citations": [], "verification": {"accepted": False,
+                    "status": "error", "failures": [str(exc)[:120]]},
+                    "outcome": "error"}
         result["_units"] = tools._by_id
         required = set(q.get("required_units") or ())
         return {"qid": q["qid"], "gold": q["gold_value"],

@@ -80,3 +80,36 @@ def test_figure_caption_linking():
                              section="", context="", note_topic="")
     tools = Tools([text, figure])
     assert "Board's composition" in tools._by_id["U:f"].quote
+
+
+def test_figure_search_uses_labels_inside_the_box():
+    """A chart is found by the labels printed in it, not its generic caption."""
+    caption = SimpleNamespace(unit_id="U:cap", doc="d.pdf", page=86, channel="text",
+                              quote="An analysis of the Board's composition is set out below:",
+                              numbers=[], value=None, value_flag="", source="docling-text",
+                              bbox=(0, 700, 400, 720), section="", context="",
+                              note_topic="")
+    figure = SimpleNamespace(unit_id="U:fig", doc="d.pdf", page=86, channel="figure",
+                             quote="[figure]", numbers=[], value=None, value_flag="",
+                             source="docling-figure", bbox=(0, 600, 400, 690),
+                             section="", context="", note_topic="")
+    male = SimpleNamespace(unit_id="U:male", doc="d.pdf", page=86, channel="text",
+                           quote="Male (8)", numbers=[8.0], value=None, value_flag="",
+                           source="docling-text", bbox=(10, 620, 60, 635),
+                           section="", context="", note_topic="")
+    other_caption = SimpleNamespace(unit_id="U:cap2", doc="d.pdf", page=115,
+                                    channel="text",
+                                    quote="Share Price and Trading Information",
+                                    numbers=[], value=None, value_flag="",
+                                    source="docling-text", bbox=(0, 700, 400, 720),
+                                    section="", context="", note_topic="")
+    other = SimpleNamespace(unit_id="U:fig2", doc="d.pdf", page=115, channel="figure",
+                            quote="[figure]", numbers=[], value=None, value_flag="",
+                            source="docling-figure", bbox=(0, 600, 400, 690),
+                            section="", context="", note_topic="")
+    tools = Tools([caption, male, figure, other_caption, other])
+    hits = tools.search_figures("what share of the board is male", k=3)
+    assert hits[0]["unit_id"] == "U:fig"
+    # the caption-only figure competes only when no label matches
+    assert {h["unit_id"] for h in tools.call("search_figures",
+                                             {"query": "share price"})["units"]} == {"U:fig2"}

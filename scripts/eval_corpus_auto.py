@@ -46,7 +46,7 @@ def main() -> int:
 
         def ask(q):
             result = run(q["question"], DeepSeekClient(), tools)
-            outcome = score_answer(result, q["gold_value"])
+            outcome = score_answer(result, q["gold_value"], q.get("acceptable_alternatives"))
             return {"qid": q["qid"], "outcome": outcome,
                     "answer": (result.get("answer") or "")[:100]}
 

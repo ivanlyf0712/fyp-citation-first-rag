@@ -5,6 +5,7 @@ import base64
 import io
 import json
 import os
+from pathlib import Path
 
 import requests
 
@@ -43,3 +44,30 @@ def read_chart_image(image, api_key: str, base_url: str | None = None,
         return json.loads(text[start:end + 1])
     except Exception:                                    # noqa: BLE001
         return {}
+
+
+def unit_vision(pdf_dir: Path, api_key: str | None = None,
+                base_url: str | None = None, model: str | None = None,
+                local: bool = False, dpi: int = 140):
+    """Return the ``Tools`` vision callback for a unit.
+
+    The callback crops the unit's bbox straight from its PDF page and reads the
+    pixels. ``local=True`` uses the on-machine Qwen reader; otherwise the
+    gateway reader is used with ``api_key``.
+    """
+    from .ui import crop_region
+
+    reader = None
+    if local:
+        from .local_vision import LocalVision
+        reader = LocalVision()
+
+    def read(unit) -> dict:
+        path = Path(pdf_dir) / unit.doc
+        image = crop_region(path.parent, path.name, unit.page, unit.bbox,
+                            dpi=dpi, pad=0)
+        if reader is not None:
+            return reader.ask(image, PROMPT)
+        return read_chart_image(image, api_key or "", base_url, model)
+
+    return read

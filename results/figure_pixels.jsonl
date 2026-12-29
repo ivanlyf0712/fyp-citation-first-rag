@@ -1,0 +1,5 @@
+{"clip_pixels": 1, "qid": "V01", "question": "What share of the board is male?", "target": "U:03c89c9525", "text_all_figures": 1, "text_plus_clip": 1, "text_shortlist": 1}
+{"clip_pixels": 1, "qid": "V02", "question": "What share of directors are independent non-executive directors?", "target": "U:03c89c9525", "text_all_figures": 1, "text_plus_clip": 1, "text_shortlist": 1}
+{"clip_pixels": 1, "qid": "V03", "question": "What percentage of directors fall in the 56-65 age group?", "target": "U:03c89c9525", "text_all_figures": 1, "text_plus_clip": 1, "text_shortlist": 1}
+{"clip_pixels": 6, "qid": "V04", "question": "What percentage of directors had a 100% attendance rate at board meetings in 2024?", "target": "U:03c89c9525", "text_all_figures": 1, "text_plus_clip": 1, "text_shortlist": 1}
+{"clip_pixels": 4, "qid": "V05", "question": "What percentage of directors are located in Hong Kong, China?", "target": "U:03c89c9525", "text_all_figures": 2, "text_plus_clip": 1, "text_shortlist": 1}

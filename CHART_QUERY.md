@@ -14,7 +14,7 @@ Correct: 5/5
 
 ## Caveat
 
-The crop was located from the known figure unit (oracle figure localisation, page 86);
-the missing piece for deployment is retrieving which figure answers the question —
-the board chart has no caption text. In the app this would come from the section
-heading ("Corporate Governance Report") plus a figure shortlist, not from oracle ids.
+This run located the crop from the known figure unit (oracle localisation, page 86).
+Automatic localisation is measured separately in [CHART_AUTO.md](CHART_AUTO.md):
+`search_figures` ranks figures by the labels printed inside them, and the gold
+figure was found at top-1 for 4/5 questions and top-2 for 5/5 without the oracle id.

@@ -63,9 +63,12 @@ section, context, note_topic, statement_kind, table_caption`
 ## 6. Agent protocol
 
 DeepSeek `deepseek-chat`, temperature 0, max 6 tool calls. One JSON object per
-turn. Tools: `search_bm25`, `search_semantic`, `search_expanded`, `read_unit`,
-`read_table`, `related_rows`, `unit_scope`, `find_row`, `aggregate`,
-`find_all`, `rank_rows`, `read_chart`.
+turn. Tools: `search_bm25`, `search_semantic`, `search_expanded`, `search_figures`,
+`read_unit`, `read_table`, `related_rows`, `unit_scope`, `find_row`, `aggregate`,
+`find_all`, `rank_rows`, `read_chart`. `search_figures` is its own BM25 index over
+the labels printed inside figure boxes; the general index does not find a chart.
+When a vision reader is configured, the prompt adds the search_figures →
+read_chart sequence; text-only runs keep the original prompt.
 
 Answer object:
 
@@ -120,13 +123,15 @@ in the client.
 
 | measurement | value |
 |---|---|
-| v5 bank, agent | **63/65 (0.969)**; per set L 22/22, C 14/14, PA 19/19, PB 8/10 (PB02 accepts the Bank-level alternative) |
+| v5 bank, agent (frozen, 3 runs) | **59–63/65, mean 61.3 (0.943)**; strict 59–62, mean 60.7; per set best L 22/22, C 14/14, PA 19/19, PB 8/10; one API error excluded in run2 |
 | clean-41 subset | 39/41 (v3), 38/41 (v7 repeat) |
 | paired benchmark | fabrication 0 accepted; wrong-year 0/20; wrong-scope 0/25; L4 cost 9/65 |
 | v2-bank comparison | agent 53/65 vs LlamaIndex 38, CitationQueryEngine 36, chunk 42, CLIP 20; McNemar vs LlamaIndex p=0.005 |
 | judge on same v2 answers | judge-correct 53 (agent) / 36 (LlamaIndex); faithful 65/65 vs 32/65 |
 | multi-filing auto questions | 528 across 88 filings, 280 correct (53%) |
 | chart query arm | 5/5 with vision (offline extraction 3/5); oracle figure localisation |
+| chart questions end-to-end | **5/5** with agent + search_figures + read_chart (caption search, no oracle id) |
+| page-image arm | 16/65 (CLIP top-2 retrieval ceiling 19/65) |
 | ops queries | 6/6 (3 sums, 2 ranks, 1 find-all) |
 
 ## 10. Commands

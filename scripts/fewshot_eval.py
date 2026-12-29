@@ -69,7 +69,7 @@ def main() -> int:
                         for j in top]
             result = run(questions[i]["question"], DeepSeekClient(), tools,
                          examples=examples)
-            return score_answer(result, questions[i]["gold_value"])
+            return score_answer(result, questions[i]["gold_value"], questions[i].get("acceptable_alternatives"))
 
         with ThreadPoolExecutor(max_workers=4) as pool:
             outcomes = list(pool.map(ask, range(len(questions))))

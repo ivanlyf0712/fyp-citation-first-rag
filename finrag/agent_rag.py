@@ -94,6 +94,16 @@ Rules:
   primary statement over notes and segment reporting.
 """
 
+FIGURE_PROMPT = """
+Chart and figure questions:
+- Call search_figures first to locate the figure. It ranks figures by the labels
+  printed inside them (a chart's axis, legend and category names); searching the
+  general index will not find a figure whose caption is generic.
+{"tool": "search_figures", "query": "board composition gender", "k": 3}
+- Then call read_chart on the returned figure unit to read the pixels. A figure
+  unit has no numbers until the vision model has read it.
+"""
+
 
 EXPAND_PROMPT = """Rewrite the question as three short search queries, using the
 wording an annual report would use. Prefer the formal line-item names.
@@ -245,19 +255,38 @@ class Tools:
     _graph: Any | None = field(init=False, default=None)
     _kg: Any | None = field(init=False, default=None)
     _block_list: list = field(init=False, default_factory=list)
+    _figure_index: Bm25Index | None = field(init=False, default=None)
+    _figure_caption_index: Bm25Index | None = field(init=False, default=None)
 
     def __post_init__(self) -> None:
         self._by_id = {u.unit_id: u for u in self.units}
         # figures have no text of their own: give them the caption line above
         # them so a question can find the figure and read_chart can read it
         try:
-            from .figures import figure_caption
+            from .figures import figure_caption, figure_search_text
             for u in self.units:
                 if (getattr(u, "channel", "") == "figure"
                         and (getattr(u, "quote", "") or "").strip() in ("", "[figure]")):
                     caption = figure_caption(self.units, u)
                     if caption:
                         u.quote = f"[figure] {caption[:200]}"
+            # a figure's own search index: labels printed inside its box, not
+            # the generic caption (which is drowned out by twelve thousand
+            # table rows when figures compete in the one general index)
+            figures, captions = Bm25Index(), Bm25Index()
+            for u in self.units:
+                if getattr(u, "channel", "") != "figure":
+                    continue
+                text = figure_search_text(self.units, u)
+                if text:
+                    figures.add(Chunk(doc_id=u.unit_id, page=u.page, text=text))
+                caption = figure_caption(self.units, u)
+                if caption:
+                    captions.add(Chunk(doc_id=u.unit_id, page=u.page, text=caption))
+            figures.finalize()
+            captions.finalize()
+            self._figure_index = figures
+            self._figure_caption_index = captions
         except Exception:                                 # noqa: BLE001
             pass
         index = Bm25Index()
@@ -484,6 +513,28 @@ class Tools:
                 break
         return out
 
+    def search_figures(self, query: str, k: int = 5) -> list[dict]:
+        """Rank figure units by the labels printed inside them.
+
+        Kept separate from the general index: a figure has a few dozen label
+        words against a page's thousands of body words, so in one ranking its
+        own chart is never found even when the labels match exactly.
+        Captions are a fallback only: they are generic, and a caption-only
+        figure ("Share Price and Trading Information") otherwise outranks the
+        chart whose labels match the question.
+        """
+        if self._figure_index is None:
+            return []
+        hits = self._figure_index.ranked_docs(query, k=k)
+        if not hits and self._figure_caption_index is not None:
+            hits = self._figure_caption_index.ranked_docs(query, k=k)
+        out = []
+        for uid in hits:
+            unit = self._by_id.get(uid)
+            if unit:
+                out.append(unit_view(unit, self._headers.get((unit.doc, unit.page), "")))
+        return out
+
     def rank_rows(self, query: str, k: int = 8, descending: bool = True) -> list[dict]:
         """Rows matching the query, sorted by their first numeric value."""
         rows, seen = [], set()
@@ -512,6 +563,9 @@ class Tools:
         if name == "search_semantic":
             return {"units": self.search_semantic(str(args.get("query", "")),
                                                   int(args.get("k", 5)))}
+        if name == "search_figures":
+            return {"units": self.search_figures(str(args.get("query", "")),
+                                                 int(args.get("k", 5)))}
         if name == "unit_scope":
             return {"scope": self.unit_scope(str(args.get("unit_id", "")))}
         if name == "related_rows":
@@ -726,6 +780,8 @@ def run(question: str, client, tools: Tools, max_calls: int = MAX_TOOL_CALLS,
     if tools.expander is None:
         tools.expander = lambda q: expand_query(client, q)
     system = SYSTEM_PROMPT
+    if getattr(tools, "vision", None) is not None:
+        system += "\n" + FIGURE_PROMPT
     if examples:
         block = ["", "Examples of similar questions and the row that answered them:"]
         for ex in examples:

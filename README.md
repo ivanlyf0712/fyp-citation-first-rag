@@ -1,4 +1,4 @@
-# Citation-first retrieval over financial documents
+# Citation verification for multimodal financial QA
 
 Ask a question about a 277-page annual report and get an answer in prose that
 cites the page, the box and the exact quote it came from. If a number in the
@@ -131,6 +131,8 @@ entity scope is the same failure as L3, one level up ([SCALE.md](SCALE.md),
 
 ## Results
 
+*The table below is the earlier (pre-audit) configuration; the current numbers are in RESULTS.md's 29 Dec status block and COMPARE_V2.md.*
+
 [RESULTS.md](RESULTS.md) is the single source of truth. Frozen configuration,
 three runs per set:
 
@@ -189,7 +191,9 @@ the question:
   (10 questions, machine-mapped) and lands at 0.60.
 - **60 questions, written by the author.** Three of the ten paraphrases are
   ambiguous; [AUDIT.md](AUDIT.md) lists them and reports both scores.
-- **Charts are not read.** Figure units carry captions only; "multimodal" here
+- **Charts are read only on demand.** `read_chart` uses the vision model on a
+  figure crop; a query-time arm scored 5/5 on the board-composition questions.
+  The earlier "figure units carry captions only" line is obsolete; "multimodal" here
   means tables.
 - **Permissions are simulated** by removing evidence, not enforced by an access
   model.

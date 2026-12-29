@@ -60,6 +60,58 @@ def figure_caption(units: list, figure) -> str:
     return min(texts, key=lambda t: _vertical_gap(figure.bbox, t.bbox)).quote.strip()
 
 
+def _center_inside(bbox, container) -> bool:
+    cx = (bbox[0] + bbox[2]) / 2
+    cy = (bbox[1] + bbox[3]) / 2
+    return (container[0] <= cx <= container[2] and container[1] <= cy <= container[3])
+
+
+def figure_labels(units: list, figure, max_labels: int = 200) -> list[str]:
+    """Text-layer labels printed inside a figure's box.
+
+    A chart's bars are pixels, but its category labels and percentages are
+    often still in the PDF text layer. Those are the words a question uses
+    ("male", "56-65", "Hong Kong"), so they are what figure search indexes.
+    The values in the bars themselves are read from the pixels, not here.
+    """
+    labels: list[str] = []
+    seen: set[str] = set()
+    for unit in units:
+        if getattr(unit, "channel", "") not in ("text", "cell"):
+            continue
+        if (getattr(unit, "doc", None) != getattr(figure, "doc", None)
+                or getattr(unit, "page", None) != getattr(figure, "page", None)):
+            continue
+        quote = (getattr(unit, "quote", "") or "").strip()
+        bbox = getattr(unit, "bbox", None)
+        if not quote or len(quote) > 160 or not bbox:
+            continue
+        if not _center_inside(bbox, figure.bbox):
+            continue
+        if quote in seen:
+            continue
+        seen.add(quote)
+        labels.append(quote)
+        if len(labels) >= max_labels:
+            break
+    return labels
+
+
+def figure_search_text(units: list, figure) -> str:
+    """What figure search indexes: the labels printed inside the box.
+
+    The caption ("An analysis of the Board's composition...") is generic and
+    pulls a figure away from the question's own words, so it is a separate,
+    lower-priority index. Extracted chart text ("[chart] ...") carries its
+    title and values and is added to the labels.
+    """
+    quote = (getattr(figure, "quote", "") or "").strip()
+    parts = [" ".join(figure_labels(units, figure))]
+    if quote.startswith("[chart]"):
+        parts.append(quote)
+    return " ".join(part for part in parts if part)
+
+
 def link_figures(units: list) -> list[FigureLink]:
     """For each figure, the text unit that describes it."""
     by_page: dict[tuple, list] = {}

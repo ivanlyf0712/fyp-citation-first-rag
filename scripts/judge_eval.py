@@ -98,7 +98,7 @@ def main() -> int:
                 for uid in result["citations"] if uid in tools._by_id) or "(none)"
             verdict = judge(q["question"], q["gold_value"],
                             result["answer"] or result["draft"], quotes)
-            deterministic = score_answer(result, q["gold_value"]) == "correct"
+            deterministic = score_answer(result, q["gold_value"], q.get("acceptable_alternatives")) == "correct"
             return {"qid": q["qid"], "deterministic": deterministic,
                     "judge_correct": bool(verdict.get("correct")),
                     "judge_faithful": bool(verdict.get("faithful")),

@@ -1,5 +1,7 @@
 # Project specification — citation-first retrieval over financial documents
 
+> **Superseded 29 Dec 2026 by [SPEC.md](SPEC.md) and [PLAN_COMPARISON.md](PLAN_COMPARISON.md).** Kept for the history of the claim.
+
 *Last revised: 13 November 2026. Supersedes `docs/SPEC.md`, which describes the
 earlier permission-aware pipeline now archived in `9-Archive/Permission-Aware-RAG/`.*
 

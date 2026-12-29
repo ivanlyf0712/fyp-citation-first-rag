@@ -57,7 +57,7 @@ class DeepSeekClient:
         headers = {"Authorization": f"Bearer {self.api_key}",
                    "Content-Type": "application/json"}
         last_error: Exception | None = None
-        for attempt in range(2):
+        for attempt in range(4):
             try:
                 started = time.perf_counter()
                 response = requests.post(f"{self.base_url}/chat/completions", headers=headers,
@@ -68,8 +68,8 @@ class DeepSeekClient:
                 body = response.json()
                 text = body["choices"][0]["message"]["content"]
                 usage = body.get("usage", {})
-                if not (text or "").strip() and attempt == 0:
-                    # the gateway sometimes returns empty content; retry once
+                if not (text or "").strip() and attempt < 3:
+                    # the gateway sometimes returns empty content; retry
                     time.sleep(2)
                     continue
                 self.calls.append({
@@ -81,7 +81,7 @@ class DeepSeekClient:
             except Exception as exc:                 # noqa: BLE001 - retried once
                 last_error = exc
                 time.sleep(1.5 * (attempt + 1))
-        raise RuntimeError(f"LLM call failed twice: {last_error}")
+        raise RuntimeError(f"LLM call failed after 4 attempts: {last_error}")
 
 
 @dataclass

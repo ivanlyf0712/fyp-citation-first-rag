@@ -8,7 +8,7 @@ Original plan: the CAES9542 progress report of 30 November 2026, summarised in
 | Four verification levels: support, year column, scope, sufficiency | **All four exist**; L1–L3 are in the main loop, L4 is opt-in and over-refuses | paired benchmark; 175 cases; [JUDGE_OBLIGATIONS.md](../JUDGE_OBLIGATIONS.md) |
 | **L3 scope check** (Dec 2026) | Built: typed graph (7,048 nodes / 14,701 edges), statement family, note topic, equity rule; captures segment/related-party and equity-scope errors | wrong-scope 0/25 accepted; v7 fixes |
 | **Blind 30 with a second annotator** (Jan 2027) | Protocol + template written; not collected — **human dependency** | [BLIND_PROTOCOL.md](BLIND_PROTOCOL.md) |
-| **Charts at query time** (Feb–Mar 2027) | Early: `read_chart` tool + vision model; figure captions are now attached so a chart can be found by search; crop localisation tested with oracle ids | [CHART_QUERY.md](../CHART_QUERY.md) 5/5 |
+| **Charts at query time** (Feb–Mar 2027) | `read_chart` tool + vision model; automatic localisation via `search_figures` (labels printed inside the figure): gold figure top-1 4/5, top-2 5/5; reading the top crop 5/5 on the board-composition questions. CLIP pixels alone 3/5 top-1 | [CHART_QUERY.md](../CHART_QUERY.md), [CHART_AUTO.md](../CHART_AUTO.md), [FIGURE_PIXELS.md](../FIGURE_PIXELS.md) |
 | **Page-image arm** | CLIP baseline only, not integrated | [BASELINE_PAGE.md](../BASELINE_PAGE.md) |
 | Single filing (Bohai) | **88 filings, 17,430 pages, 574,430 units** | [CORPUS.md](../CORPUS.md) |
 | "Baselines weaker except easy questions" | LlamaIndex default RAG, CitationQueryEngine, chunk RAG, CLIP, verification-off; **significant advantage on the cleaned bank** | [COMPARE_V2.md](../COMPARE_V2.md) |
@@ -26,6 +26,14 @@ Original plan: the CAES9542 progress report of 30 November 2026, summarised in
 3. **Fixed ranking from the audit**: interest-rate/average-balance tables
    ×0.35, "Gross …" labels ×0.5, pledged-assets rows ×0.4, equity-scope rule
    narrowed (a page cross-reference had marked whole pages as equity).
+4. **Chart localisation** ([CHART_AUTO.md](../CHART_AUTO.md)): a figure now has
+   its own BM25 index over the labels printed inside its box. In the general
+   index a chart is never found (its few label words lose to thousands of body
+   words); label search puts the gold figure first on 4/5 questions and top-2
+   on 5/5, so `read_chart` no longer needs an oracle unit id. Figure captions
+   are a fallback. Pixel-level CLIP on the crops gets 3/5
+   ([FIGURE_PIXELS.md](../FIGURE_PIXELS.md)): the labels are text-layer, so
+   pixels are the fallback for image-only charts, not the primary localiser.
 
 ## Still missing (plan → system)
 
@@ -33,8 +41,9 @@ Original plan: the CAES9542 progress report of 30 November 2026, summarised in
 - Bank-vs-Group decision for PB02: the Bank-level 11,385,354 is now an accepted alternative (score_answer takes alternatives); the remaining PB failures pass when re-run alone (transient).
 - L4 obligation tuning (it costs 9/65 sufficient);
 - page-image arm integration (CLIP only);
-- fully automatic figure localisation (currently the crop is located by the
-  known figure id in the test; caption linking is the first step toward search);
+- image-only charts (no text-layer labels): the pixel localiser is weak
+  (CLIP 3/5 top-1); pixel retrieval is measured in
+  [FIGURE_PIXELS.md](../FIGURE_PIXELS.md) and [PAGE_PIXELS.md](../PAGE_PIXELS.md);
 - second-annotator validation of the codebook.
 
 ## Timeline check (from the report)

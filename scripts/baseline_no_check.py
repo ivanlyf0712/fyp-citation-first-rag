@@ -52,7 +52,7 @@ def main() -> int:
             return {"question": q["question"], "gold": q["gold_value"],
                     "answer": result["draft"], "citations": result["citations"],
                     "verdict": result["verification"]["status"],
-                    "outcome": score_answer(result, q["gold_value"])}
+                    "outcome": score_answer(result, q["gold_value"], q.get("acceptable_alternatives"))}
 
         with ThreadPoolExecutor(max_workers=4) as pool:
             rows = list(pool.map(ask, questions))

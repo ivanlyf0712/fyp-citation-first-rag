@@ -252,3 +252,13 @@ def test_rounded_millions_satisfy_the_year_column():
                            ["U:row"], units, headers=headers,
                            question="What was the net profit in 2024?")
     assert result["accepted"], result["failures"]
+
+
+def test_score_answer_accepts_alternatives():
+    """A codebook-acceptable Bank-level value counts as correct when listed."""
+    from finrag.agent_rag import score_answer
+    result = {"verification": {"status": "accepted", "accepted": True,
+                               "numbers": [11385354.0]},
+              "answer": "The Bank had 11,385,354 on deposit."}
+    assert score_answer(result, 11405462.0) == "wrong"
+    assert score_answer(result, 11405462.0, [11385354.0]) == "correct"

@@ -20,6 +20,7 @@ Four decisions, taken with the project owner:
 |---|---|---|
 | `search_bm25` | `query`, `k` | up to `k` units: id, page, quote, numbers |
 | `search_semantic` | `query`, `k` | same, from the embedding index |
+| `search_figures` | `query`, `k` | figure units ranked by the labels printed inside their boxes; captions are a fallback |
 | `read_unit` | `unit_id` | the full quote, page, doc and numbers |
 
 Tools never return a number that is not in a stored quote. There is no
