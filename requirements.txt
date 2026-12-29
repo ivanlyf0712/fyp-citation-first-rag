@@ -1,9 +1,12 @@
-# core
+# core pipeline
 docling>=2.150
 pymupdf>=1.24
 sentence-transformers>=3.0
 torch>=2.2
 transformers>=4.40
+numpy>=1.26
+scipy>=1.11
+pillow>=10
 
 # ui
 streamlit>=1.40
@@ -12,3 +15,13 @@ streamlit-image-coordinates>=0.1.6
 # http / test
 requests>=2.31
 pytest>=8.0
+
+# optional — baselines and experiments
+llama-index-core>=0.14
+llama-index-embeddings-huggingface>=0.6
+llama-index-llms-openai-like>=0.4
+datasets>=3
+scikit-learn>=1.4
+
+# dev
+ruff>=0.6
