@@ -23,6 +23,7 @@ import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
+from finrag.agent_rag import value_matches  # noqa: E402
 from finrag.real_eval import load_jsonl  # noqa: E402
 
 PDF = Path("samples/bohai_bank_annual_2024.pdf")
@@ -31,11 +32,17 @@ MODEL_ID = "openai/clip-vit-base-patch32"
 
 
 def gold_pages(questions: list, unit_rows: list) -> list[set[int]]:
-    page_of = {u["unit_id"]: u["page"] for u in unit_rows}
+    """Every page whose units hold the gold number (the PAGE_IMAGE_ARM ceiling)."""
     out = []
     for q in questions:
-        out.append({page_of[uid] for uid in q.get("required_units", [])
-                    if uid in page_of})
+        gold = q.get("gold_value")
+        pages = set()
+        if gold is not None:
+            for u in unit_rows:
+                if any(value_matches(float(n), float(gold))
+                       for n in (u.get("numbers") or [])):
+                    pages.add(u["page"])
+        out.append(pages)
     return out
 
 
@@ -134,18 +141,30 @@ def main() -> int:
         print(f"tiled {grid[0]}x{grid[1]}: done", flush=True)
 
     lines = ["# Page retrieval from pixels — pooled vs tiled CLIP", "",
-             f"{len(questions)} questions (bank v5); gold page = the page holding a "
-             "required unit; CLIP ViT-B/32; no OCR and no text layer.", "",
+             f"{len(questions)} questions (bank v5); gold = every page whose units hold "
+             "the gold number; CLIP ViT-B/32; no OCR and no text layer.", "",
              "| method | top-1 | top-2 | top-3 | top-5 |", "|---|---|---|---|---|"]
     for name, ranks in methods.items():
         cov = coverage(ranks, golds)
         lines.append(f"| {name} | {cov[1]} | {cov[2]} | {cov[3]} | {cov[5]} |")
-    lines += ["", "## Reading", "",
-              "Each page image is embedded once per tile instead of once per page, "
-              "and the best tile answers the question. No OCR is involved. The "
-              "question is whether the extra resolution moves the ceiling enough to "
-              "matter; tiling is still a generic image-text model, not a document "
-              "retriever trained for page patches (ColPali).", ""]
+    base = ("pooled, 80 dpi (published)" if "pooled, 80 dpi (published)" in methods
+            else f"pooled, {args.dpi} dpi")
+    tiled_name = next((name for name in methods if name.startswith("tiled 3x3")), None)
+    if tiled_name:
+        b, t = coverage(methods[base], golds), coverage(methods[tiled_name], golds)
+        lines += ["", "## Reading", "",
+                  "Tiling is a cheap pixel-level gain with the same CLIP weights and no "
+                  f"OCR: gold-page coverage moves from {b[1]} to {t[1]} at top-1 and "
+                  f"from {b[2]} to {t[2]} at top-2 ({base} -> {tiled_name}). It is still "
+                  "a generic image-text model, not a document retriever trained for "
+                  "page patches (ColPali), and the text-layer retriever is still "
+                  "well ahead. The page-image arm's 16/65 used pooled retrieval "
+                  "(ceiling 19/65); rerunning that arm on the tiled retriever is the "
+                  "next measurement.", ""]
+    else:
+        lines += ["", "## Reading", "",
+                  "Each page image is embedded once per tile instead of once per page, "
+                  "and the best tile answers the question. No OCR is involved.", ""]
     Path(args.out).write_text("\n".join(lines) + "\n")
     Path("results").mkdir(exist_ok=True)
     rows = []

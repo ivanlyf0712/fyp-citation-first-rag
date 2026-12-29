@@ -191,10 +191,13 @@ the question:
   (10 questions, machine-mapped) and lands at 0.60.
 - **60 questions, written by the author.** Three of the ten paraphrases are
   ambiguous; [AUDIT.md](AUDIT.md) lists them and reports both scores.
-- **Charts are read only on demand.** `read_chart` uses the vision model on a
-  figure crop; a query-time arm scored 5/5 on the board-composition questions.
-  The earlier "figure units carry captions only" line is obsolete; "multimodal" here
-  means tables.
+- **Charts are read on demand.** `search_figures` finds the figure from the
+  labels printed inside it and `read_chart` reads the crop with the vision model:
+  5/5 end-to-end on the five BOC board-composition chart questions
+  ([CHART_AGENT.md](CHART_AGENT.md)). Label search uses the PDF text layer, not
+  OCR; image-only charts still have a weak pixel localiser
+  ([FIGURE_PIXELS.md](FIGURE_PIXELS.md)). "Multimodal" here means tables plus
+  charts, not a general image model.
 - **Permissions are simulated** by removing evidence, not enforced by an access
   model.
 - **The graph is a linker, not a reasoner.** Promoting twins into retrieval made

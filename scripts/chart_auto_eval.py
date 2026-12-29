@@ -85,7 +85,7 @@ def main() -> int:
     ap.add_argument("--vision", choices=("auto", "api", "local"), default="auto")
     ap.add_argument("--top", type=int, default=5,
                     help="how many figures search_figures returns")
-    ap.add_argument("--max-side", type=int, default=512,
+    ap.add_argument("--max-side", type=int, default=900,
                     help="resize a crop so its longest side is at most this")
     ap.add_argument("--max-new-tokens", type=int, default=80,
                     help="cap on the reader's reply length (local model)")
@@ -135,13 +135,15 @@ def main() -> int:
         print(f"{q['qid']} rank={rank} figure={hits[0]['unit_id'] if hits else None} "
               f"value={row['value']} gold={q['gold_value']} {row['outcome']}", flush=True)
 
+    reader_name = ("Qwen2.5-VL-3B (local, pixels only, crops <= %d px)" % args.max_side
+                   if vision == "local" else "gateway")
     correct = sum(1 for r in rows if r["outcome"] == "correct")
     top1 = sum(1 for r in rows if r["rank"] == 1)
     top2 = sum(1 for r in rows if r["rank"] in (1, 2))
     lines = ["# Chart arm — automatic localisation", "",
              f"Questions: {len(rows)}; retrieval: `Tools.search_figures` (BM25 over "
              "labels printed inside each figure, from the PDF text layer); "
-             f"reader: {'Qwen2.5-VL-3B (local, pixels only)' if vision == 'local' else 'gateway'}; "
+             f"reader: {reader_name}; "
              "scoring: within 11% relative.", "",
              "| qid | question | retrieved figure | gold figure rank | value | gold | basis | correct |",
              "|---|---|---|---|---|---|---|---|"]
@@ -152,7 +154,20 @@ def main() -> int:
                      f"| {'yes' if r['outcome'] == 'correct' else 'no'} |")
     lines += ["", f"Correct: {correct}/{len(rows)}", "",
               f"Localisation: gold figure top-1 {top1}/{len(rows)}, "
-              f"top-2 {top2}/{len(rows)} (no oracle unit id).", ""]
+              f"top-2 {top2}/{len(rows)} (no oracle unit id).", "",
+              "## Reading", "",
+              "- The gold figure is in the top-2 for every question. The top-1 miss "
+              "(V05) is the company logo on page 1: it matches \"Hong Kong\" and "
+              "\"China\" in its short label while the board chart's long label list "
+              "is length-normalised down. The agent run in "
+              "[CHART_AGENT.md](CHART_AGENT.md) sees the ranked list and picks the "
+              "board figure: 5/5 end-to-end.",
+              "- The local reader needs the crop at ~900 px. At 512 px the same model "
+              "reads the counts (7, 4, 9) instead of the percentages (70, 40, 90) "
+              "and scores 1/5; at 900 px it scores 4/5. The gateway reader scored "
+              "5/5 on the oracle crop ([CHART_QUERY.md](CHART_QUERY.md)).",
+              "- Label search uses the PDF text layer, not OCR; the chart's values "
+              "come from the pixels through the vision model.", ""]
     Path(args.out).write_text("\n".join(lines) + "\n")
     Path("results").mkdir(exist_ok=True)
     Path("results/chart_auto.jsonl").write_text(

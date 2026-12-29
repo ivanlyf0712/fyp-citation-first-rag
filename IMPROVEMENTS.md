@@ -128,6 +128,24 @@ picks the p19 analysis rows), PA19, PB02, PB05.
 - `docs/SPEC.md` (current system) and `docs/PLAN_COMPARISON.md` (CAES report plan
   vs now) written.
 
+## Chart localisation and pixels (29 Dec)
+
+- `search_figures`: a figure now has its own BM25 index over the labels printed
+  inside its box (the PDF text layer). In the general index a chart is never
+  found; label search puts the gold figure top-1 4/5 and top-2 5/5 on the five
+  BOC chart questions. Captions are a fallback only.
+- Agent path, no oracle ids: `search_figures` then `read_chart` scores 5/5 on
+  the chart questions ([CHART_AGENT.md](CHART_AGENT.md)); the standalone
+  automatic-localisation script with a local reader scores 4/5
+  ([CHART_AUTO.md](CHART_AUTO.md)).
+- Local Qwen2.5-VL-3B reads the crop offline: 4/5 at 900 px; 1/5 at 512 px
+  (reads counts 7, 4, 9 instead of percentages 70, 40, 90). Resolution, not OCR,
+  is the constraint.
+- Pixel embeddings (CLIP, no OCR): chart-crop localisation 3/5 top-1 vs 5/5 for
+  label search (fusion 5/5); page retrieval with 3x3 tiles lifts the gold-page
+  ceiling from 19/65 to 35/65 at top-2 ([PAGE_PIXELS.md](PAGE_PIXELS.md)).
+  Tiling helps; the generic CLIP model is still behind the text arm.
+
 ## Why accuracy stalls
 
 1. **Selection, not retrieval.** The right figure is in the top 5 for 80–90% of

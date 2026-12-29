@@ -114,11 +114,13 @@ def main() -> int:
         lines.append(f"| {r['qid']} | {r['question']} | {r['text_all_figures']} | "
                      f"{r['text_shortlist']} | {r['clip_pixels']} | {r['text_plus_clip']} |")
     lines += ["", "## Reading", "",
-              "The chart's category labels are in the PDF text layer, so text search "
-              "finds the figure at 5/5 top-2. CLIP reads the pixels and needs no text "
-              "layer, but a generic image-text model matches the *kind* of chart "
-              "weakly: use it as a fallback for image-only charts, not as the primary "
-              "localiser. A page-level ColPali-style retriever is the heavier fix.",
+              "The chart's category labels are in the PDF text layer, so label search "
+              "finds the figure 5/5 at top-1 inside the chart shortlist (5/5 top-2 "
+              "across all figures). CLIP reads the pixels and needs no text layer, but "
+              "a generic image-text model matches the *kind* of chart weakly (3/5 "
+              "top-1 and 3/5 top-2): use it as a fallback for image-only charts, not "
+              "as the primary localiser. A page-level ColPali-style retriever is the "
+              "heavier fix.",
               ""]
     Path("FIGURE_PIXELS.md").write_text("\n".join(lines) + "\n")
     Path("results/figure_pixels.jsonl").write_text(

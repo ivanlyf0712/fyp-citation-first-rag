@@ -29,6 +29,6 @@ of the v5 bank, same configuration; "strict" ignores codebook alternatives,
 ## Chart path end-to-end
 
 Agent + `search_figures` + `read_chart` (vision) answered all five BOC chart
-questions correctly (5/5), using the caption search and the vision tool — see
+questions correctly (5/5), using the figure-label search and the vision tool — see
 [CHART_AGENT.md](CHART_AGENT.md). The generic page-image arm (CLIP retrieval,
 no figure search) scored 16/65; its retrieval ceiling was 19/65 at top-2 pages.

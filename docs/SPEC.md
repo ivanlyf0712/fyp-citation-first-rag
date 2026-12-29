@@ -129,9 +129,9 @@ in the client.
 | v2-bank comparison | agent 53/65 vs LlamaIndex 38, CitationQueryEngine 36, chunk 42, CLIP 20; McNemar vs LlamaIndex p=0.005 |
 | judge on same v2 answers | judge-correct 53 (agent) / 36 (LlamaIndex); faithful 65/65 vs 32/65 |
 | multi-filing auto questions | 528 across 88 filings, 280 correct (53%) |
-| chart query arm | 5/5 with vision (offline extraction 3/5); oracle figure localisation |
-| chart questions end-to-end | **5/5** with agent + search_figures + read_chart (caption search, no oracle id) |
-| page-image arm | 16/65 (CLIP top-2 retrieval ceiling 19/65) |
+| chart query arm | 5/5 with vision on the oracle crop (offline extraction 3/5); automatic localisation top-1 4/5, top-2 5/5; local Qwen 3B 4/5 on the top crop |
+| chart questions end-to-end | **5/5** with agent + search_figures + read_chart (figure-label search, no oracle id) |
+| page-image arm | 16/65 (pooled CLIP top-2 retrieval ceiling 19/65); tiled 3x3 pixel retrieval lifts the ceiling to 35/65 top-2 |
 | ops queries | 6/6 (3 sums, 2 ranks, 1 find-all) |
 
 ## 10. Commands
@@ -144,13 +144,18 @@ python scripts/compare_systems.py --system llamaindex --questions … --tag _v2
 python scripts/judge_obligations.py
 python scripts/ops_eval.py
 python scripts/chart_query_eval.py
+python scripts/chart_auto_eval.py --vision local    # automatic localisation
+python scripts/chart_agent_eval.py                  # needs DEEPSEEK_API_KEY
+python scripts/figure_pixel_eval.py
+python scripts/page_pixel_eval.py
 python scripts/audit_bank.py
 pytest -q
 ```
 
 ## 11. Tests and limits
 
-65 tests. Limits: one filing for the main claim; question bank partly
+68 tests. Limits: one filing for the main claim; question bank partly
 author-written; Bank-vs-Group ambiguity unresolved for PB02; L4 over-refuses;
-blind set absent; chart crop localisation is oracle; page-image arm is a
-baseline only; table parsing (Docling) is the floor for L2.
+blind set absent; chart labels come from the PDF text layer (image-only charts
+have a weak pixel localiser); page-image arm is a baseline only; table parsing
+(Docling) is the floor for L2.
