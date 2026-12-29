@@ -6,6 +6,8 @@ import argparse
 import json
 import re
 import sys
+
+import numpy as np
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -17,6 +19,7 @@ from finrag.agent_rag import Tools, answer_numbers, run, score_answer, value_mat
 from finrag.llm import DeepSeekClient  # noqa: E402
 from finrag.real_eval import load_jsonl  # noqa: E402
 from finrag.sections import attach_sections  # noqa: E402
+from finrag.vectors import UnitIndex  # noqa: E402
 
 FIN = Path("annotations/external/financebench.jsonl")
 UNITS = Path("annotations/corpus/financebench")
@@ -56,7 +59,16 @@ def main() -> int:
         if not path.exists():
             continue
         units = [SimpleNamespace(**u) for u in attach_sections(load_jsonl(path))]
-        tools = Tools(units, reranker=reranker)
+        if not units:
+            print(f"[{i}/{len(groups)}] {doc}: no units, skipped", flush=True)
+            continue
+        cache = Path("annotations/vectors/financebench") / f"{safe(doc)}.npz"
+        vector_index = None
+        if cache.exists():
+            data = np.load(cache, allow_pickle=True)
+            vector_index = UnitIndex(list(data["unit_ids"]),
+                                     data["vectors"].astype(np.float32))
+        tools = Tools(units, reranker=reranker, vector_index=vector_index)
 
         def ask(item):
             r, gold = item
@@ -96,6 +108,7 @@ def main() -> int:
     why = C2(f[:40] for r in all_rows if r["outcome"] == "withheld_correct"
              for f in r["failures"])
     print("withheld failure categories:", why.most_common(6))
+    print("dense index used for", sum(1 for r in all_rows), "rows")
     print(out)
     return 0
 
