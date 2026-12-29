@@ -114,3 +114,16 @@ def test_figure_search_uses_labels_inside_the_box():
     # the caption-only figure competes only when no label matches
     assert {h["unit_id"] for h in tools.call("search_figures",
                                              {"query": "share price"})["units"]} == {"U:fig2"}
+
+
+def test_derived_expression_is_verified():
+    from finrag.agent_rag import verify_answer
+    units = {u.unit_id: u for u in UNITS}
+    # growth % from two cited values: b=9,939,119 vs a=7,351,381 not in UNITS,
+    # use a simple sum then a ratio over the two values in UNITS
+    expr = {"expr": "100 * a / b", "vars": {"a": "U:a", "b": "U:c"}}
+    result = verify_answer("The ratio was 60.98%.", ["U:a", "U:c"], units,
+                           computation=expr)
+    assert result["accepted"], result["failures"]
+    bad = verify_answer("The ratio was 60.98%.", ["U:a"], units, computation=expr)
+    assert not bad["accepted"]          # variable b is not cited

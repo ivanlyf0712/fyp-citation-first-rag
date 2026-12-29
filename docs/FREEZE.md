@@ -7,7 +7,7 @@ After this date the bank and the scorer are not edited; any edit bumps the versi
 |---|---|
 | annotations/questions_bohai_65_v5.jsonl | `7f49a94e476831e3…` |
 | annotations/questions_bohai_clean.jsonl | `d3d597dabd326d62…` |
-| finrag/agent_rag.py | `f23f4cf34a5987b2…` |
+| finrag/agent_rag.py | `b161077d7bdeee9c…` |
 | finrag/sections.py | `2a60e467a2fe9b9e…` |
 | finrag/kg.py | `7c57a8d84c7c9f95…` |
 | finrag/obligations.py | `63b159b0998911ce…` |
@@ -42,3 +42,14 @@ Four runs: 59–63/65 (codebook), mean 61.75; strict 59–63, mean 61.25. Run4 w
 `computation` is ignored rather than refused. Hashes above are recomputed for
 this version. Main bank rerun: 63/65 (wrong PA14, PB07). FinanceBench rerun:
 12 admitted correct, 21 correct withheld (was 39), 39 wrong, 25 declined.
+
+
+## Version 3 — 30 Dec 2026 (derived-number expressions)
+
+`finrag/agent_rag.py`: `computation` may now be an arithmetic expression over
+cited unit values (`{"expr": "...", "vars": {"a": "U:…", ...}}`; safe AST
+evaluator supporting + - * / **, sum/mean/min/max/abs). Extended ops: diff,
+ratio, pct, pct_change, product. All operands must be cited; invalid optional
+computations are ignored. Hashes above are recomputed for this version.
+Main bank rerun: 63/65 (2 rejected, 0 wrong). FinanceBench: 18 admitted correct
+(was 12), 20 withheld, 49 wrong, 7 declined.

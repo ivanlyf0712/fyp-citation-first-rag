@@ -82,6 +82,9 @@ Rules:
 - For "sum up" / "total" questions, call aggregate on the operand rows; the
   answer must state the computed result and cite every operand row, and include
   the same "computation" object.
+- For any derived number (difference, ratio, growth %, margin), include
+  "computation": {"expr": "100 * (b - a) / a", "vars": {"a": "U:…", "b": "U:…"}}
+  with every variable unit cited; the verifier evaluates the expression.
 - For "find all" / "list" questions, call find_all and include every matching row
   in the answer, with all of them cited.
 - For "rank" / "order" questions, call rank_rows and give the ordered list with
@@ -685,6 +688,47 @@ def column_failures(question: str, cited: list, numbers: list[float],
     return []
 
 
+def evaluate_expression(expr: str, env: dict[str, float]) -> float:
+    """A tiny safe arithmetic evaluator for derived numbers (ratios, growth %)."""
+    import ast
+    funcs = {"sum": lambda *xs: sum(xs), "mean": lambda *xs: sum(xs) / len(xs),
+             "min": min, "max": max, "abs": abs}
+
+    def ev(node):
+        if isinstance(node, ast.Expression):
+            return ev(node.body)
+        if isinstance(node, ast.Constant) and isinstance(node.value, (int, float)):
+            return float(node.value)
+        if isinstance(node, ast.Name):
+            if node.id not in env:
+                raise ValueError(f"unknown variable {node.id}")
+            return float(env[node.id])
+        if isinstance(node, ast.UnaryOp):
+            value = ev(node.operand)
+            if isinstance(node.op, ast.USub):
+                return -value
+            if isinstance(node.op, ast.UAdd):
+                return value
+        if isinstance(node, ast.BinOp):
+            left, right = ev(node.left), ev(node.right)
+            if isinstance(node.op, ast.Add):
+                return left + right
+            if isinstance(node.op, ast.Sub):
+                return left - right
+            if isinstance(node.op, ast.Mult):
+                return left * right
+            if isinstance(node.op, ast.Div):
+                return left / right
+            if isinstance(node.op, ast.Pow):
+                return left ** right
+        if isinstance(node, ast.Call) and isinstance(node.func, ast.Name):
+            if node.func.id in funcs and not node.keywords:
+                return float(funcs[node.func.id](*[ev(a) for a in node.args]))
+        raise ValueError("unsupported expression")
+
+    return ev(ast.parse(expr, mode="eval"))
+
+
 def verify_answer(answer: str, citations: list[str], units: dict,
                   headers: dict | None = None, question: str = "",
                   graph=None, sufficiency: bool = False,
@@ -718,18 +762,55 @@ def verify_answer(answer: str, citations: list[str], units: dict,
         allowed.extend(abs(v) for v in text_numbers)
     # a total computed from cited rows is allowed *if* it is stated and matches
     computed: list[float] = []
-    if computation:
+    if isinstance(computation, dict) and computation.get("expr"):
+        variables = computation.get("vars") or {}
+        ids = [str(v) for v in variables.values()]
+        if ids and all(i in citations for i in ids):
+            env = {}
+            ok = True
+            for name, uid in variables.items():
+                unit = units.get(str(uid))
+                if unit is None or not unit.numbers:
+                    ok = False
+                    break
+                env[name] = abs(float(unit.numbers[0]))
+            if ok:
+                try:
+                    computed.append(evaluate_expression(str(computation["expr"]), env))
+                except Exception:                         # noqa: BLE001
+                    pass
+    elif isinstance(computation, dict) and computation.get("op"):
         ids = [str(x) for x in computation.get("unit_ids", [])]
         op = str(computation.get("op", "sum"))
         if ids and all(i in citations for i in ids) and op in (
-                "sum", "mean", "count", "min", "max"):
+                "sum", "mean", "count", "min", "max", "diff", "ratio", "pct",
+                "pct_change", "product"):
             vals = [units[i].numbers[0] for i in ids
                     if i in units and units[i].numbers]
             if len(vals) == len(ids):
-                agg = {"sum": sum, "mean": lambda v: sum(v) / len(v),
-                       "count": lambda v: float(len(v)), "min": min,
-                       "max": max}[op]
-                computed.append(float(agg(vals)))
+                if op == "sum":
+                    computed.append(float(sum(vals)))
+                elif op == "mean":
+                    computed.append(float(sum(vals) / len(vals)))
+                elif op == "count":
+                    computed.append(float(len(vals)))
+                elif op == "min":
+                    computed.append(float(min(vals)))
+                elif op == "max":
+                    computed.append(float(max(vals)))
+                elif op == "product":
+                    import math
+                    computed.append(float(math.prod(vals)))
+                elif len(vals) >= 2:
+                    a, b = vals[0], vals[1]
+                    if op == "diff":
+                        computed.append(float(a - b))
+                    elif op == "ratio" and b:
+                        computed.append(float(a / b))
+                    elif op == "pct" and b:
+                        computed.append(float(100 * a / b))
+                    elif op == "pct_change" and a:
+                        computed.append(float(100 * (b - a) / a))
         # an invalid optional computation is ignored, not a refusal: it adds no
         # allowed value, so the numbers still have to be supported some other way
     # scale-aware support: "5,256 million" restates a quote holding 5,255,815
