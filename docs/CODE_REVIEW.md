@@ -50,10 +50,11 @@ hashes document that.
 
 ## Remaining debt (deliberately not changed now)
 
-- `finrag/agent_rag.py` is ~1,000 lines (prompt text, tool class, agent loop,
-  verification, scoring). A split into `prompts.py` / `tools.py` / `verify.py`
-  is the obvious next refactor but would rewrite the frozen hashes; defer until
-  after the interim report.
+- ~~`finrag/agent_rag.py` is ~1,000 lines~~ **Done (30 Dec, Freeze v4)**:
+  split into `prompts.py` (95 lines), `lexicon.py` (46), `tools.py` (454),
+  `verify.py` (360) and `agent_rag.py` (116, the loop); all public names are
+  re-exported from `agent_rag`; 70 tests pass and a frozen-bank rerun scored
+  64/65 (no regression).
 - `reports/` contains many one-off experiment write-ups; a curated summary is
   `RESULTS.md`. Some reports predate the audit/freeze and are historical.
 - The blind 30-question set (human) and the FinanceBench over-strictness are

@@ -7,7 +7,7 @@ After this date the bank and the scorer are not edited; any edit bumps the versi
 |---|---|
 | annotations/questions_bohai_65_v5.jsonl | `7f49a94e476831e3…` |
 | annotations/questions_bohai_clean.jsonl | `d3d597dabd326d62…` |
-| finrag/agent_rag.py | `b161077d7bdeee9c…` |
+| finrag/agent_rag.py | `98f20dbe14a8634e…` |
 | finrag/sections.py | `2a60e467a2fe9b9e…` |
 | finrag/kg.py | `7c57a8d84c7c9f95…` |
 | finrag/obligations.py | `63b159b0998911ce…` |
@@ -53,3 +53,11 @@ ratio, pct, pct_change, product. All operands must be cited; invalid optional
 computations are ignored. Hashes above are recomputed for this version.
 Main bank rerun: 63/65 (2 rejected, 0 wrong). FinanceBench: 18 admitted correct
 (was 12), 20 withheld, 49 wrong, 7 declined.
+
+
+## Version 4 — 30 Dec 2026 (module split, no behaviour change)
+
+`agent_rag.py` was split into `prompts.py`, `lexicon.py`, `tools.py`, `verify.py`
+and a thin loop module; all public names are re-exported from `agent_rag`.
+Hashes above recomputed. Frozen-bank rerun after the split: 64/65 (1 wrong,
+0 rejected, 0 declined). 70 tests pass, ruff clean.

@@ -11,6 +11,8 @@ of the v5 bank, same configuration; "strict" ignores codebook alternatives,
 | frozen_run3 | 62 | 61 | 1 | 1 | 1 | 0 |
 | frozen_run4 (current tree, hashes fixed) | 63 | 63 | 1 | 1 | 0 | 0 |
 | v6bank (extractor fix, version 2) | 63 | 63 | 2 | 0 | 0 | 0 |
+| v7bank (expressions, version 3) | 63 | 63 | 0 | 2 | 0 | 0 |
+| v8bank (module split, version 4) | 64 | 64 | 1 | 0 | 0 | 0 |
 
 - Codebook: **59–63/65 across four runs, mean 61.75 (0.950)**; strict: 59–63, mean 61.25 (0.942).
 - Run2's three API errors (L04, L13, PA16) are excluded from the score; among
