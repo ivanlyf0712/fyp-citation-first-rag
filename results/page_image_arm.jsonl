@@ -1,0 +1,65 @@
+{"qid": "L01", "set": "L", "pages": [227, 201], "answer": "", "outcome": "declined", "page": null}
+{"qid": "L02", "set": "L", "pages": [136, 203], "answer": "The bank earned a net profit of 5,255,815 thousand RMB in 2024.", "outcome": "correct", "page": 1}
+{"qid": "L03", "set": "L", "pages": [276, 136], "answer": "The Group's bottom line (net profit) for 2024 was RMB 5,255,815 thousand.", "outcome": "correct", "page": 2}
+{"qid": "L04", "set": "L", "pages": [201, 263], "answer": "", "outcome": "declined", "page": null}
+{"qid": "L05", "set": "L", "pages": [178, 276], "answer": "", "outcome": "declined", "page": null}
+{"qid": "L06", "set": "L", "pages": [178, 136], "answer": "Net interest income in 2024 was 15,542,470 thousand RMB.", "outcome": "correct", "page": 2}
+{"qid": "L07", "set": "L", "pages": [178, 276], "answer": "", "outcome": "declined", "page": null}
+{"qid": "L08", "set": "L", "pages": [178, 136], "answer": "", "outcome": "declined", "page": null}
+{"qid": "L09", "set": "L", "pages": [276, 227], "answer": "The Group's operating income in 2024 was RMB 25,481,569 thousand.", "outcome": "correct", "page": 2}
+{"qid": "L10", "set": "L", "pages": [136, 178], "answer": "Operating income in 2024 was 25,481,589 thousand Renminbi.", "outcome": "correct", "page": 1}
+{"qid": "L11", "set": "L", "pages": [227, 206], "answer": "Operating expenses for the Group in 2024 were RMB 10,486,740 thousand.", "outcome": "correct", "page": 1}
+{"qid": "L12", "set": "L", "pages": [206, 270], "answer": "", "outcome": "declined", "page": null}
+{"qid": "L13", "set": "L", "pages": [219, 268], "answer": "", "outcome": "declined", "page": null}
+{"qid": "L14", "set": "L", "pages": [219, 195], "answer": "", "outcome": "declined", "page": null}
+{"qid": "L15", "set": "L", "pages": [178, 185], "answer": "The Profit before taxation for the Group in 2024 was RMB 5,333,030 thousand.", "outcome": "correct", "page": 1}
+{"qid": "L16", "set": "L", "pages": [178, 185], "answer": "Profit before taxation in 2024 was RMB 5,333,030 thousand.", "outcome": "correct", "page": 1}
+{"qid": "L17", "set": "L", "pages": [178, 276], "answer": "The Income tax expense for the Group in 2024 was 77,215 thousand Renminbi.", "outcome": "correct", "page": 1}
+{"qid": "L18", "set": "L", "pages": [178, 136], "answer": "The Income tax expenses in 2024 were 77,215 (in thousands of Renminbi).", "outcome": "correct", "page": 1}
+{"qid": "L19", "set": "L", "pages": [227, 201], "answer": "", "outcome": "declined", "page": null}
+{"qid": "L20", "set": "L", "pages": [201, 227], "answer": "", "outcome": "declined", "page": null}
+{"qid": "L21", "set": "L", "pages": [276, 178], "answer": "", "outcome": "declined", "page": null}
+{"qid": "L22", "set": "L", "pages": [136, 178], "answer": "", "outcome": "declined", "page": null}
+{"qid": "C01", "set": "C", "pages": [203, 201], "answer": "", "outcome": "declined", "page": null}
+{"qid": "C02", "set": "C", "pages": [178, 136], "answer": "Operating income in 2024 was RMB 25,481,589 thousand.", "outcome": "correct", "page": 2}
+{"qid": "C03", "set": "C", "pages": [270, 206], "answer": "", "outcome": "declined", "page": null}
+{"qid": "C04", "set": "C", "pages": [178, 276], "answer": "", "outcome": "declined", "page": null}
+{"qid": "C05", "set": "C", "pages": [136, 265], "answer": "", "outcome": "declined", "page": null}
+{"qid": "C06", "set": "C", "pages": [179, 171], "answer": "", "outcome": "declined", "page": null}
+{"qid": "C07", "set": "C", "pages": [142, 276], "answer": "", "outcome": "declined", "page": null}
+{"qid": "C08", "set": "C", "pages": [219, 268], "answer": "The capital adequacy ratio in 2024 was 11.63%.", "outcome": "correct", "page": 1}
+{"qid": "C09", "set": "C", "pages": [199, 201], "answer": "", "outcome": "declined", "page": null}
+{"qid": "C10", "set": "C", "pages": [219, 276], "answer": "", "outcome": "declined", "page": null}
+{"qid": "C11", "set": "C", "pages": [183, 180], "answer": "Net loans and advances to customers in 2024 were RMB 925,361,742 thousand.", "outcome": "correct", "page": 1}
+{"qid": "C12", "set": "C", "pages": [206, 185], "answer": "Total deposits from customers in 2024 were 1,067,561,795 thousand RMB.", "outcome": "correct", "page": 1}
+{"qid": "C13", "set": "C", "pages": [219, 276], "answer": "", "outcome": "declined", "page": null}
+{"qid": "C14", "set": "C", "pages": [269, 267], "answer": "", "outcome": "declined", "page": null}
+{"qid": "PA01", "set": "PA", "pages": [179, 209], "answer": "", "outcome": "declined", "page": null}
+{"qid": "PA02", "set": "PA", "pages": [203, 180], "answer": "", "outcome": "declined", "page": null}
+{"qid": "PA03", "set": "PA", "pages": [179, 178], "answer": "", "outcome": "declined", "page": null}
+{"qid": "PA04", "set": "PA", "pages": [180, 203], "answer": "", "outcome": "declined", "page": null}
+{"qid": "PA05", "set": "PA", "pages": [179, 203], "answer": "", "outcome": "declined", "page": null}
+{"qid": "PA06", "set": "PA", "pages": [203, 201], "answer": "", "outcome": "declined", "page": null}
+{"qid": "PA07", "set": "PA", "pages": [203, 220], "answer": "", "outcome": "declined", "page": null}
+{"qid": "PA08", "set": "PA", "pages": [203, 136], "answer": "", "outcome": "declined", "page": null}
+{"qid": "PA09", "set": "PA", "pages": [203, 188], "answer": "", "outcome": "declined", "page": null}
+{"qid": "PA10", "set": "PA", "pages": [276, 219], "answer": "", "outcome": "declined", "page": null}
+{"qid": "PA11", "set": "PA", "pages": [203, 180], "answer": "", "outcome": "declined", "page": null}
+{"qid": "PA12", "set": "PA", "pages": [201, 136], "answer": "Each share earned RMB 0.32 in 2024.", "outcome": "wrong", "page": 3}
+{"qid": "PA13", "set": "PA", "pages": [276, 203], "answer": "", "outcome": "declined", "page": null}
+{"qid": "PA14", "set": "PA", "pages": [276, 203], "answer": "", "outcome": "declined", "page": null}
+{"qid": "PA15", "set": "PA", "pages": [136, 142], "answer": "", "outcome": "declined", "page": null}
+{"qid": "PA16", "set": "PA", "pages": [203, 193], "answer": "", "outcome": "declined", "page": null}
+{"qid": "PA17", "set": "PA", "pages": [203, 179], "answer": "", "outcome": "declined", "page": null}
+{"qid": "PA18", "set": "PA", "pages": [203, 201], "answer": "", "outcome": "declined", "page": null}
+{"qid": "PA19", "set": "PA", "pages": [178, 268], "answer": "", "outcome": "declined", "page": null}
+{"qid": "PB01", "set": "PB", "pages": [179, 203], "answer": "The bank held RMB 147,663,155 thousand in deposits with the central bank at year end 2024.", "outcome": "wrong", "page": 1}
+{"qid": "PB02", "set": "PB", "pages": [203, 195], "answer": "", "outcome": "declined", "page": null}
+{"qid": "PB03", "set": "PB", "pages": [180, 18], "answer": "", "outcome": "declined", "page": null}
+{"qid": "PB04", "set": "PB", "pages": [179, 209], "answer": "", "outcome": "declined", "page": null}
+{"qid": "PB05", "set": "PB", "pages": [185, 183], "answer": "In 2024, personal loans to individual customers totalled RMB 222,027,091 thousand.", "outcome": "correct", "page": 2}
+{"qid": "PB06", "set": "PB", "pages": [276, 184], "answer": "", "outcome": "declined", "page": null}
+{"qid": "PB07", "set": "PB", "pages": [219, 195], "answer": "The bank's financial investments measured at amortised cost totaled RMB 330,196,792 thousand in 2024.", "outcome": "wrong", "page": 2}
+{"qid": "PB08", "set": "PB", "pages": [178, 276], "answer": "", "outcome": "declined", "page": null}
+{"qid": "PB09", "set": "PB", "pages": [136, 200], "answer": "", "outcome": "declined", "page": null}
+{"qid": "PB10", "set": "PB", "pages": [219, 198], "answer": "Property and equipment had a net book value of RMB 3,217,544 thousand in 2024.", "outcome": "correct", "page": 2}
