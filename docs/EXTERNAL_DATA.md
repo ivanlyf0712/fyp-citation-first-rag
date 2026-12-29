@@ -12,9 +12,12 @@ account token; none was available, so no Kaggle data was used).
   verbatim evidence strings and evidence page numbers; question types
   metrics-generated / domain-relevant / novel-generated (50 each).
 - **Downloaded:** 63 of 84 PDFs (21 links returned 403); 8,888 pages; parsed with
-  the same build_unit_corpus (OCR off) into `annotations/corpus/financebench/`.
+  the same build_unit_corpus (OCR off) into `annotations/corpus/financebench/`
+  (63 docs parsed; one parse timeout).
 - **Use:** external validation set (`scripts/financebench_eval.py`). 126 of 150
-  answers contain a number (24 are qualitative); 117 questions have a parsed doc.
+  answers contain a number (24 are qualitative); 117 questions have a parsed doc;
+  97 numeric questions have a document — result: 6 admitted correct, 39 correct
+  but withheld, 46 wrong, 6 declined (see FINANCEBENCH.md).
 - **Caveat:** US 10-K/10-Q formatting (dollars in millions, "Table of Contents"
   pages), different from HK annual reports; our question bank is unaffected.
 

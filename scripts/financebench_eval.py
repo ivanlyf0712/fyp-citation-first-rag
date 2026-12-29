@@ -50,6 +50,7 @@ def main() -> int:
 
     out = Counter()
     per_doc = []
+    all_rows = []
     for i, (doc, items) in enumerate(sorted(groups.items()), start=1):
         path = UNITS / f"{safe(doc)}_units.jsonl"
         if not path.exists():
@@ -68,14 +69,18 @@ def main() -> int:
             else:
                 outcome = "wrong"
             return {"id": r["financebench_id"], "doc": doc, "gold": gold,
-                    "outcome": outcome, "answer": (result["answer"] or "")[:120],
-                    "verification": result["verification"]["status"]}
+                    "outcome": outcome, "answer": (result["answer"] or "")[:200],
+                    "draft": (result.get("draft") or "")[:200],
+                    "verification": result["verification"]["status"],
+                    "failures": result["verification"]["failures"][:2],
+                    "citations": result["citations"][:3]}
 
         with ThreadPoolExecutor(max_workers=3) as pool:
             results = list(pool.map(ask, items))
         c = Counter(x["outcome"] for x in results)
         out.update(c)
         per_doc.append((doc, dict(c)))
+        all_rows.extend(results)
         print(f"[{i}/{len(groups)}] {doc}: {dict(c)}", flush=True)
 
     lines = ["# FinanceBench (open subset) — external validation", "",
@@ -85,6 +90,12 @@ def main() -> int:
     for k in ("correct", "withheld_correct", "wrong", "rejected", "declined"):
         lines.append(f"| {k} | {out.get(k, 0)} |")
     Path("FINANCEBENCH.md").write_text("\n".join(lines) + "\n")
+    Path("results/financebench_eval.jsonl").write_text(
+        "\n".join(json.dumps(r) for r in all_rows) + "\n")
+    from collections import Counter as C2
+    why = C2(f[:40] for r in all_rows if r["outcome"] == "withheld_correct"
+             for f in r["failures"])
+    print("withheld failure categories:", why.most_common(6))
     print(out)
     return 0
 
