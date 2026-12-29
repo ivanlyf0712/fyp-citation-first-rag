@@ -1,0 +1,65 @@
+{"qid": "L01", "set": "L", "pages": [18, 31], "answer": "The Group's net profit in 2024 was RMB5,256 million (RMB5,255,813 thousand).", "outcome": "correct"}
+{"qid": "L02", "set": "L", "pages": [211, 26], "answer": "", "outcome": "declined"}
+{"qid": "L03", "set": "L", "pages": [109, 242], "answer": "", "outcome": "declined"}
+{"qid": "L04", "set": "L", "pages": [18, 31], "answer": "The Group made a net profit after tax of RMB5,255,813 thousand (RMB5,256 million) in 2024.", "outcome": "correct"}
+{"qid": "L05", "set": "L", "pages": [18, 21], "answer": "The Net interest income for the Group in 2024 was RMB15,542 million.", "outcome": "correct"}
+{"qid": "L06", "set": "L", "pages": [21, 18], "answer": "Net interest income in 2024 was RMB15,542 million.", "outcome": "correct"}
+{"qid": "L07", "set": "L", "pages": [18, 21], "answer": "The Group's net non-interest income in 2024 was RMB9,939 million.", "outcome": "correct"}
+{"qid": "L08", "set": "L", "pages": [21, 170], "answer": "Net non-interest income in 2024 was RMB9,939 million.", "outcome": "correct"}
+{"qid": "L09", "set": "L", "pages": [18, 22], "answer": "The Operating income for the Group in 2024 was RMB25,481,589 thousand.", "outcome": "correct"}
+{"qid": "L10", "set": "L", "pages": [31, 23], "answer": "Operating income in 2024 was RMB 25,481,589 thousand.", "outcome": "correct"}
+{"qid": "L11", "set": "L", "pages": [22, 31], "answer": "Operating expenses for the Group in 2024 were RMB10,489 million.", "outcome": "correct"}
+{"qid": "L12", "set": "L", "pages": [23, 31], "answer": "Operating expenses in 2024 totaled 10,488,740 (Unit: RMB 000).", "outcome": "correct"}
+{"qid": "L13", "set": "L", "pages": [202, 53], "answer": "", "outcome": "declined"}
+{"qid": "L14", "set": "L", "pages": [23, 202], "answer": "Impairment losses on assets in 2024 were RMB9,659,819 thousand (RMB9,660 million).", "outcome": "correct"}
+{"qid": "L15", "set": "L", "pages": [18, 31], "answer": "Profit before taxation for the Group in 2024 was RMB5,333,030 thousand (RMB5,333 million).", "outcome": "correct"}
+{"qid": "L16", "set": "L", "pages": [31, 18], "answer": "Profit before taxation in 2024 was RMB 5,333,030 thousand.", "outcome": "correct"}
+{"qid": "L17", "set": "L", "pages": [18, 178], "answer": "The Income tax expense for the Group in 2024 was RMB 77,215 thousand.", "outcome": "correct"}
+{"qid": "L18", "set": "L", "pages": [23, 178], "answer": "Income tax expense in 2024 was RMB 77,215 thousand.", "outcome": "correct"}
+{"qid": "L19", "set": "L", "pages": [18, 31], "answer": "The Net profit for the Group in 2024 was RMB5,255,815 thousand (RMB5,256 million).", "outcome": "correct"}
+{"qid": "L20", "set": "L", "pages": [31, 18], "answer": "Net profit in 2024 was RMB5,255,815 thousand (RMB5,256 million).", "outcome": "correct"}
+{"qid": "L21", "set": "L", "pages": [18, 22], "answer": "The Total comprehensive income for the Group in 2024 was RMB5,875,967 thousand.", "outcome": "wrong"}
+{"qid": "L22", "set": "L", "pages": [211, 23], "answer": "", "outcome": "declined"}
+{"qid": "C01", "set": "C", "pages": [31, 18], "answer": "The bank's net profit in 2024 was RMB5,256 million.", "outcome": "correct"}
+{"qid": "C02", "set": "C", "pages": [31, 23], "answer": "Operating income in 2024 was RMB25,481,589 thousand.", "outcome": "correct"}
+{"qid": "C03", "set": "C", "pages": [23, 31], "answer": "The operating expenses in 2024 were RMB 10,488,740 thousand.", "outcome": "correct"}
+{"qid": "C04", "set": "C", "pages": [18, 166], "answer": "The cost-to-income ratio in 2024 was 39.01%.", "outcome": "correct"}
+{"qid": "C05", "set": "C", "pages": [19, 242], "answer": "The net interest margin in 2024 was 1.38%.", "outcome": "wrong"}
+{"qid": "C06", "set": "C", "pages": [33, 32], "answer": "The non-performing loan ratio in 2024 was 1.76%.", "outcome": "correct"}
+{"qid": "C07", "set": "C", "pages": [242, 170], "answer": "", "outcome": "declined"}
+{"qid": "C08", "set": "C", "pages": [30, 218], "answer": "The capital adequacy ratio in 2024 was 11.63% for the Group and 11.62% for the Bank.", "outcome": "correct"}
+{"qid": "C09", "set": "C", "pages": [31, 13], "answer": "", "outcome": "declined"}
+{"qid": "C10", "set": "C", "pages": [202, 242], "answer": "", "outcome": "declined"}
+{"qid": "C11", "set": "C", "pages": [185, 32], "answer": "Gross loans and advances to customers in 2024 were RMB 936,490,691 thousand.", "outcome": "wrong"}
+{"qid": "C12", "set": "C", "pages": [206, 20], "answer": "Total deposits from customers were RMB 1,067,561,795 thousand in 2024.", "outcome": "correct"}
+{"qid": "C13", "set": "C", "pages": [242, 197], "answer": "", "outcome": "declined"}
+{"qid": "C14", "set": "C", "pages": [23, 268], "answer": "The impairment charge in 2024 was RMB 9,660 million.", "outcome": "correct"}
+{"qid": "PA01", "set": "PA", "pages": [211, 26], "answer": "", "outcome": "declined"}
+{"qid": "PA02", "set": "PA", "pages": [211, 26], "answer": "", "outcome": "declined"}
+{"qid": "PA03", "set": "PA", "pages": [211, 18], "answer": "", "outcome": "declined"}
+{"qid": "PA04", "set": "PA", "pages": [31, 22], "answer": "After fees and costs, net fee and commission income contributed RMB2,974 million in 2024.", "outcome": "correct"}
+{"qid": "PA05", "set": "PA", "pages": [211, 26], "answer": "The bank owed RMB1,733,717 million in total liabilities at the end of 2024.", "outcome": "correct"}
+{"qid": "PA06", "set": "PA", "pages": [85, 62], "answer": "TEDA Investment Holding and its affiliates held a 20.61% stake in the bank in 2024.", "outcome": "wrong"}
+{"qid": "PA07", "set": "PA", "pages": [211, 26], "answer": "", "outcome": "declined"}
+{"qid": "PA08", "set": "PA", "pages": [211, 26], "answer": "", "outcome": "declined"}
+{"qid": "PA09", "set": "PA", "pages": [211, 19], "answer": "In 2024, customers kept an average of RMB 919,767 million in deposits with the bank.", "outcome": "wrong"}
+{"qid": "PA10", "set": "PA", "pages": [202, 211], "answer": "", "outcome": "declined"}
+{"qid": "PA11", "set": "PA", "pages": [62, 202], "answer": "", "outcome": "declined"}
+{"qid": "PA12", "set": "PA", "pages": [31, 18], "answer": "", "outcome": "declined"}
+{"qid": "PA13", "set": "PA", "pages": [211, 32], "answer": "", "outcome": "declined"}
+{"qid": "PA14", "set": "PA", "pages": [177, 211], "answer": "The bank set aside RMB130,785 thousand for credit commitments in 2024.", "outcome": "wrong"}
+{"qid": "PA15", "set": "PA", "pages": [23, 203], "answer": "Staff costs in 2024 were RMB 5,954,876 thousand.", "outcome": "correct"}
+{"qid": "PA16", "set": "PA", "pages": [26, 23], "answer": "", "outcome": "declined"}
+{"qid": "PA17", "set": "PA", "pages": [211, 18], "answer": "The bank's income tax expense on its profit in 2024 was RMB77,215 thousand.", "outcome": "correct"}
+{"qid": "PA18", "set": "PA", "pages": [211, 26], "answer": "", "outcome": "declined"}
+{"qid": "PA19", "set": "PA", "pages": [31, 23], "answer": "", "outcome": "declined"}
+{"qid": "PB01", "set": "PB", "pages": [211, 26], "answer": "", "outcome": "declined"}
+{"qid": "PB02", "set": "PB", "pages": [211, 206], "answer": "", "outcome": "declined"}
+{"qid": "PB03", "set": "PB", "pages": [181, 202], "answer": "", "outcome": "declined"}
+{"qid": "PB04", "set": "PB", "pages": [177, 34], "answer": "", "outcome": "declined"}
+{"qid": "PB05", "set": "PB", "pages": [20, 266], "answer": "The average balance of personal loans in 2024 was RMB 230,450,833 thousand.", "outcome": "wrong"}
+{"qid": "PB06", "set": "PB", "pages": [202, 32], "answer": "", "outcome": "declined"}
+{"qid": "PB07", "set": "PB", "pages": [193, 191], "answer": "The bank's total financial investments portfolio was worth RMB 700,438,320 thousand in 2024.", "outcome": "correct"}
+{"qid": "PB08", "set": "PB", "pages": [200, 242], "answer": "The net balance of deferred tax assets at 31 December 2024 was RMB 12,362,922 thousand.", "outcome": "correct"}
+{"qid": "PB09", "set": "PB", "pages": [177, 211], "answer": "", "outcome": "declined"}
+{"qid": "PB10", "set": "PB", "pages": [35, 23], "answer": "", "outcome": "declined"}
