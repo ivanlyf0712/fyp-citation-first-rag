@@ -1,4 +1,4 @@
-# External labelled data (29 December 2026)
+# External labelled data (29 December 2026; FinanceBench scoring corrected 30 December)
 
 Free/open labelled financial-QA sets downloaded from HuggingFace (Kaggle needs an
 account token; none was available, so no Kaggle data was used).
@@ -14,10 +14,15 @@ account token; none was available, so no Kaggle data was used).
 - **Downloaded:** 63 of 84 PDFs (21 links returned 403); 8,888 pages; parsed with
   the same build_unit_corpus (OCR off) into `annotations/corpus/financebench/`
   (63 docs parsed; one parse timeout).
-- **Use:** external validation set (`scripts/financebench_eval.py`). 126 of 150
-  answers contain a number (24 are qualitative); 117 questions have a parsed doc;
-  97 numeric questions have a document — result: 6 admitted correct, 39 correct
-  but withheld, 46 wrong, 6 declined (see FINANCEBENCH.md).
+- **Use:** external validation set (`scripts/financebench_eval.py`). Of the 150
+  answers, **52 are a single numeric quantity** and 98 are prose; 38 of the 52
+  have a parsed document. The first evaluator instead took the first number
+  anywhere in an answer, so it scored 94 items, 56 of them qualitative. Re-read
+  on the numeric subset only: 10 admitted correct, 5 admitted wrong, 14 correct
+  withheld, 9 wrong withheld (cached run; see FINANCEBENCH.md and
+  FINANCEBENCH_RESCORE.md). The evaluator was fixed on 30 Dec: numeric-gold
+  filter, full answers, shown/withheld outcomes, and money-like years
+  (`$2,018 million`) are no longer dropped as years. Rerun for the final number.
 - **Caveat:** US 10-K/10-Q formatting (dollars in millions, "Table of Contents"
   pages), different from HK annual reports; our question bank is unaffected.
 

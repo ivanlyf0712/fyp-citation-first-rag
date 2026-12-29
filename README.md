@@ -217,7 +217,7 @@ bash scripts/reproduce.sh        # corpus, 3 runs per set, restriction, tests
 ## Tests
 
 ```bash
-python -m pytest -q              # 70 passed, no network
+python -m pytest -q              # 75 passed, no network
 ```
 
 ## Layout
@@ -228,7 +228,7 @@ finrag/           ingest, retrieval, vectors, agent, verification, vision,
                   scoring, graph, obligations
 finrag/legacy/    archived synthetic-corpus / permission-aware modules
 scripts/          corpus build, evaluations, baselines, experiments
-tests/            70 tests
+tests/            75 tests
 docs/             current specs and protocols (SPEC.md, DIRECTION.md, ...)
 docs/archive/     superseded specs
 docs/research/    literature, positioning, baseline scout

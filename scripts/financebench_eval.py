@@ -14,7 +14,8 @@ from types import SimpleNamespace
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from finrag.agent_rag import Tools, answer_numbers, run, value_matches  # noqa: E402
+from finrag.agent_rag import Tools, run  # noqa: E402
+from finrag.financebench import OUTCOMES, numeric_gold, score_outcome  # noqa: E402
 from finrag.llm import DeepSeekClient  # noqa: E402
 from finrag.real_eval import load_jsonl  # noqa: E402
 from finrag.sections import attach_sections  # noqa: E402
@@ -28,23 +29,18 @@ def safe(name: str) -> str:
     return re.sub(r"[^A-Za-z0-9_.-]+", "_", name)[:80]
 
 
-def gold_number(text: str) -> float | None:
-    match = re.search(r"[-+]?\$?\s?\d[\d,]*(?:\.\d+)?", text)
-    if not match:
-        return None
-    return float(match.group(0).replace("$", "").replace(",", "").strip())
-
-
 def main() -> int:
     from sentence_transformers import CrossEncoder
     reranker = CrossEncoder("BAAI/bge-reranker-base")
 
     rows = [json.loads(l) for l in FIN.read_text().splitlines()]
     groups: dict[str, list] = {}
+    numeric_total = 0
     for r in rows:
-        gold = gold_number(r["answer"])
+        gold = numeric_gold(r["answer"])
         if gold is None:
             continue                       # qualitative answers are not scored here
+        numeric_total += 1
         groups.setdefault(r["doc_name"], []).append((r, gold))
 
     out = Counter()
@@ -69,19 +65,17 @@ def main() -> int:
         def ask(item):
             r, gold = item
             result = run(r["question"], DeepSeekClient(), tools)
-            numbers = answer_numbers(result["answer"] or result["draft"])
-            if not numbers:
-                outcome = "declined" if result["verification"]["status"] == "declined" else "rejected"
-            elif any(value_matches(n, gold) for n in numbers):
-                outcome = "correct" if result["verification"]["accepted"] else "withheld_correct"
-            else:
-                outcome = "wrong"
+            text = result["answer"] or result["draft"]
+            outcome = score_outcome(
+                text, gold, accepted=result["verification"]["accepted"],
+                status=result["verification"]["status"])
             return {"id": r["financebench_id"], "doc": doc, "gold": gold,
-                    "outcome": outcome, "answer": (result["answer"] or "")[:200],
-                    "draft": (result.get("draft") or "")[:200],
+                    "gold_text": r["answer"], "question_type": r.get("question_type", ""),
+                    "outcome": outcome, "answer": result["answer"] or "",
+                    "draft": result.get("draft") or "",
                     "verification": result["verification"]["status"],
-                    "failures": result["verification"]["failures"][:2],
-                    "citations": result["citations"][:3]}
+                    "failures": result["verification"]["failures"],
+                    "citations": result["citations"]}
 
         with ThreadPoolExecutor(max_workers=3) as pool:
             results = list(pool.map(ask, items))
@@ -92,17 +86,18 @@ def main() -> int:
         print(f"[{i}/{len(groups)}] {doc}: {dict(c)}", flush=True)
 
     lines = ["# FinanceBench (open subset) — external validation", "",
-             f"Numeric questions with a downloaded document: "
-             f"{sum(out.values())}; {len(per_doc)} documents parsed.", "",
+             f"Numeric questions in the open set: {numeric_total}; with a parsed "
+             f"document: {sum(out.values())} across {len(per_doc)} documents. "
+             "Only questions whose gold answer is a single quantity are scored; "
+             "prose gold answers have no single number to check.", "",
              "| outcome | count |", "|---|---|"]
-    for k in ("correct", "withheld_correct", "wrong", "rejected", "declined"):
+    for k in OUTCOMES:
         lines.append(f"| {k} | {out.get(k, 0)} |")
-    Path("FINANCEBENCH.md").write_text("\n".join(lines) + "\n")
+    Path("reports/FINANCEBENCH.md").write_text("\n".join(lines) + "\n")
     Path("results/financebench_eval.jsonl").write_text(
         "\n".join(json.dumps(r) for r in all_rows) + "\n")
-    from collections import Counter as C2
-    why = C2(f[:40] for r in all_rows if r["outcome"] == "withheld_correct"
-             for f in r["failures"])
+    why = Counter(f[:40] for r in all_rows if r["outcome"] == "withheld_correct"
+                  for f in r["failures"])
     print("withheld failure categories:", why.most_common(6))
     print("dense index used for", sum(1 for r in all_rows), "rows")
     print(out)

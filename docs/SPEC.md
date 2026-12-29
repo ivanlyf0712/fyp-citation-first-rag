@@ -154,7 +154,7 @@ pytest -q
 
 ## 11. Tests and limits
 
-68 tests. Limits: one filing for the main claim; question bank partly
+75 tests. Limits: one filing for the main claim; question bank partly
 author-written; Bank-vs-Group ambiguity unresolved for PB02; L4 over-refuses;
 blind set absent; chart labels come from the PDF text layer (image-only charts
 have a weak pixel localiser); page-image arm is a baseline only; table parsing

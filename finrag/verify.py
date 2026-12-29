@@ -14,6 +14,14 @@ RANGE = re.compile(r"\b\d{1,3}\s*[-–—]\s*\d{1,3}\b")   # "56-65", a label no
 DATE = re.compile(
     rf"\b(?:\d{{1,2}}\s+(?:{_MONTHS})|(?:{_MONTHS})\s+\d{{1,2}}),?\s*\d{{0,4}}\b",
     re.I)
+# A 19xx/20xx figure with a currency marker or a magnitude word is a quantity,
+# not a year: "$2,018 million" in a US filing. Without this guard the year
+# filter below deletes it and verification never checks the claim.
+_YEARLIKE = r"(?:(?:19|20)\d{2}|(?:1,9|2,0)\d{2})(?:\.\d+)?"
+MONEY_YEAR = re.compile(
+    r"(?:(?:US\$|HK\$|\$|USD|HKD|RMB|CNY|EUR|GBP|€|£|¥)\s?" + _YEARLIKE
+    + r"|" + _YEARLIKE + r"\s*(?:million|billion|thousand|mn|bn)\b)",
+    re.I)
 
 
 def answer_numbers(text: str) -> list[float]:
@@ -21,15 +29,25 @@ def answer_numbers(text: str) -> list[float]:
 
     Commas are removed before the year test so a comma-formatted year is still
     recognised as a year. US filings write fiscal years as FY2018 and company
-    names as 3M; both must not become claims. The cost: a genuine quantity of
-    2024 would also be dropped — rare enough to accept, and noted rather than
-    hidden.
+    names as 3M; both must not become claims. A year-like figure with a
+    currency marker or magnitude word ("$2,018 million", "2018 million") is a
+    quantity and is kept. A bare 2024 is still dropped — rare enough to accept.
     """
     text = re.sub(r"\b(?:FY|CY)\s?'?(?:19|20)\d{2}\b", " ", text, flags=re.I)
     text = re.sub(r"\bQ[1-4]\b", " ", text, flags=re.I)
+    protected: list[str] = []
+
+    def protect(match: re.Match) -> str:
+        number = re.search(r"\d[\d,]*(?:\.\d+)?", match.group(0))
+        protected.append(number.group(0).replace(",", "") if number else "")
+        return f" __money_{len(protected) - 1}__ "
+
+    text = MONEY_YEAR.sub(protect, text)
     text = re.sub(r"\b\d+[A-Za-z]+\b", " ", text)      # 3M, 5G
     flat = RANGE.sub(" ", DATE.sub(" ", text)).replace(",", "")
     cleaned = YEAR.sub(" ", flat)
+    for i, number in enumerate(protected):
+        cleaned = cleaned.replace(f"__money_{i}__", number)
     values, _flag = parse_numbers(cleaned)
     return values
 

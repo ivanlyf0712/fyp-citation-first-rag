@@ -113,6 +113,21 @@ def test_comma_formatted_year_is_ignored():
     assert v["accepted"], v["failures"]
 
 
+def test_money_like_year_is_a_claim_not_a_year():
+    from finrag.agent_rag import answer_numbers
+
+    assert answer_numbers("Revenue was $2,018 million in 2023.") == [2018.0]
+    assert answer_numbers("It was 2018 million.") == [2018.0]
+    assert answer_numbers("In 2024 it was 5255815.") == [5255815.0]
+
+
+def test_money_like_year_is_checked_against_the_quote():
+    units = {"U:x": unit("U:x", "Net PP&E | 2,117", [2117.0])}
+    v = verify_answer("Net PP&E was $2,018 million.", ["U:x"], units)
+    assert not v["accepted"]
+    assert any("2018" in failure for failure in v["failures"])
+
+
 def test_scale_convention_counts_as_correct():
     from finrag.agent_rag import value_matches
     assert value_matches(5256.0, 5255815.0)        # RMB5,256 million vs RMB'000
