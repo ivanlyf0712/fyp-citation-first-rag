@@ -10,6 +10,7 @@ of the v5 bank, same configuration; "strict" ignores codebook alternatives,
 | frozen_run2 | 59 | 59 | 1 | 2 | 0 | 3 |
 | frozen_run3 | 62 | 61 | 1 | 1 | 1 | 0 |
 | frozen_run4 (current tree, hashes fixed) | 63 | 63 | 1 | 1 | 0 | 0 |
+| v6bank (extractor fix, version 2) | 63 | 63 | 2 | 0 | 0 | 0 |
 
 - Codebook: **59–63/65 across four runs, mean 61.75 (0.950)**; strict: 59–63, mean 61.25 (0.942).
 - Run2's three API errors (L04, L13, PA16) are excluded from the score; among
@@ -34,3 +35,11 @@ Agent + `search_figures` + `read_chart` (vision) answered all five BOC chart
 questions correctly (5/5), using the figure-label search and the vision tool — see
 [CHART_AGENT.md](CHART_AGENT.md). The generic page-image arm (CLIP retrieval,
 no figure search) scored 16/65; its retrieval ceiling was 19/65 at top-2 pages.
+
+
+## Version 2 note
+
+After the FinanceBench external run exposed FYxxxx/3M tokens read as numbers and
+over-strict optional-computation failures, `answer_numbers` and the computation
+check were fixed (see docs/FREEZE.md, Version 2). Main bank rerun 63/65; the
+frozen v5-bank range 59-63 refers to Version 1.

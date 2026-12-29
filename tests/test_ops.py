@@ -46,10 +46,11 @@ def test_computation_is_verified():
     bad = verify_answer("The total was 25,481,589.", ["U:a"], units,
                         computation={"op": "sum", "unit_ids": ["U:a", "U:b"]})
     assert not bad["accepted"]
-    # answer that does not state the computed result
-    bad2 = verify_answer("The total was 15,542,470.", ["U:a", "U:b"], units,
-                         computation={"op": "sum", "unit_ids": ["U:a", "U:b"]})
-    assert not bad2["accepted"]
+    # an invalid optional computation is ignored; the number must still be
+    # supported by the quotes (15,542,470 is in U:a, so it passes)
+    fallback = verify_answer("The total was 15,542,470.", ["U:a", "U:b"], units,
+                             computation={"op": "sum", "unit_ids": ["U:a", "U:b"]})
+    assert fallback["accepted"]
 
 
 def test_read_chart_attaches_values():

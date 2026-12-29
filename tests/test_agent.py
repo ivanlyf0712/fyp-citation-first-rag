@@ -262,3 +262,8 @@ def test_score_answer_accepts_alternatives():
               "answer": "The Bank had 11,385,354 on deposit."}
     assert score_answer(result, 11405462.0) == "wrong"
     assert score_answer(result, 11405462.0, [11385354.0]) == "correct"
+
+
+def test_fiscal_year_and_company_names_are_not_claims():
+    from finrag.agent_rag import answer_numbers
+    assert answer_numbers("In FY2018, 3M's capex was 1,577; Q2 FY2023 was 4.") == [1577.0, 4.0]

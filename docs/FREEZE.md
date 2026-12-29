@@ -7,7 +7,7 @@ After this date the bank and the scorer are not edited; any edit bumps the versi
 |---|---|
 | annotations/questions_bohai_65_v5.jsonl | `7f49a94e476831e3…` |
 | annotations/questions_bohai_clean.jsonl | `d3d597dabd326d62…` |
-| finrag/agent_rag.py | `c64b72084ea32195…` |
+| finrag/agent_rag.py | `f23f4cf34a5987b2…` |
 | finrag/sections.py | `2a60e467a2fe9b9e…` |
 | finrag/kg.py | `7c57a8d84c7c9f95…` |
 | finrag/obligations.py | `63b159b0998911ce…` |
@@ -33,3 +33,12 @@ Git commit: the frozen tree is commit `cdb1847` (chart refinements). Hashes are 
 Four runs: 59–63/65 (codebook), mean 61.75; strict 59–63, mean 61.25. Run4 was executed from the current tree after the hashes were recomputed (63/65). See
 [FROZEN_RESULTS.md](../FROZEN_RESULTS.md). PB07 is a Bank-vs-Group ambiguity
 (Bank-level component sum 698,134,983 vs Group 700,438,320), not flakiness.
+
+
+## Version 2 — 30 Dec 2026 (extractor + optional computation)
+
+`finrag/agent_rag.py` changed: `answer_numbers` now ignores fiscal years
+(FY2018), quarters (Q2) and letter-suffixed tokens (3M); an invalid optional
+`computation` is ignored rather than refused. Hashes above are recomputed for
+this version. Main bank rerun: 63/65 (wrong PA14, PB07). FinanceBench rerun:
+12 admitted correct, 21 correct withheld (was 39), 39 wrong, 25 declined.

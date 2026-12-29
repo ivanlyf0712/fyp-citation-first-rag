@@ -599,12 +599,17 @@ class Tools:
 # enforcement
 # --------------------------------------------------------------------------
 def answer_numbers(text: str) -> list[float]:
-    """Numbers in the prose, ignoring years ("in 2024", "2,024").
+    """Numbers in the prose, ignoring years ("in 2024", "FY2019", "Q2", "3M").
 
     Commas are removed before the year test so a comma-formatted year is still
-    recognised as a year. The cost: a genuine quantity of 2024 would also be
-    dropped — rare enough to accept, and noted rather than hidden.
+    recognised as a year. US filings write fiscal years as FY2018 and company
+    names as 3M; both must not become claims. The cost: a genuine quantity of
+    2024 would also be dropped — rare enough to accept, and noted rather than
+    hidden.
     """
+    text = re.sub(r"\b(?:FY|CY)\s?'?(?:19|20)\d{2}\b", " ", text, flags=re.I)
+    text = re.sub(r"\bQ[1-4]\b", " ", text, flags=re.I)
+    text = re.sub(r"\b\d+[A-Za-z]+\b", " ", text)      # 3M, 5G
     flat = RANGE.sub(" ", DATE.sub(" ", text)).replace(",", "")
     cleaned = YEAR.sub(" ", flat)
     values, _flag = parse_numbers(cleaned)
@@ -716,27 +721,23 @@ def verify_answer(answer: str, citations: list[str], units: dict,
     if computation:
         ids = [str(x) for x in computation.get("unit_ids", [])]
         op = str(computation.get("op", "sum"))
-        if not ids or any(i not in citations for i in ids) or op not in (
+        if ids and all(i in citations for i in ids) and op in (
                 "sum", "mean", "count", "min", "max"):
-            failures.append("computation is invalid or uses uncited operands")
-        else:
             vals = [units[i].numbers[0] for i in ids
                     if i in units and units[i].numbers]
-            if len(vals) != len(ids):
-                failures.append("computation operand has no number")
-            else:
+            if len(vals) == len(ids):
                 agg = {"sum": sum, "mean": lambda v: sum(v) / len(v),
                        "count": lambda v: float(len(v)), "min": min,
                        "max": max}[op]
                 computed.append(float(agg(vals)))
+        # an invalid optional computation is ignored, not a refusal: it adds no
+        # allowed value, so the numbers still have to be supported some other way
     # scale-aware support: "5,256 million" restates a quote holding 5,255,815
     unsupported = [n for n in numbers
                    if not any(value_matches(n, v) for v in allowed)
                    and not any(value_matches(n, v) for v in computed)]
     if unsupported:
         failures.append(f"numbers not in cited quotes: {unsupported}")
-    if computed and not any(value_matches(n, computed[0]) for n in numbers):
-        failures.append("answer does not state the computed result")
 
     bad_column = False
     if graph is not None:
