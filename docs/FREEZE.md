@@ -6,6 +6,7 @@ After this date the bank and the scorer are not edited; any edit bumps the versi
 | file | sha256 |
 |---|---|
 | annotations/questions_bohai_65_v5.jsonl | `7f49a94e476831e3…` |
+| annotations/questions_bohai_65_v6.jsonl | `08e512f87ac26bd4…` |
 | annotations/questions_bohai_clean.jsonl | `d3d597dabd326d62…` |
 | finrag/agent_rag.py | `98f20dbe14a8634e…` |
 | finrag/prompts.py | `753a10eabe7c1786…` |
@@ -79,3 +80,14 @@ expected to be unchanged; it was not rerun in this session (no API key).
 check code out. The FinanceBench evaluator separately now filters numeric gold
 answers, stores full answers and splits admitted from withheld wrong answers;
 see reports/FINANCEBENCH.md.
+
+
+## Version 6 — 30 Dec 2026 (human adjudication, metadata only)
+
+The author adjudicated the 24 measure/scope flags: **accepted** as valid
+paraphrases under the codebook (see docs/ADJUDICATION.md); the 11 period-only
+flags were resolved by rule. Decisions are recorded per item in
+`annotations/questions_bohai_65_v6.jsonl` and in
+`annotations/adjudication_2026-12-30.jsonl`. Question text, golds and citations
+are **unchanged** from v5, so the four frozen runs (59–63/65) apply unchanged;
+no rerun was needed.

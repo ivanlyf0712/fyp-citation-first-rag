@@ -45,3 +45,10 @@ After the FinanceBench external run exposed FYxxxx/3M tokens read as numbers and
 over-strict optional-computation failures, `answer_numbers` and the computation
 check were fixed (see docs/FREEZE.md, Version 2). Main bank rerun 63/65; the
 frozen v5-bank range 59-63 refers to Version 1.
+
+
+## Adjudication (30 Dec, v6 bank)
+
+All 24 measure/scope flags accepted by the author; 11 period flags resolved by
+rule. Only adjudication metadata was added to the bank (text/gold/citations
+identical to v5), so these four runs remain the frozen evidence.
