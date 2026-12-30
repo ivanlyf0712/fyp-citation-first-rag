@@ -32,6 +32,14 @@ result; earlier files are in `results/history/`.
   smoke test 6/6.
 - **Corpus**: 88 filings, 17,430 pages, 574,430 units.
 
+## Unseen-30 (automated, 31 Dec 2026)
+
+A fresh 30-question set generated evidence-first from rows not used in the bank
+(`reports/UNSEEN30.md`): **18/30 correct** (5 wrong, 3 rejected, 4 declined) —
+the honest out-of-sample estimate, well below the tuned-bank 59–63/65. Part of
+the gap is ambiguity in the generated questions; a human blind-30 is still the
+final test.
+
 ## Configuration
 
 | component | setting |
