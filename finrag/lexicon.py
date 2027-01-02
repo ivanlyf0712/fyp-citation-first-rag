@@ -1,5 +1,7 @@
 """Vocabulary and stop words shared by tools and verification."""
 
+from __future__ import annotations
+
 PRIMARY_HINTS = ("consolidated statement", "statement of financial position",
                  "key accounting data", "analysis of financial statements",
                  "summary of accounting", "statement of profit or loss")

@@ -146,7 +146,8 @@ def main() -> int:
                 "answer": result["answer"], "citations": result["citations"],
                 "verdict": result["verification"]["status"],
                 "cited_required": bool(required) and required <= set(result["citations"]),
-                "outcome": score_answer(result, q["gold_value"], q.get("acceptable_alternatives"))}
+                "outcome": score_answer(result, q["gold_value"], q.get("acceptable_alternatives")),
+                "strict_outcome": score_answer(result, q["gold_value"])}
 
     workers = 1 if args.stub else max(1, args.workers)
     if workers == 1:
@@ -163,18 +164,21 @@ def main() -> int:
                   "top BM25 hit and no model is involved. This file exists to "
                   "prove the loop, enforcement and logging run end to end.", ""]
     cited = sum(1 for r in rows if r.get("cited_required"))
+    strict = sum(1 for r in rows if r.get("strict_outcome") == "correct")
     lines += [f"- questions: {len(rows)}", f"- units available: {len(units)}",
-              f"- cited the required unit: {cited}/{len(rows)}", "",
-              "| outcome | count |", "|---|---|"]
+              f"- cited the required unit: {cited}/{len(rows)}",
+              f"- strict correct (acceptable alternatives ignored): {strict}/{len(rows)}",
+              "", "| outcome | count |", "|---|---|"]
     for key in ("correct", "wrong", "rejected", "declined", "no_hit"):
         lines.append(f"| {key} | {counts.get(key, 0)} |")
-    lines += ["", "| qid | gold | answer | verdict | cited required | outcome |",
-              "|---|---|---|---|---|---|"]
+    lines += ["", "| qid | gold | answer | verdict | cited required | outcome | strict |",
+              "|---|---|---|---|---|---|---|"]
     for r in rows:
         answer = (r["answer"] or "")[:70].replace("|", "/")
         lines.append(f"| {r['qid']} | {r['gold']:,.0f} | {answer} | "
                      f"{r.get('verdict', '—')} | "
-                     f"{'yes' if r.get('cited_required') else 'no'} | {r['outcome']} |")
+                     f"{'yes' if r.get('cited_required') else 'no'} | {r['outcome']} | "
+                     f"{r.get('strict_outcome', r['outcome'])} |")
     Path(name).write_text("\n".join(lines) + "\n")
     print("\n".join(lines[:12]))
     return 0

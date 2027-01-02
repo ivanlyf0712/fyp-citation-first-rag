@@ -89,8 +89,8 @@ in the client.
   relative after ×1/×1e3/×1e6 scaling; computed values from `computation` are
   allowed and the answer must contain them.
 - L2: when the question names a year, read the header and check the cited row's
-  cell in that column; skip when the header/cells do not align (reported as
-  skipped).
+  cell in that column; skip when the header/cells do not align (skips are not counted
+  yet).
 - L3 (kg.scope_problems): a segment/related-party note row needs a scope word in
   the question ("segment", "related", "subsidiary", …); an equity-statement row
   needs an equity word — and the row must genuinely be equity evidence (section,
@@ -103,9 +103,11 @@ in the client.
 
 ## 8. Evaluation assets
 
-- **Bank v5**: 65 questions (22 label-derived, 14 concept, 19 paraphrase A,
+- **Bank v6**: 65 questions (22 label-derived, 14 concept, 19 paraphrase A,
   10 paraphrase B); 41 "clean" after the audit; v4 applied five gold corrections
-  from sourced definitions and v5 rewrites one ambiguous question.
+  from sourced definitions, v5 rewrote one ambiguous question, and v6 records the
+  human adjudication (24 measure/scope flags accepted, 11 period flags resolved
+  by rule; text and golds unchanged from v5).
 - **Audit**: LLM item auditor flagged 35/65 (period 31, measure 24, scope 3);
   the codebook is in [BANK_PROTOCOL.md](BANK_PROTOCOL.md) and sourced definitions
   in [CODEBOOK_SOURCES.md](CODEBOOK_SOURCES.md).
@@ -118,12 +120,20 @@ in the client.
 - **Baselines**: LlamaIndex default RAG, LlamaIndex CitationQueryEngine, chunk
   RAG, CLIP page-image, verification-off agent.
 - **Blind 30**: protocol + template written, not yet collected (human).
+- **Automated unseen-30**: 30 questions generated evidence-first from rows not
+  used by the bank, 2024-column gold through the parsed header, with a
+  well-posedness gate; 22/30 correct. It is a stress test, not a substitute for
+  the human blind set (reports/UNSEEN30.md).
+- **FinanceBench**: 63 US filings parsed (306,526 units); numeric-gold subset
+  38 items: 7 admitted correct, 15 correct withheld, 8 wrong admitted,
+  8 wrong withheld (final live run; reports/FINANCEBENCH.md).
 
 ## 9. Results snapshot (29 Dec 2026)
 
 | measurement | value |
 |---|---|
-| v5 bank, agent (frozen, 3 runs) | **59–63/65, mean 61.3 (0.943)**; strict 59–62, mean 60.7; per set best L 22/22, C 14/14, PA 19/19, PB 8/10; one API error excluded in run2 |
+| v6 bank, agent (frozen runs) | **59–63/65 across four frozen runs, mean 61.75**; strict mean 61.25; per-set best L 22/22, C 14/14, PA 19/19, PB 8/10; run2 has 3 API errors; post-refactor controls scored 63–64 |
+| unseen-30 (automated) | **22/30** correct (5 wrong, 2 rejected, 1 declined) |
 | clean-41 subset | 39/41 (v3), 38/41 (v7 repeat) |
 | paired benchmark | fabrication 0 accepted; wrong-year 0/20; wrong-scope 0/25; L4 cost 9/65 |
 | v2-bank comparison | agent 53/65 vs LlamaIndex 38, CitationQueryEngine 36, chunk 42, CLIP 20; McNemar vs LlamaIndex p=0.005 |
@@ -131,7 +141,7 @@ in the client.
 | multi-filing auto questions | 528 across 88 filings, 280 correct (53%) |
 | chart query arm | 5/5 with vision on the oracle crop (offline extraction 3/5); automatic localisation top-1 4/5, top-2 5/5; local Qwen 3B 4/5 on the top crop |
 | chart questions end-to-end | **5/5** with agent + search_figures + read_chart (figure-label search, no oracle id) |
-| page-image arm | 16/65 (pooled CLIP top-2 retrieval ceiling 19/65); tiled 3x3 pixel retrieval lifts the ceiling to 35/65 top-2 |
+| page-image arm | 16/65 pooled -> **31/65** tiled 3x3 (gold-page ceiling 19/65 -> 35/65 top-2) |
 | ops queries | 6/6 (3 sums, 2 ranks, 1 find-all) |
 
 ## 10. Commands
@@ -139,7 +149,7 @@ in the client.
 ```
 python scripts/build_unit_corpus.py --pdf samples/… --out annotations/corpus/…
 python scripts/score_agent.py --units annotations/corpus/units.jsonl --semantic \
-  --rerank --sections --questions annotations/questions_bohai_65_v5.jsonl
+  --rerank --sections --questions annotations/questions_bohai_65_v6.jsonl
 python scripts/compare_systems.py --system llamaindex --questions … --tag _v2
 python scripts/judge_obligations.py
 python scripts/ops_eval.py

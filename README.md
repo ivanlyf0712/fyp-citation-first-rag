@@ -131,44 +131,34 @@ entity scope is the same failure as L3, one level up ([SCALE.md](reports/SCALE.m
 
 ## Results
 
-*The table below is the earlier (pre-audit) configuration; the current numbers are in RESULTS.md's 29 Dec status block and COMPARE_V2.md.*
+[RESULTS.md](RESULTS.md) is the single source of truth;
+[reports/FROZEN_RESULTS.md](reports/FROZEN_RESULTS.md) has the per-run table.
 
-[RESULTS.md](RESULTS.md) is the single source of truth. Frozen configuration,
-three runs per set:
+**Main bank** (65 questions, frozen v6 bank): four frozen-protocol runs
+**59–63/65** (mean 61.75; strict scoring, alternatives ignored: 59–63); eight runs
+including post-refactor controls span **59–64**. Wrong, rejected (withheld) and
+declined are reported separately.
 
-| question set | correct | wrong |
-|---|---|---|
-| uses the report's own wording (31) | **0.94** | 0–1 |
-| concept questions, written before mapping (14) | **0.86** | 0–1 |
-| fair paraphrases (19) | **0.67** | 4–6 |
-| ten more, balance sheet (10) | **0.60** | 3–4 |
-| multi-hop ratios (5) | **1.00** | 0 |
+**The verification ladder** (paired cases): L1 fabrication 0/65 admitted, L2
+wrong-year 0/20, L3 wrong-scope 0/25; L4 (prototype) refuses 9/65 sufficient
+answers — its incremental catch is not yet measured
+([SUFFICIENCY_BENCH.md](reports/SUFFICIENCY_BENCH.md)).
 
-Verification is a **ladder**: L1 support (a number must be quoted), L2 year column,
-L3 scope (statement family / note topic, via a knowledge graph), L4 sufficiency
-(evidence obligations). On controlled cases each level closes one error class:
-fabrication 0/65 at L1, wrong year 0/20 at L2, wrong scope 0/25 at L3; L4 costs
-9 of 65 sufficient answers ([SUFFICIENCY_BENCH.md](reports/SUFFICIENCY_BENCH.md)).
+**Baselines** (v2 bank, 65 questions): agent 53, agent with checks off 55, chunk
+RAG 42, LlamaIndex default 38, LlamaIndex CitationQueryEngine 36, CLIP page-image
+20; McNemar vs LlamaIndex p=0.005 ([COMPARE_V2.md](reports/COMPARE_V2.md)). The
+LLM judge agrees with the deterministic scorer on 168/175 obligation cases
+([JUDGE_OBLIGATIONS.md](reports/JUDGE_OBLIGATIONS.md)).
 
-Against a chunk-RAG baseline with no checks: equal on easy questions (12/14),
-better on paraphrases (12.7 vs 9), and with the evidence removed it answers
-wrongly 2 times where the baseline does so 7 ([BASELINE_CHUNK.md](reports/BASELINE_CHUNK.md)).
-With verification switched off on the agent itself, the checks almost never fire
-on ordinary questions (0 unsupported), so their value is concentrated in the
-insufficient-evidence case ([BASELINE_NO_CHECK.md](reports/BASELINE_NO_CHECK.md)).
-A page-image baseline (CLIP over rendered pages, top-3) scores 3/14 and 4/19 —
-generic image retrieval cannot read dense financial text, though a document-image
-model would do better ([BASELINE_PAGE.md](reports/BASELINE_PAGE.md)).
-A mainstream open-source framework baseline (LlamaIndex 0.14.26, default RAG)
-scores 9/14 and 11/19; its citation-aware engine 10/14 and 12/19 — close to ours
-([BASELINES.md](reports/BASELINES.md)).
-An LLM judge agrees with the deterministic scorer 0.93–0.95 (kappa 0.81–0.87) and
-finds every answer faithful to its citations ([JUDGE.md](reports/JUDGE.md)).
-| second English filing (BOC HK, 10) | **0.60** | 4 |
-| Chinese filing, 15 questions | **0.47** (7/15) | 4 |
-| chart questions, answered from images (5) | **0.60** (3/5, 3/4 fair) | 0–1 |
-| same, with `deepseek-reasoner` | **0.76** | 2 |
-| evidence withheld (14) | 0 correct, 2 lookalike answers, 12 refusals | — |
+**Multimodal:** chart questions via `search_figures` + `read_chart` 5/5 with
+automatic localisation (4/5 top-1; [CHART_AGENT.md](reports/CHART_AGENT.md));
+page-image arm 16/65 with pooled CLIP, 31/65 tiled
+([PAGE_IMAGE_ARM_TILED.md](reports/PAGE_IMAGE_ARM_TILED.md)).
+
+**Outside the bank:** FinanceBench numeric-gold subset (38 items): 7 admitted
+correct, 15 correct withheld, 8 wrong admitted, 8 wrong withheld
+([FINANCEBENCH.md](reports/FINANCEBENCH.md)). Automated unseen-30: 22/30
+([UNSEEN30.md](reports/UNSEEN30.md)) — the human blind-30 is still pending.
 
 ## The finding
 

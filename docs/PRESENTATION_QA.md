@@ -56,8 +56,9 @@ per-set/per-item outcomes are reported. `reports/FROZEN_RESULTS.md`.
 
 **Why is the headline a range (59–63/65)?**
 Run-to-run variance from the API and decoding; the protocol says report the
-range and per-item outcomes, not a best run. Mean 61.75; a post-refactor control
-run scored 64. `docs/FREEZE.md`, `reports/FROZEN_RESULTS.md`.
+range and per-item outcomes, not a best run. Frozen protocol mean 61.75; all
+eight runs span 59–64 (mean 62.4), with post-refactor controls 62, 63, 64.
+`docs/FREEZE.md`, `reports/FROZEN_RESULTS.md`.
 
 **Why did the gold change (C11/C12/PA02…)? Score management?**
 Five golds were corrected from sourced HKEX/IFRS definitions after the audit; the
@@ -170,12 +171,13 @@ at top-1); captions are fallback. No oracle ids.
 ## Outside the bank
 
 **What is the FinanceBench result?**
-After filtering to the numeric-gold subset (38 items, 63 parsed US filings): 10
-admitted correct, 14 correct but withheld, 5 wrong admitted, 9 wrong withheld.
-Earlier 94-item table mixed qualitative answers and must not be quoted.
-Evidence: `reports/FINANCEBENCH_RESCORE.md`.
+After filtering to the numeric-gold subset (38 items, 63 parsed US filings):
+7 admitted correct, 15 correct but withheld, 8 wrong admitted, 8 wrong withheld
+(final live run, full answers). The earlier 94-item table mixed qualitative
+answers and must not be quoted; the 38-item cached re-read (10/14/5/9) is
+superseded. Evidence: `reports/FINANCEBENCH.md`.
 
-**Why are 14 correct answers withheld there?**
+**Why are 15 correct answers withheld there?**
 The codebook is HKEX-shaped: US 10-K scope conventions, derived quantities and
 rounding. The verifier is conservative out of domain. Dense retrieval did not
 change it; two parser bugs were fixed (`FY2018`, `$2,018 million`).
@@ -184,6 +186,12 @@ change it; two parser bugs were fixed (`FY2018`, `$2,018 million`).
 BOC HK: 10 questions, 0.60 under the older configuration. That is the
 generalisation evidence we have; a frozen run is next. TAT-QA was downloaded for
 table arithmetic but is not yet used.
+
+**Why did the unseen number change from 18/30 to 22/30?**
+The first generated draft took the first number in the quote as gold, so a label
+digit ("Tier 1") could become the gold; the fixed generator reads the 2024 column
+through the parsed header and logs every gate verdict. The corrected set is
+22/30; the 18/30 draft is superseded. Evidence: `reports/UNSEEN30.md`.
 
 ## Limitations, ethics, future
 

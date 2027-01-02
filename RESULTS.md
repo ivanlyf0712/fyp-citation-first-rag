@@ -34,11 +34,13 @@ result; earlier files are in `results/history/`.
 
 ## Unseen-30 (automated, 31 Dec 2026)
 
-A fresh 30-question set generated evidence-first from rows not used in the bank
-(`reports/UNSEEN30.md`): **18/30 correct** (5 wrong, 3 rejected, 4 declined) —
-the honest out-of-sample estimate, well below the tuned-bank 59–63/65. Part of
-the gap is ambiguity in the generated questions; a human blind-30 is still the
-final test.
+A fresh 30-question set generated evidence-first from rows not used in the bank,
+with the gold read from the 2024 column through the parsed header
+(`reports/UNSEEN30.md`): **22/30 correct** (5 wrong, 2 rejected, 1 declined) —
+the honest out-of-sample estimate, below the tuned-bank 59–63/65. Part of the
+gap is ambiguity in the generated questions; a human blind-30 is still the
+final test. An earlier draft with a label-digit gold bug scored 18/30 and is
+superseded.
 
 ## Configuration
 

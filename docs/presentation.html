@@ -103,7 +103,8 @@
     <tr><td><strong>L4</strong></td><td>obligation sufficiency: period, operands, metric</td><td class="warn">prototype — refuses 9/65 sufficient answers</td></tr>
   </table>
   <p class="cap">175 paired cases (sufficient / fabricated / wrong-year / wrong-scope).
-     L1–L3 are deterministic; L4 exposes the refusal-cost trade-off.</p>
+     L1–L3 are deterministic; L4 is a prototype whose refusal cost (9/65) is
+     measured, while its incremental catch is not yet.</p>
 </section>
 
 <section>
@@ -115,8 +116,8 @@
     <li><strong>65-question bank</strong> in four sets; an item audit flagged 35/65
         (period 31, measure 24, scope 3) → codebook adjudication: 24 accepted,
         11 resolved by rule; 41/65 clean.</li>
-    <li><strong>Freeze v6</strong>: hashes of bank + code, 75 tests. After the freeze
-        any edit is a version bump, and runs report the full range.</li>
+    <li><strong>Freeze</strong>: hashes of bank + code, 75 tests. After a freeze any
+        edit is a version bump, and runs report the full range.</li>
   </ul>
   <p class="cap">Question wording, gold value, required units and answer record are
      kept for every item; refusals are recorded, not hidden.</p>
@@ -131,11 +132,12 @@
     <tr><td>frozen run 2</td><td>59</td><td>1</td><td>2</td><td>0</td><td>3</td></tr>
     <tr><td>frozen run 3</td><td>62</td><td>1</td><td>1</td><td>1</td><td>0</td></tr>
     <tr><td>frozen run 4</td><td>63</td><td>1</td><td>1</td><td>0</td><td>0</td></tr>
-    <tr><td>control after refactor</td><td class="good">64</td><td>1</td><td>0</td><td>0</td><td>0</td></tr>
+    <tr><td>control, module split</td><td class="good">64</td><td>1</td><td>0</td><td>0</td><td>0</td></tr>
+    <tr><td>control, final review</td><td>62</td><td>0</td><td>2</td><td>1</td><td>0</td></tr>
   </table>
-  <p class="cap">Report the range (mean 61.75/65 in the frozen protocol; strict scoring
-     59–63) — not a best run. One miss is a known Bank-vs-Group ambiguity (PB07);
-     API errors are reported as a separate outcome.</p>
+  <p class="cap">Report the range: frozen protocol 59–63 (mean 61.75, strict 59–63),
+     all eight runs 59–64. One miss is a known Bank-vs-Group ambiguity (PB07);
+     API errors and refusals are reported as separate outcomes.</p>
 </section>
 
 <section>
@@ -162,7 +164,7 @@
     <tr><th>failure</th><th>check off</th><th>check on</th></tr>
     <tr><td>number in no quote (invented)</td><td>admitted</td><td class="good"><strong>0 shown</strong></td></tr>
     <tr><td>right number, wrong year or scope</td><td>admitted</td><td class="good"><strong>0 shown</strong></td></tr>
-    <tr><td>right row, wrong obligation (metric / operands)</td><td>admitted</td><td class="bad">still admitted; L4 catches part, costs 9/65</td></tr>
+    <tr><td>right row, wrong obligation (metric / operands)</td><td>admitted</td><td class="bad">still admitted; a prototype L4 refuses 9/65 sufficient answers (catch rate not yet measured)</td></tr>
   </table>
   <p class="cap">The deterministic contract closes L1–L3. What remains is
      <strong>obligation sufficiency</strong> — the research frontier.</p>
@@ -188,28 +190,29 @@
   <h2>FinanceBench: where the codebook runs out</h2>
   <table>
     <tr><th>numeric subset (38)</th><th>admitted</th><th>withheld</th></tr>
-    <tr><td>correct</td><td class="good">10</td><td>14</td></tr>
-    <tr><td>wrong</td><td class="bad">5</td><td>9</td></tr>
+    <tr><td>correct</td><td class="good">7</td><td>15</td></tr>
+    <tr><td>wrong</td><td class="bad">8</td><td>8</td></tr>
   </table>
   <p class="cap">63 US filings parsed (306,526 units). Two parsing fixes
      (FY2018, $2,018 million); a dense index did not close the gap. The verifier
-     is conservatively strict outside HKEX conventions — 14 correct answers withheld.</p>
+     is conservatively strict outside HKEX conventions — 15 correct answers withheld —
+     and 8 wrong answers were admitted: the codebook needs US conventions.</p>
   <p class="cap">Second HK filing (BOC HK, 10 questions): 0.60 on the older
      configuration — generalisation is the next evidence.</p>
 </section>
 
 <section>
   <div class="kicker">Honest out-of-sample</div>
-  <h2>Unseen-30: 18/30 (0.60)</h2>
+  <h2>Unseen-30: 22/30 (0.73)</h2>
   <ul>
     <li>30 new questions from rows never used in the bank, written evidence-first
-        from the row and filtered by a well-posedness gate.</li>
-    <li>5 wrong · 3 rejected · 4 declined; no unsupported number was admitted.</li>
-    <li>Part is real generalisation (unseen wording, note-level rows), part is
-        ambiguity in the generated questions.</li>
+        from the row's 2024 column (header-aligned gold) and filtered by a
+        well-posedness gate — automated, <strong>not</strong> the human blind set.</li>
+    <li>5 wrong · 2 rejected · 1 declined; no unsupported number was admitted;
+        at least three wrongs are scope ambiguity in the generated question.</li>
   </ul>
   <p class="cap">So the frozen 59–63/65 is an <strong>upper bound</strong>;
-     ~60% is the honest out-of-sample estimate until a human blind set exists.</p>
+     ~0.73 is the honest out-of-sample estimate until a human blind set exists.</p>
 </section>
 
 <section>

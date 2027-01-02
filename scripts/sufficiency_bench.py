@@ -8,11 +8,12 @@ For every annotated question with a right row (Bohai), build controlled cases:
   C wrong year      the right row's other-year value (question names the year)
   D wrong scope     the same label in a segment/related-party note, answer
                     quotes *that* row's value
-  E missing operand a ratio with one operand cited
 
 Each case is passed to the verifier at successively stronger levels (L1, +L2,
 +L3, +L4). The table is the ladder in action: false acceptances per condition,
-and whether the sufficient case still passes.
+and whether the sufficient case still passes. L4's only measurement here is the
+refusal cost (sufficient cases rejected); its incremental catch on a
+missing-operand condition is not built yet.
 """
 from __future__ import annotations
 

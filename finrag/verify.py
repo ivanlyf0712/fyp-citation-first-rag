@@ -162,6 +162,37 @@ def evaluate_expression(expr: str, env: dict[str, float]) -> float:
     return ev(ast.parse(expr, mode="eval"))
 
 
+def apply_operation(op: str, values: list[float]) -> float | None:
+    """Evaluate a named aggregation; shared by Tools.aggregate and the verifier."""
+    import math
+    if not values:
+        return None
+    if op == "sum":
+        return float(sum(values))
+    if op == "mean":
+        return float(sum(values) / len(values))
+    if op == "count":
+        return float(len(values))
+    if op == "min":
+        return float(min(values))
+    if op == "max":
+        return float(max(values))
+    if op == "product":
+        return float(math.prod(values))
+    if len(values) < 2:
+        return None
+    a, b = values[0], values[1]
+    if op == "diff":
+        return float(a - b)
+    if op == "ratio" and b:
+        return float(a / b)
+    if op == "pct" and b:
+        return float(100 * a / b)
+    if op == "pct_change" and a:
+        return float(100 * (b - a) / a)
+    return None
+
+
 def verify_answer(answer: str, citations: list[str], units: dict,
                   headers: dict | None = None, question: str = "",
                   graph=None, sufficiency: bool = False,
@@ -215,35 +246,13 @@ def verify_answer(answer: str, citations: list[str], units: dict,
     elif isinstance(computation, dict) and computation.get("op"):
         ids = [str(x) for x in computation.get("unit_ids", [])]
         op = str(computation.get("op", "sum"))
-        if ids and all(i in citations for i in ids) and op in (
-                "sum", "mean", "count", "min", "max", "diff", "ratio", "pct",
-                "pct_change", "product"):
+        if ids and all(i in citations for i in ids):
             vals = [units[i].numbers[0] for i in ids
                     if i in units and units[i].numbers]
             if len(vals) == len(ids):
-                if op == "sum":
-                    computed.append(float(sum(vals)))
-                elif op == "mean":
-                    computed.append(float(sum(vals) / len(vals)))
-                elif op == "count":
-                    computed.append(float(len(vals)))
-                elif op == "min":
-                    computed.append(float(min(vals)))
-                elif op == "max":
-                    computed.append(float(max(vals)))
-                elif op == "product":
-                    import math
-                    computed.append(float(math.prod(vals)))
-                elif len(vals) >= 2:
-                    a, b = vals[0], vals[1]
-                    if op == "diff":
-                        computed.append(float(a - b))
-                    elif op == "ratio" and b:
-                        computed.append(float(a / b))
-                    elif op == "pct" and b:
-                        computed.append(float(100 * a / b))
-                    elif op == "pct_change" and a:
-                        computed.append(float(100 * (b - a) / a))
+                value = apply_operation(op, vals)
+                if value is not None:
+                    computed.append(value)
         # an invalid optional computation is ignored, not a refusal: it adds no
         # allowed value, so the numbers still have to be supported some other way
     # scale-aware support: "5,256 million" restates a quote holding 5,255,815

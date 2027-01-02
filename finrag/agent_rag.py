@@ -89,11 +89,10 @@ def run(question: str, client, tools: Tools, max_calls: int = MAX_TOOL_CALLS,
         citations = [str(c) for c in turn.get("citations", []) or []]
         computation = turn.get("computation")
 
-    verification = verify_answer(answer, citations, tools._by_id,
-                                 headers=tools._headers, question=question,
-                                 graph=getattr(tools, "_kg", None),
-                                 sufficiency=getattr(tools, "sufficiency", False),
-                                 computation=computation if isinstance(computation, dict) else None)
+    verification = verify_answer(
+        answer, citations, question=question,
+        computation=computation if isinstance(computation, dict) else None,
+        **tools.verification_context())
     # The draft is what the model said; `answer` is what the user is allowed to
     # see. With enforcement off they are the same, which is exactly the condition
     # the project measures against.

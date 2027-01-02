@@ -17,12 +17,11 @@ account token; none was available, so no Kaggle data was used).
 - **Use:** external validation set (`scripts/financebench_eval.py`). Of the 150
   answers, **52 are a single numeric quantity** and 98 are prose; 38 of the 52
   have a parsed document. The first evaluator instead took the first number
-  anywhere in an answer, so it scored 94 items, 56 of them qualitative. Re-read
-  on the numeric subset only: 10 admitted correct, 5 admitted wrong, 14 correct
-  withheld, 9 wrong withheld (cached run; see FINANCEBENCH.md and
-  FINANCEBENCH_RESCORE.md). The evaluator was fixed on 30 Dec: numeric-gold
-  filter, full answers, shown/withheld outcomes, and money-like years
-  (`$2,018 million`) are no longer dropped as years. Rerun for the final number.
+  anywhere in an answer, so it scored 94 items, 56 of them qualitative. The
+  evaluator was fixed on 30 Dec (numeric-gold filter, full answers, shown/withheld
+  outcomes, money-like years such as `$2,018 million` kept) and rerun live on
+  2 Jan: 38 numeric items — 7 admitted correct, 15 correct withheld, 8 wrong
+  admitted, 8 wrong withheld (see FINANCEBENCH.md).
 - **Caveat:** US 10-K/10-Q formatting (dollars in millions, "Table of Contents"
   pages), different from HK annual reports; our question bank is unaffected.
 

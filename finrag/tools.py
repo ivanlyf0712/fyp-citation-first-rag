@@ -8,6 +8,7 @@ from typing import Any
 
 from .prompts import EXPAND_PROMPT
 from .retrieve import Bm25Index, Chunk
+from .verify import apply_operation
 from .lexicon import (FINANCE_SYNONYMS, NOTES_HINT, PRIMARY_HINTS, STOPWORDS)
 
 def scope_weight(section: str, query: str) -> float:
@@ -326,20 +327,17 @@ class Tools:
             vals.append(u.numbers[0])
         if not vals:
             return {"error": "no numeric operands"}
-        if op == "sum":
-            result = sum(vals)
-        elif op == "mean":
-            result = sum(vals) / len(vals)
-        elif op == "count":
-            result = float(len(vals))
-        elif op == "min":
-            result = min(vals)
-        elif op == "max":
-            result = max(vals)
-        else:
+        result = apply_operation(op, vals)
+        if result is None:
             return {"error": f"unknown op {op}"}
         return {"op": op, "operands": vals, "result": result,
                 "unit_ids": unit_ids, "missing": missing}
+
+    def verification_context(self) -> dict:
+        """What the verifier needs, so the loop does not reach into private state."""
+        return {"units": self._by_id, "headers": self._headers,
+                "graph": getattr(self, "_kg", None),
+                "sufficiency": getattr(self, "sufficiency", False)}
 
     def _label_rows(self, query: str) -> list:
         tokens = [t for t in re.findall(r"[a-z]{3,}", query.lower()) if t]

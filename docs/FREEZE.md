@@ -8,15 +8,15 @@ After this date the bank and the scorer are not edited; any edit bumps the versi
 | annotations/questions_bohai_65_v5.jsonl | `7f49a94e476831e3…` |
 | annotations/questions_bohai_65_v6.jsonl | `08e512f87ac26bd4…` |
 | annotations/questions_bohai_clean.jsonl | `d3d597dabd326d62…` |
-| finrag/agent_rag.py | `98f20dbe14a8634e…` |
-| finrag/prompts.py | `753a10eabe7c1786…` |
-| finrag/lexicon.py | `cf149cdf507b878e…` |
-| finrag/tools.py | `a4d0334209628262…` |
-| finrag/verify.py | `44205fd9eeef0e08…` |
+| finrag/agent_rag.py | `eff1f476a52e50ad…` |
+| finrag/prompts.py | `422b2a40e814def9…` |
+| finrag/lexicon.py | `2a5d55ed2b1fb0e0…` |
+| finrag/tools.py | `e016ad8346823185…` |
+| finrag/verify.py | `c2b245526012a71d…` |
 | finrag/sections.py | `2a60e467a2fe9b9e…` |
 | finrag/kg.py | `7c57a8d84c7c9f95…` |
 | finrag/obligations.py | `63b159b0998911ce…` |
-| scripts/score_agent.py | `568f4226e58219e8…` |
+| scripts/score_agent.py | `0deaee15f9f5b646…` |
 
 Git commit: the v1 freeze was `cdb1847`; versions 2–5 changed the tree after it. The hashes above are the authority for the current version.
 
@@ -91,3 +91,25 @@ flags were resolved by rule. Decisions are recorded per item in
 `annotations/adjudication_2026-12-30.jsonl`. Question text, golds and citations
 are **unchanged** from v5, so the four frozen runs (59–63/65) apply unchanged;
 no rerun was needed.
+
+
+## Version 5 addendum (2 Jan 2027)
+
+Version 5 changed `answer_numbers` (US money-like years) and the FinanceBench
+evaluator but was **not run** on the main bank at the time. The subsequent
+control runs (v6bank 63, v7bank 63, v8bank 64, v9bank 62) cover the main bank
+after that change; the four-run 59–63 range predates it.
+
+## Version 7 — 2 January 2027 (final review fixes)
+
+- `prompts.py` and `lexicon.py` gain the `from __future__ import annotations`
+  convention; `tools.py` and `verify.py` share one `apply_operation` evaluator;
+  `Tools.verification_context()` replaces the loop's reach into private fields.
+- `score_agent.py` reports the strict (alternatives ignored) count next to the
+  codebook count. Hashes above recomputed for this version.
+- Control run on the v6 bank after these changes: **62/65** (0 wrong, 2 rejected,
+  1 declined; strict 61). Ranges: eight runs 59–64, frozen protocol 59–63.
+- FinanceBench numeric-gold subset re-run live: 7 admitted correct, 15 correct
+  withheld, 8 wrong admitted, 8 wrong withheld (38 items).
+- Unseen-30 regenerated with header-aligned 2024 gold: 22/30 (the earlier
+  label-digit draft, 18/30, is superseded).

@@ -1,5 +1,7 @@
 """Prompt text for the citation-first agent."""
 
+from __future__ import annotations
+
 SYSTEM_PROMPT = """You answer questions about financial documents using tools.
 
 Reply with ONE JSON object per turn, nothing else.
