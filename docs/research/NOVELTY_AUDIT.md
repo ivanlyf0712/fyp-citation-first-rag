@@ -136,6 +136,42 @@ Measurements, from [SUFFICIENCY_BENCH.md](../../reports/SUFFICIENCY_BENCH.md) an
   layer's case is auditability, reproducibility and the refusal accounting, not
   superior detection accuracy.
 
+### Prompt-approximation model baselines (3 Jan 2027)
+
+[reports/MODEL_VERIFIER_BENCH.md](../../reports/MODEL_VERIFIER_BENCH.md) runs two
+prompt approximations of the published verifiers on the same paired cases:
+`claim_support` (FinGround-style: claims supported by the cited evidence, not
+whether the evidence answers the question) and `jev_style` (Same-Number/Jev-style
+question-aware source support). Both use `deepseek-chat`, temperature 0.
+
+On the **175-case ladder bench** (rejected counts; sufficient should be
+*accepted*):
+
+| condition | n | claim_support | jev_style | structured judge | det L1–L3 |
+|---|---|---|---|---|---|
+| sufficient | 65 | 3 | 6 | 4 | 2 |
+| fabricated | 65 | 65 | 65 | 65 | 65 |
+| wrong year | 20 | 10 | 3 | 19 | 20 |
+| wrong scope | 25 | 0 | 2 | 23 | 25 |
+
+On the **190-case metric bench** (rejected; sufficient should be *accepted*):
+
+| condition | n | claim_support | jev_style | structured judge | det L3 | det L4 |
+|---|---|---|---|---|---|---|
+| sufficient | 65 | 1 | 5 | 3 | 0 | 9 |
+| wrong metric, easy | 65 | 64 | 65 | 65 | 0 | 62 |
+| wrong metric, hard | 60 | 53 | 56 | 56 | 0 | 0 |
+
+Reading: claim-level and source-support verifiers **miss question-implied
+period and scope** — 10/20 and 0/25 for claim_support, 3/20 and 2/25 for
+jev_style — while the deterministic L2/L3 checks reject all 20/20 and 25/25.
+A structured obligation judge is the real competitor: it reaches 19/20 and
+23/25 on period/scope, and beats the prototype L4 metric rule. These are prompt
+approximations of FinGround/Jev on `deepseek-chat`, not their published systems;
+the actual engines were not run. The deterministic case is auditability and
+consistency on the period/scope obligations, not superiority over a strong
+obligation judge.
+
 ### Head-to-head with the structured judge (2 Jan 2027)
 
 - **175 four-condition cases** ([JUDGE_OBLIGATIONS.md](../../reports/JUDGE_OBLIGATIONS.md)):
@@ -153,11 +189,10 @@ Measurements, from [SUFFICIENCY_BENCH.md](../../reports/SUFFICIENCY_BENCH.md) an
 
 Missing, before the claim is safe:
 
-- **head-to-head** with FinGround's atomic verifier, Jev's source-support gate
-  and Kaya's cell engine. A structured prompt judge has now been run on both
-  the 175-case ladder bench (168/175 agreement) and the 190 metric-bench cases
-  (Table above; the judge catches more than L4); the other three baselines
-  still have to be run on the same cases;
+- **the actual systems**: prompt approximations of FinGround-style claim support
+  and Jev-style source support, plus a structured obligation judge, now exist on
+  both paired benches (tables above); the real FinGround, Jev and Kaya engines
+  and a geometry cell binder still have to be run on the same cases;
 - a **human blind set** (protocol, template and a validator exist; not
   collected) and a **second filing at scale**: BOC HK has 10 auto-mapped
   questions, now **7/10** under the current configuration — too small for the

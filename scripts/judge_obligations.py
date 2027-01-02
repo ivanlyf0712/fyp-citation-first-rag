@@ -72,7 +72,8 @@ def evidence_text(citations, units, headers):
     return "\n\n".join(blocks) or "(none)"
 
 
-def main() -> int:
+def build_cases():
+    """Build the 175 paired cases (sufficient / fabricated / wrong-year / wrong-scope)."""
     raw = attach_sections(load_jsonl(Path("annotations/corpus/units.jsonl")))
     units = {u["unit_id"]: SimpleNamespace(**u) for u in raw}
     objects = list(units.values())
@@ -133,6 +134,11 @@ def main() -> int:
                               "citations": [twin.unit_id]})
                 break
 
+    return cases, units, headers, graph
+
+
+def main() -> int:
+    cases, units, headers, graph = build_cases()
     print(f"{len(cases)} cases", flush=True)
     rows = []
     for c in cases:

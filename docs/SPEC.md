@@ -122,6 +122,11 @@ in the client.
   (reports/OBLIGATION_BENCH.md). On the same 190 cases the structured judge
   rejects 3/65 sufficient, 65/65 easy and 56/60 hard (reports/OBLIGATION_BENCH_JUDGE.md);
   the judge is stronger than the L4 metric rule, so L4 is not the novelty.
+  Prompt approximations of the published verifiers on the 175-case ladder:
+  FinGround-style claim support rejects 10/20 wrong-year and 0/25 wrong-scope
+  (Jev-style 3/20 and 2/25), while the deterministic L2/L3 reject 20/20 and
+  25/25; a structured obligation judge reaches 19/20 and 23/25
+  (reports/MODEL_VERIFIER_BENCH.md).
 - **Structured obligation judge**: 168/175 agreement with construction labels
   after conventions; on natural answers without a reference it cannot see wrong
   values (46/54 correct accepted, 9/11 wrong accepted).

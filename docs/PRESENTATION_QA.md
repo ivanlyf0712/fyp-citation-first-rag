@@ -70,7 +70,16 @@ No. On the 175 paired cases a structured judge matches the construction labels
 (3/65 sufficient refused, 65/65 easy wrong-metric, 56/60 hard, vs 9/65, 62/65,
 0/60 for L4). The contribution is the contract and the measure (reporting
 scope plus the two-sided profile) and its auditability; a capability claim
-needs the full head-to-head we have not run.
+needs the actual FinGround/Jev/Kaya systems on the same cases, not just prompt
+approximations.
+
+**What do claim-level verifiers do on your paired cases?**
+Prompt approximations of FinGround-style claim support and Jev-style source
+support miss question-implied period and scope: on 20 wrong-year and 25
+wrong-scope constructions, claim-support rejects 10 and 0, Jev-style 3 and 2,
+while the deterministic L2/L3 reject 20 and 25. A structured obligation judge —
+the fair strong competitor — reaches 19 and 23. These are prompt approximations
+on `deepseek-chat`, not the published systems.
 
 **So L4 is not your novelty?**
 Correct. L4 (sufficiency) is a prototype and a measured trade-off; a model judge
@@ -78,7 +87,7 @@ is stronger on its metric rule. The novelty is reporting scope plus the
 answer-level admission predicate and the paired two-sided measurement.
 
 **What would falsify your claim?**
-A FinGround-style verifier or prompt judge matching the ladder's
+The actual FinGround/Jev/Kaya engines or a prompt judge matching the ladder's
 false-admission and refusal profile on the same paired cases; reporting scope
 adding nothing beyond a model reading section metadata; or blind labels
 disagreeing. See `docs/research/NOVELTY_AUDIT.md` §6.

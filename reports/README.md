@@ -10,6 +10,7 @@ and [../README.md](../README.md).
 - [LADDER.md](LADDER.md), [SUFFICIENCY_BENCH.md](SUFFICIENCY_BENCH.md) — L1–L4 controlled cases
 - [OBLIGATION_BENCH.md](OBLIGATION_BENCH.md) — the metric obligation (L4), easy/hard wrong-metric cases
 - [OBLIGATION_BENCH_JUDGE.md](OBLIGATION_BENCH_JUDGE.md) — the structured-judge head-to-head on those 190 cases
+- [MODEL_VERIFIER_BENCH.md](MODEL_VERIFIER_BENCH.md) — FinGround-style and Jev-style prompt verifiers on both benches
 - [COMPARE_V2.md](COMPARE_V2.md), [COMPARE_STATS.md](COMPARE_STATS.md),
   [COMPARE_BIG.md](COMPARE_BIG.md), [COMPARE_JUDGE_V2.md](COMPARE_JUDGE_V2.md)
 - [BASELINES.md](BASELINES.md), [BASELINE_CHUNK.md](BASELINE_CHUNK.md),

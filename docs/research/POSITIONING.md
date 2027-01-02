@@ -73,11 +73,15 @@ From [SUFFICIENCY_BENCH.md](../../reports/SUFFICIENCY_BENCH.md) and
 - The L4 metric rule catches 62/65 wrong-metric cases that L1–L3 admit, misses
   the 60 hard cases (shared words), and refuses 9/65 sufficient answers. It is a
   lexical rule and a **trade-off**, not a sufficiency gate.
-- A structured `deepseek-chat` judge agrees with construction labels 168/175
-  (96%). On the new metric bench it beats the L4 metric rule outright (3/65
-  sufficient refused, 65/65 easy, 56/60 hard vs 9/65, 62/65, 0/60). The
-  deterministic layer's case is auditability, the scope rule and the refusal
-  accounting; L4 is a trade-off prototype, not the novelty. See
+- Prompt approximations of the published verifiers on the same cases: a
+  FinGround-style claim-support verifier rejects only 10/20 wrong-year and 0/25
+  wrong-scope constructions (Jev-style 3/20 and 2/25), while the deterministic
+  period/scope checks reject 20/20 and 25/25. A structured obligation judge is
+  the real competitor (19/20, 23/25) and beats the L4 metric rule outright
+  (3/65 sufficient refused, 65/65 easy, 56/60 hard vs 9/65, 62/65, 0/60). The
+  deterministic case is auditability and the scope/period guarantee; L4 is a
+  trade-off prototype, not the novelty. See
+  [MODEL_VERIFIER_BENCH.md](../../reports/MODEL_VERIFIER_BENCH.md),
   [OBLIGATION_BENCH_JUDGE.md](../../reports/OBLIGATION_BENCH_JUDGE.md).
 
 The main bank number: frozen v6 bank 59–63/65 across four frozen runs (all eight
