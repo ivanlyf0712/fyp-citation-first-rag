@@ -23,7 +23,7 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--units", default="annotations/units.jsonl")
     ap.add_argument("--questions", default="annotations/questions.jsonl")
-    ap.add_argument("--out", default="REAL_EVAL.md")
+    ap.add_argument("--out", default="reports/REAL_EVAL.md")
     args = ap.parse_args()
 
     unit_rows = load_jsonl(Path(args.units))

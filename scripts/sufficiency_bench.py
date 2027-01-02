@@ -133,7 +133,7 @@ def main() -> int:
               "`sufficient` must stay accepted; every other condition should fall to 0 "
               "as levels are added. L1 = support, L2 = year column, L3 = scope graph, "
               "L4 = obligation check."]
-    Path("SUFFICIENCY_BENCH.md").write_text("\n".join(lines) + "\n")
+    Path("reports/SUFFICIENCY_BENCH.md").write_text("\n".join(lines) + "\n")
     print("\n".join(lines))
     return 0
 

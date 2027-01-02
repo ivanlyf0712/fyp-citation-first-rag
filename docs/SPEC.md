@@ -119,7 +119,9 @@ in the client.
   L4 costs 9/65 sufficient answers. A metric-obligation bench (125 cases:
   wrong value in the right year/scope) shows the prototype metric rule catches
   62/65 easy and 0/60 hard cases; semantic sufficiency remains open
-  (reports/OBLIGATION_BENCH.md).
+  (reports/OBLIGATION_BENCH.md). On the same 190 cases the structured judge
+  rejects 3/65 sufficient, 65/65 easy and 56/60 hard (reports/OBLIGATION_BENCH_JUDGE.md);
+  the judge is stronger than the L4 metric rule, so L4 is not the novelty.
 - **Structured obligation judge**: 168/175 agreement with construction labels
   after conventions; on natural answers without a reference it cannot see wrong
   values (46/54 correct accepted, 9/11 wrong accepted).

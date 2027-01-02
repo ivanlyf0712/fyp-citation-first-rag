@@ -86,7 +86,7 @@ def main() -> int:
     for r in rows:
         shown = (r["answer"] or r["draft"]).replace("|", "/")[:70]
         lines.append(f"| {r['qid']} | {r['gold']:,.0f} | {shown} | {r['outcome']} |")
-    Path("RESTRICTION.md").write_text("\n".join(lines) + "\n")
+    Path("reports/RESTRICTION.md").write_text("\n".join(lines) + "\n")
     print("\n".join(lines))
     return 0
 

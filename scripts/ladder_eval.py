@@ -82,7 +82,7 @@ def main() -> int:
                                         headers, numbers=[0.0145])
         lines.append(f"| {label} | {problems[0][:90] if problems else 'none — evidence complete'} |")
 
-    pathlib.Path("LADDER.md").write_text("\n".join(lines) + "\n")
+    pathlib.Path("reports/LADDER.md").write_text("\n".join(lines) + "\n")
     print("\n".join(lines))
     return 0
 

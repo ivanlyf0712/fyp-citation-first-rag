@@ -143,7 +143,7 @@ def main() -> int:
     for r in rows:
         lines.append(f"| {r['qid']} | {r['pages']} | {r['outcome']} | "
                      f"{r['answer'][:70].replace('|', '/')} |")
-    Path("PAGE_IMAGE_ARM_TILED.md").write_text("\n".join(lines) + "\n")
+    Path("reports/PAGE_IMAGE_ARM_TILED.md").write_text("\n".join(lines) + "\n")
     Path("results/page_image_arm_tiled.jsonl").write_text(
         "\n".join(json.dumps(r) for r in rows) + "\n")
     print(c)

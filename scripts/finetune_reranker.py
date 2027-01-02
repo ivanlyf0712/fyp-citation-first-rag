@@ -111,7 +111,7 @@ def main() -> int:
                 ft_hits += 1
         n = len(qs)
         lines.append(f"| {name} | {n} | {base_hits/n:.2f} | **{ft_hits/n:.2f}** |")
-    Path("RERANKER_FT.md").write_text("\n".join(lines) + "\n")
+    Path("reports/RERANKER_FT.md").write_text("\n".join(lines) + "\n")
     print("\n".join(lines))
     return 0
 

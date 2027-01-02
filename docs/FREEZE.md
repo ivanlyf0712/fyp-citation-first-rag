@@ -12,10 +12,10 @@ After this date the bank and the scorer are not edited; any edit bumps the versi
 | finrag/prompts.py | `422b2a40e814def9…` |
 | finrag/lexicon.py | `2a5d55ed2b1fb0e0…` |
 | finrag/tools.py | `e016ad8346823185…` |
-| finrag/verify.py | `c2b245526012a71d…` |
+| finrag/verify.py | `e64547a3bd87fefe…` |
 | finrag/sections.py | `2a60e467a2fe9b9e…` |
 | finrag/kg.py | `7c57a8d84c7c9f95…` |
-| finrag/obligations.py | `63b159b0998911ce…` |
+| finrag/obligations.py | `29bb506560dab03c…` |
 | scripts/score_agent.py | `0deaee15f9f5b646…` |
 
 Git commit: the v1 freeze was `cdb1847`; versions 2–5 changed the tree after it. The hashes above are the authority for the current version.
@@ -113,3 +113,22 @@ after that change; the four-run 59–63 range predates it.
   withheld, 8 wrong admitted, 8 wrong withheld (38 items).
 - Unseen-30 regenerated with header-aligned 2024 gold: 22/30 (the earlier
   label-digit draft, 18/30, is superseded).
+
+
+## Version 8 — 3 January 2027 (typed obligations; judge head-to-head; blind validator)
+
+`finrag/obligations.py` now defines the tuple of obligations a question imposes
+(`Obligations`: period, comparison, metric words, scope terms, unit terms) and
+`extract_obligations()`, and L4 uses it. `verify_answer` returns the extracted
+obligations with every result. No L1–L4 outcome changed: both the 175-case
+sufficiency bench and the 190-case metric bench reproduce exactly (65/65,
+56/65, 3/65, 60/60 etc.), 77 tests pass.
+
+New evidence: the structured judge on the 190 metric cases rejects 3/65
+sufficient, 65/65 easy wrong-metric and 56/60 hard — stronger than the L4 metric
+rule (9/65, 62/65, 0/60); L4 is a prototype/trade-off, not the novelty. The BOC
+HK 10-question second filing now scores 7/10 under the current configuration
+(6/10 before). A blind-set validator (`scripts/validate_blind_set.py`) turns a
+filled sheet into a question file only if all 30 rows check out.
+
+Hashes above recomputed for this version.

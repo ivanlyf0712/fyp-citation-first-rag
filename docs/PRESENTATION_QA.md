@@ -66,9 +66,16 @@ all 60 hard shared-word cases. We do not claim sufficiency is solved.
 
 **So is your system better than these?**
 No. On the 175 paired cases a structured judge matches the construction labels
-168/175 (96%). The contribution is the contract and the measure (reporting
-scope plus the two-sided profile). A capability claim needs the head-to-head
-we have not run.
+168/175 (96%), and on the 190 metric-bench cases it beats the L4 metric rule
+(3/65 sufficient refused, 65/65 easy wrong-metric, 56/60 hard, vs 9/65, 62/65,
+0/60 for L4). The contribution is the contract and the measure (reporting
+scope plus the two-sided profile) and its auditability; a capability claim
+needs the full head-to-head we have not run.
+
+**So L4 is not your novelty?**
+Correct. L4 (sufficiency) is a prototype and a measured trade-off; a model judge
+is stronger on its metric rule. The novelty is reporting scope plus the
+answer-level admission predicate and the paired two-sided measurement.
 
 **What would falsify your claim?**
 A FinGround-style verifier or prompt judge matching the ladder's
@@ -107,8 +114,9 @@ Say so; it is one of the limitations.
 **Why only one filing?**
 It is the controlled pilot: one 277-page HKEX report, everything auditable. The
 main claim is method + measurement; second-filing evidence is BOC HK (10
-questions, 0.60 on the older configuration) and FinanceBench (external).
-Final-report item: BOC HK under the frozen configuration. `docs/SPEC.md` §8.
+questions, 7/10 under the current configuration) and FinanceBench (external).
+The 10-question set is small and auto-mapped; a second filing at scale is a
+final-report item. `docs/SPEC.md` §8.
 
 **Weren't the questions written by you?**
 Yes, that is why there is an item audit, a codebook and an adjudication: 35/65
@@ -250,8 +258,9 @@ rounding. The verifier is conservative out of domain. Dense retrieval did not
 change it; two parser bugs were fixed (`FY2018`, `$2,018 million`).
 
 **Second filing status?**
-BOC HK: 10 questions, 0.60 under the older configuration. That is the
-generalisation evidence we have; a frozen run is next. TAT-QA was downloaded for
+BOC HK: 10 questions, 7/10 under the current configuration (6/10 on the older
+one); small and auto-mapped, so it is a sanity check, not a generalisation
+claim. FinanceBench gives the broader external check. TAT-QA was downloaded for
 table arithmetic but is not yet used.
 
 **Why did the unseen number change from 18/30 to 22/30?**

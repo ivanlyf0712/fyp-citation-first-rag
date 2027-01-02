@@ -97,7 +97,7 @@ def main() -> int:
         lines.append(f"| {r['qid']} | {r['question'][:60]} | {r['gold_value']:,.0f} | "
                      f"{', '.join(v.get('problems', []))} | "
                      f"{(v.get('suggested_rewrite') or '')[:70]} |")
-    Path("AUDIT_QUESTION_BANK.md").write_text("\n".join(lines) + "\n")
+    Path("reports/AUDIT_QUESTION_BANK.md").write_text("\n".join(lines) + "\n")
     print(f"flagged {len(flagged)}/{len(out)}")
     return 0
 

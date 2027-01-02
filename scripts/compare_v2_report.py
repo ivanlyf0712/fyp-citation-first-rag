@@ -42,7 +42,7 @@ def main() -> int:
             p = f"{float(chi2.sf(stat, 1)):.3f}" if b + c else "1.000"
         lines.append(f"| {name} | {sum(rows)}/{len(rows)} = {sum(rows)/len(rows):.2f} | "
                      f"[{lo:.2f}, {hi:.2f}] | {p} |")
-    Path("COMPARE_V2.md").write_text("\n".join(lines) + "\n")
+    Path("reports/COMPARE_V2.md").write_text("\n".join(lines) + "\n")
     print("\n".join(lines))
     return 0
 

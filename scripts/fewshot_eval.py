@@ -82,7 +82,7 @@ def main() -> int:
                   f"{counts.get('rejected',0)} | {counts.get('declined',0)} | "
                   f"{counts.get('correct',0)/n:.2f} |", ""]
 
-    Path("FEWSHOT.md").write_text("\n".join(lines) + "\n")
+    Path("reports/FEWSHOT.md").write_text("\n".join(lines) + "\n")
     print("\n".join(lines))
     return 0
 

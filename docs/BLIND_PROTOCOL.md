@@ -17,3 +17,8 @@ can support "the baseline improved on unseen questions".
 6. Freeze the file and its hash before running any system.
 
 Template columns: `qid,question,page,row_label,column,value,unit,doc_type,multi_hop,chart,ambiguity,notes`
+
+Validation before running: `.venv314/bin/python scripts/validate_blind_set.py --csv <filled.csv>`.
+It checks all 30 rows, pages, label/value/column against the parsed units, refuses
+to write on any problem, and writes `annotations/questions_blind30.jsonl` in the
+same shape as the other question sets.

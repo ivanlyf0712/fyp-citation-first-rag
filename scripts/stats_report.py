@@ -64,7 +64,7 @@ def main() -> int:
             stat = (abs(b - c) - 1) ** 2 / (b + c)
             p = float(chi2.sf(stat, 1))
         lines.append(f"| {name} | {b} | {c} | {p:.3f} |")
-    Path("COMPARE_STATS.md").write_text("\n".join(lines) + "\n")
+    Path("reports/COMPARE_STATS.md").write_text("\n".join(lines) + "\n")
     print("\n".join(lines))
     return 0
 

@@ -97,7 +97,7 @@ def main() -> int:
         b = evaluate(bohai, qs, base)
         a = evaluate(bohai, qs, model)
         lines.append(f"| {name} | {len(qs)} | {b:.2f} | {a:.2f} |")
-    Path("ADAPTED_EMBED.md").write_text("\n".join(lines) + "\n")
+    Path("reports/ADAPTED_EMBED.md").write_text("\n".join(lines) + "\n")
     print("\n".join(lines))
     return 0
 

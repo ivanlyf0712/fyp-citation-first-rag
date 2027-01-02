@@ -89,7 +89,7 @@ def main() -> int:
                     help="resize a crop so its longest side is at most this")
     ap.add_argument("--max-new-tokens", type=int, default=80,
                     help="cap on the reader's reply length (local model)")
-    ap.add_argument("--out", default="CHART_AUTO.md")
+    ap.add_argument("--out", default="reports/CHART_AUTO.md")
     args = ap.parse_args()
 
     units = [SimpleNamespace(**json.loads(line))

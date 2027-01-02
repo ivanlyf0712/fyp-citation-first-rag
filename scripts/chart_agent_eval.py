@@ -53,7 +53,7 @@ def main() -> int:
     for r in rows:
         lines.append(f"| {r['qid']} | {r['outcome']} | {r['tools']} | "
                      f"{r['answer'][:80].replace('|', '/')} |")
-    Path("CHART_AGENT.md").write_text("\n".join(lines) + "\n")
+    Path("reports/CHART_AGENT.md").write_text("\n".join(lines) + "\n")
     print(c)
     return 0
 

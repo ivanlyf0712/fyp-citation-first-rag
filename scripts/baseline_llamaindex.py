@@ -93,7 +93,7 @@ def main() -> int:
         for r in rows:
             lines.append(f"| {r['question'][:55]} | {r['outcome']} |")
         lines.append("")
-    Path("BASELINE_LLAMAINDEX.md").write_text("\n".join(lines) + "\n")
+    Path("reports/BASELINE_LLAMAINDEX.md").write_text("\n".join(lines) + "\n")
     print("\n".join(lines[:14]))
     return 0
 

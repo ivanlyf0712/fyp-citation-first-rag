@@ -52,7 +52,7 @@ def main() -> int:
               "a ranked metric would compare a lookup to a search. The comparison "
               "that matters arrives with the page-image index."]
 
-    Path("RETRIEVAL.md").write_text("\n".join(lines) + "\n")
+    Path("reports/RETRIEVAL.md").write_text("\n".join(lines) + "\n")
     (build / "retrieval.json").write_text(json.dumps(result, indent=2) + "\n")
     print("\n".join(lines[:12]))
     return 0

@@ -41,7 +41,7 @@ def main() -> int:
                      "answer": answer[:200], "verification": result["verification"]["status"],
                      "computation": result.get("computation")})
         print(q["qid"], ok, result["verification"]["status"], answer[:80], flush=True)
-    Path("OPS.md").write_text("# Sum / rank / find-all\n\n" +
+    Path("reports/OPS.md").write_text("# Sum / rank / find-all\n\n" +
         "\n".join(f"- {r['qid']} ({r['type']}): {'ok' if r['correct'] else 'FAIL'} "
                   f"| verification {r['verification']} | {r['answer'][:120]}" for r in rows) + "\n")
     return 0

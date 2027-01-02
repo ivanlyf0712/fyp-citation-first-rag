@@ -75,7 +75,7 @@ def main() -> int:
                   f"| {counts.get('correct',0)} | {counts.get('wrong',0)} | "
                   f"{counts.get('declined',0)} | {counts.get('correct',0)/n:.2f} |", ""]
 
-    Path("SELECT_REASONER.md").write_text("\n".join(lines) + "\n")
+    Path("reports/SELECT_REASONER.md").write_text("\n".join(lines) + "\n")
     print("\n".join(lines))
     return 0
 

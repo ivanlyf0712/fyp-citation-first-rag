@@ -67,7 +67,7 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--questions", default="annotations/questions_bohai_65.jsonl")
     ap.add_argument("--pattern", default="compare_*.jsonl")
-    ap.add_argument("--out", default="COMPARE_BIG.md")
+    ap.add_argument("--out", default="reports/COMPARE_BIG.md")
     args = ap.parse_args()
     questions = {}
     from finrag.real_eval import load_jsonl  # local import to keep path simple

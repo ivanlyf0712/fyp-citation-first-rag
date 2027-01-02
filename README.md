@@ -176,7 +176,8 @@ page-image arm 16/65 with pooled CLIP, 31/65 tiled
 **Outside the bank:** FinanceBench numeric-gold subset (38 items): 7 admitted
 correct, 15 correct withheld, 8 wrong admitted, 8 wrong withheld
 ([FINANCEBENCH.md](reports/FINANCEBENCH.md)). Automated unseen-30: 22/30
-([UNSEEN30.md](reports/UNSEEN30.md)) — the human blind-30 is still pending.
+([UNSEEN30.md](reports/UNSEEN30.md)) — the human blind-30 is still pending; a
+filled sheet is validated by `scripts/validate_blind_set.py`.
 
 ## The finding
 

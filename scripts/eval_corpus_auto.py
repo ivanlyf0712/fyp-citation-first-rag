@@ -65,7 +65,7 @@ def main() -> int:
     lines += ["", "| filing | outcomes |", "|---|---|"]
     for stem, c in per_doc:
         lines.append(f"| {stem} | {c} |")
-    Path("CORPUS_AUTO_EVAL.md").write_text("\n".join(lines) + "\n")
+    Path("reports/CORPUS_AUTO_EVAL.md").write_text("\n".join(lines) + "\n")
     Path("results/corpus_auto_rows.jsonl").write_text("\n".join(
         json.dumps(r) for r in rows) + "\n")
     print("done", outcomes)

@@ -61,7 +61,7 @@ def main() -> int:
     lines += ["", "| qid | gold | outcome | answer |", "|---|---|---|---|"]
     for r in rows:
         lines.append(f"| {r['qid']} | {r['gold']:,.0f} | {r['outcome']} | {r['answer']} |")
-    Path("SELECT_EXTRACT.md").write_text("\n".join(lines) + "\n")
+    Path("reports/SELECT_EXTRACT.md").write_text("\n".join(lines) + "\n")
     print("\n".join(lines[:10]))
     return 0
 

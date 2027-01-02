@@ -81,7 +81,7 @@ def build_index(texts: list[str]) -> Bm25Index:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--arms", default="a0,a1,a2,a3,a4")
-    ap.add_argument("--out", default="RETRIEVAL_REFINEMENT.md")
+    ap.add_argument("--out", default="reports/RETRIEVAL_REFINEMENT.md")
     args = ap.parse_args()
     arms = [a.strip() for a in args.arms.split(",")]
 

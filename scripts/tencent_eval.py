@@ -62,7 +62,7 @@ def main() -> int:
         hits += 1 if rank and rank <= 5 else 0
         lines.append(f"| {question} | {gold:,} | {rank or '—'} |")
     lines += ["", f"Recall@5: **{hits}/{len(QUESTIONS)}** = {hits/len(QUESTIONS):.2f}"]
-    Path("TENCENT.md").write_text("\n".join(lines) + "\n")
+    Path("reports/TENCENT.md").write_text("\n".join(lines) + "\n")
     print("\n".join(lines))
     return 0
 

@@ -84,7 +84,7 @@ def main() -> int:
         n = len(questions)
         lines.append(f"| {name} | {n} | {hits['rerank']/n:.2f} | "
                      f"{hits['label']/n:.2f} | {hits['bm25']/n:.2f} |")
-    Path("SELECTORS.md").write_text("\n".join(lines) + "\n")
+    Path("reports/SELECTORS.md").write_text("\n".join(lines) + "\n")
     print("\n".join(lines))
     return 0
 

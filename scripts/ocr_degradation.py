@@ -140,7 +140,7 @@ def main() -> int:
     for r in worst:
         lines.append(f"| {r['doc']} | {r['page']} | {r['found']}/{r['facts']} | {r['cer']:.3f} |")
 
-    Path("OCR_DEGRADATION.md").write_text("\n".join(lines) + "\n")
+    Path("reports/OCR_DEGRADATION.md").write_text("\n".join(lines) + "\n")
     print("\n".join(lines))
     return 0
 

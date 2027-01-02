@@ -19,7 +19,7 @@ click left/right half. 15 slides. Target: 13:25 speaking, ~1:35 buffer.
 | 10 | Multimodal | 1:00 | Charts: label index + vision 5/5; pixels: tiled page arm 31/65 vs text 59–63. |
 | 11 | FinanceBench | 0:55 | Out-of-domain: 7 correct, 15 correct-but-withheld, 8 wrong admitted, 8 wrong withheld. |
 | 12 | Unseen-30 | 0:45 | "0.73 is the honest out-of-sample estimate; 59–63/65 is an upper bound." |
-| 13 | Limitations | 0:45 | One filing, author-written bank, blind-30 pending, L4 prototype, judge matches 168/175. |
+| 13 | Limitations | 0:45 | One filing, author-written bank, blind-30 pending, L4 prototype; a structured judge matches 168/175 and beats L4's metric rule. |
 | 14 | Next | 0:30 | Blind-30, BOC HK frozen run, head-to-head against prior art. |
 | 15 | Takeaway | 0:20 | "Verification is a contract about obligations." Then invite questions. |
 

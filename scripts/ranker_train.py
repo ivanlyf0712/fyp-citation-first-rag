@@ -129,7 +129,7 @@ def main() -> int:
                 value_hits += 1
         n = len(data)
         lines.append(f"| {name} | {n} | {label_hits/n:.2f} | {value_hits/n:.2f} |")
-    Path("RANKER.md").write_text("\n".join(lines) + "\n")
+    Path("reports/RANKER.md").write_text("\n".join(lines) + "\n")
     print("\n".join(lines))
     return 0
 

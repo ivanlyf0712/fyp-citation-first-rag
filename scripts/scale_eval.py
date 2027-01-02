@@ -68,7 +68,7 @@ def main() -> int:
         n = len(questions)
         lines.append(f"| {name} | {n} | {hits['bm25']/n:.2f} | "
                      f"{hits['dense']/n:.2f} | {hits['rrf']/n:.2f} |")
-    Path("SCALE.md").write_text("\n".join(lines) + "\n")
+    Path("reports/SCALE.md").write_text("\n".join(lines) + "\n")
     print("\n".join(lines))
     return 0
 

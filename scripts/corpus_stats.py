@@ -38,7 +38,7 @@ def main() -> int:
               f"**{total_fig}** | |", ""]
     lines.append("Units are text paragraphs, table rows and figure regions; every page of every "
                  "filing parsed without failure. The original Bohai set is `units.jsonl`.")
-    Path("CORPUS.md").write_text("\n".join(lines) + "\n")
+    Path("reports/CORPUS.md").write_text("\n".join(lines) + "\n")
     print("\n".join(lines))
     return 0
 

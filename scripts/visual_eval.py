@@ -108,7 +108,7 @@ def main() -> int:
               "page patches preserves the local detail that a single page vector "
               "averages away. Adding it, and comparing, is the next rung."]
 
-    Path("VISUAL.md").write_text("\n".join(lines) + "\n")
+    Path("reports/VISUAL.md").write_text("\n".join(lines) + "\n")
     print("\n".join(lines))
     return 0
 

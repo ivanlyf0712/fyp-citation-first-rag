@@ -109,7 +109,7 @@ def main() -> int:
               "its refusals on answerable probes are the cost, and they are reported "
               "separately."]
 
-    Path("EVAL.md").write_text("\n".join(lines) + "\n")
+    Path("reports/EVAL.md").write_text("\n".join(lines) + "\n")
     print("\n".join(lines))
     return 0
 

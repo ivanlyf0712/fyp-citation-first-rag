@@ -97,7 +97,7 @@ def main() -> int:
                    f"{len(rows)} questions, one document. Enough to see a gap, "
                    "not enough to call it stable across filings.")]
 
-    Path("VECTORS.md").write_text("\n".join(lines) + "\n")
+    Path("reports/VECTORS.md").write_text("\n".join(lines) + "\n")
     print("\n".join(lines))
     return 0
 

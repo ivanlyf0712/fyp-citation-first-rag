@@ -67,7 +67,7 @@ def main() -> int:
         n = len(outcomes)
         lines.append(f"| {name} | {n} | {counts.get('correct',0)} | "
                      f"{counts.get('correct',0)/n:.2f} |")
-    Path("HYDE.md").write_text("\n".join(lines) + "\n")
+    Path("reports/HYDE.md").write_text("\n".join(lines) + "\n")
     print("\n".join(lines))
     return 0
 

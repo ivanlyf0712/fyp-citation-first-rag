@@ -9,6 +9,7 @@ and [../README.md](../README.md).
 - [FROZEN_RESULTS.md](FROZEN_RESULTS.md) — four frozen runs, 59–63/65
 - [LADDER.md](LADDER.md), [SUFFICIENCY_BENCH.md](SUFFICIENCY_BENCH.md) — L1–L4 controlled cases
 - [OBLIGATION_BENCH.md](OBLIGATION_BENCH.md) — the metric obligation (L4), easy/hard wrong-metric cases
+- [OBLIGATION_BENCH_JUDGE.md](OBLIGATION_BENCH_JUDGE.md) — the structured-judge head-to-head on those 190 cases
 - [COMPARE_V2.md](COMPARE_V2.md), [COMPARE_STATS.md](COMPARE_STATS.md),
   [COMPARE_BIG.md](COMPARE_BIG.md), [COMPARE_JUDGE_V2.md](COMPARE_JUDGE_V2.md)
 - [BASELINES.md](BASELINES.md), [BASELINE_CHUNK.md](BASELINE_CHUNK.md),

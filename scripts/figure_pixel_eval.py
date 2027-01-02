@@ -122,7 +122,7 @@ def main() -> int:
               "as the primary localiser. A page-level ColPali-style retriever is the "
               "heavier fix.",
               ""]
-    Path("FIGURE_PIXELS.md").write_text("\n".join(lines) + "\n")
+    Path("reports/FIGURE_PIXELS.md").write_text("\n".join(lines) + "\n")
     Path("results/figure_pixels.jsonl").write_text(
         "\n".join(json.dumps(r, sort_keys=True) for r in rows) + "\n")
     print("\n".join(lines[:15]))

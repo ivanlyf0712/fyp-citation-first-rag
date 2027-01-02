@@ -77,7 +77,7 @@ def main() -> int:
     ap.add_argument("--units", default="annotations/corpus/units.jsonl")
     ap.add_argument("--grids", default="2x3,3x3")
     ap.add_argument("--dpi", type=int, default=150)
-    ap.add_argument("--out", default="PAGE_PIXELS.md")
+    ap.add_argument("--out", default="reports/PAGE_PIXELS.md")
     args = ap.parse_args()
 
     from PIL import Image

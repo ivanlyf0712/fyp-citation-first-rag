@@ -151,7 +151,7 @@ def main() -> int:
                   f"page {dc[0]['page']}, {dc[0]['rows']}×{dc[0]['cols']}", "",
                   "`" + " | ".join(str(x) for x in dc[0]["sample"]) + "`"]
 
-    Path("TABLE_COMPARE.md").write_text("\n".join(lines) + "\n")
+    Path("reports/TABLE_COMPARE.md").write_text("\n".join(lines) + "\n")
     print("\n".join(lines))
     return 0
 

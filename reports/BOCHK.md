@@ -36,3 +36,15 @@
 - The four failures are the familiar ones: one ambiguous metric (profit for the
   year vs profit attributable) and three **period/version** picks — the model
   quotes a neighbouring column or another statement's copy of the same balance.
+
+
+## Current configuration (3 January 2027)
+
+Re-run on the same 10 questions with the current pipeline (bge-small + BM25,
+RRF, bge-reranker-base, sections, frozen prompt): **7/10 correct, 3 wrong,
+0 rejected, 0 declined**; strict (alternatives ignored) 7/10. The three misses
+are the same metric/version ambiguities: N01 "net profit" vs profit
+attributable to equity holders; N12 advances-to-customers vs a neighbouring
+balance; N13 deposits from customers vs a neighbouring balance. The earlier
+6/10 run and this 7/10 run are both small-set results; the question set was
+auto-mapped and reviewed. See `results/bochk_current.md`.

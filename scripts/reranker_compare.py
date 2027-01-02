@@ -49,7 +49,7 @@ def main() -> int:
                 hits[name][1] += 1
     lines.append(f"| top-1 value correct | {hits['base'][0]}/29 | {hits['ft'][0]}/29 |")
     lines.append(f"| value in top-5 | {hits['base'][1]}/29 | {hits['ft'][1]}/29 |")
-    Path("RERANKER_PARAPHRASE.md").write_text("\n".join(lines) + "\n")
+    Path("reports/RERANKER_PARAPHRASE.md").write_text("\n".join(lines) + "\n")
     print("\n".join(lines))
     return 0
 

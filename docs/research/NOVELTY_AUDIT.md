@@ -136,16 +136,35 @@ Measurements, from [SUFFICIENCY_BENCH.md](../../reports/SUFFICIENCY_BENCH.md) an
   layer's case is auditability, reproducibility and the refusal accounting, not
   superior detection accuracy.
 
+### Head-to-head with the structured judge (2 Jan 2027)
+
+- **175 four-condition cases** ([JUDGE_OBLIGATIONS.md](../../reports/JUDGE_OBLIGATIONS.md)):
+  judge inadmissible 4/65 sufficient, 65/65 fabricated, 19/20 wrong-year,
+  23/25 wrong-scope; deterministic rejects 2/65, 65/65, 20/20, 25/25. The two
+  are close on L1–L3; the deterministic side is slightly stronger on period
+  and scope, the judge slightly more cautious on sufficient.
+- **190 metric-bench cases** ([OBLIGATION_BENCH_JUDGE.md](../../reports/OBLIGATION_BENCH_JUDGE.md)):
+  the judge rejects **3/65** sufficient, **65/65** easy wrong-metric and
+  **56/60** hard wrong-metric; the deterministic L4 metric rule rejects
+  **9/65**, **62/65** and **0/60**. On the metric obligation the judge is
+  clearly stronger than L4. **L4 cannot be the novelty.** The contribution has
+  to rest on the contract, the reporting-scope obligation and the two-sided
+  measurement (and on auditability/reproducibility), not on ad hoc accuracy.
+
 Missing, before the claim is safe:
 
-- **head-to-head** with FinGround's atomic verifier, Jev's source-support gate,
-  Kaya's cell engine, and a Sufficient-Context/RINSE-style prompt judge on the
-  *same* paired cases (report false admission and refusal for each);
-- a **human blind set** (protocol + template exist; not collected) and a
-  **second filing** under the frozen configuration;
-- **generalisable obligation extraction**: the current L1–L3 are checks driven
-  by the question text/headers; L4 is heuristic. There is no parser that turns
-  an arbitrary question into the obligation set;
+- **head-to-head** with FinGround's atomic verifier, Jev's source-support gate
+  and Kaya's cell engine. A structured prompt judge has now been run on both
+  the 175-case ladder bench (168/175 agreement) and the 190 metric-bench cases
+  (Table above; the judge catches more than L4); the other three baselines
+  still have to be run on the same cases;
+- a **human blind set** (protocol, template and a validator exist; not
+  collected) and a **second filing at scale**: BOC HK has 10 auto-mapped
+  questions, now **7/10** under the current configuration — too small for the
+  generalisation claim;
+- **obligation extraction** is now explicit code (`Obligations`,
+  `extract_obligations`) but remains lexical: L1–L3 are header/graph checks, L4
+  is heuristic; it is not a semantic parser of arbitrary questions;
 - L4's **missing-operand** condition is not measured (the operand rule is
   largely redundant once L1 plus `computation` requires the operands to be
   cited); call it open rather than done;

@@ -74,8 +74,11 @@ From [SUFFICIENCY_BENCH.md](../../reports/SUFFICIENCY_BENCH.md) and
   the 60 hard cases (shared words), and refuses 9/65 sufficient answers. It is a
   lexical rule and a **trade-off**, not a sufficiency gate.
 - A structured `deepseek-chat` judge agrees with construction labels 168/175
-  (96%). The deterministic layer's case is auditability and the refusal
-  accounting, not detection superiority.
+  (96%). On the new metric bench it beats the L4 metric rule outright (3/65
+  sufficient refused, 65/65 easy, 56/60 hard vs 9/65, 62/65, 0/60). The
+  deterministic layer's case is auditability, the scope rule and the refusal
+  accounting; L4 is a trade-off prototype, not the novelty. See
+  [OBLIGATION_BENCH_JUDGE.md](../../reports/OBLIGATION_BENCH_JUDGE.md).
 
 The main bank number: frozen v6 bank 59–63/65 across four frozen runs (all eight
 runs 59–64); automated unseen-30 22/30; FinanceBench numeric 38: 7 admitted

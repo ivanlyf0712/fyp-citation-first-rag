@@ -67,7 +67,7 @@ def main() -> int:
               "The robust version is not positional: detect lines that repeat across "
               "pages (the running header and footer) and drop those, which adapts to "
               "each layout instead of assuming one."]
-    Path("VALIDATION.md").write_text("\n".join(lines) + "\n")
+    Path("reports/VALIDATION.md").write_text("\n".join(lines) + "\n")
     print("\n".join(lines))
     return 0
 

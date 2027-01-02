@@ -178,7 +178,7 @@ def main() -> int:
             c = sum(1 for r in group if (r["judge"].get(key) or "") == "fail")
             cells.append(str(c))
         lines.append(f"| {cond} | " + " | ".join(cells) + " |")
-    Path("JUDGE_OBLIGATIONS.md").write_text("\n".join(lines) + "\n")
+    Path("reports/JUDGE_OBLIGATIONS.md").write_text("\n".join(lines) + "\n")
     print("\n".join(lines))
     return 0
 

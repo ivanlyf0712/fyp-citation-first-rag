@@ -25,7 +25,7 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--units", default="annotations/corpus/bochk_units.jsonl")
     ap.add_argument("--pdf", default="samples/bochk_annual_2024.pdf")
-    ap.add_argument("--out", default="FIGURES.md")
+    ap.add_argument("--out", default="reports/FIGURES.md")
     args = ap.parse_args()
 
     raw = attach_sections(load_jsonl(Path(args.units)))

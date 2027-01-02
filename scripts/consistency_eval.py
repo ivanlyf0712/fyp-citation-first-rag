@@ -88,7 +88,7 @@ def main() -> int:
             lines.append(f"| {r['qid']} | {r['outcome']} | {r['gold']:,.0f} | {r['values']} |")
         lines.append("")
 
-    Path("CONSISTENCY.md").write_text("\n".join(lines) + "\n")
+    Path("reports/CONSISTENCY.md").write_text("\n".join(lines) + "\n")
     print("\n".join(lines[:14]))
     return 0
 

@@ -78,7 +78,7 @@ def main() -> int:
         lines.append(f"| {r['qid']} | {r['value']} | {r['gold']} | "
                      f"{'yes' if ok else 'no'} | {r.get('basis', r.get('error', ''))[:90]} |")
     lines += ["", f"Correct: {correct}/{len(rows)}"]
-    Path("CHART_QUERY.md").write_text("\n".join(lines) + "\n")
+    Path("reports/CHART_QUERY.md").write_text("\n".join(lines) + "\n")
     print("\n".join(lines))
     return 0
 

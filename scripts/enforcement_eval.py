@@ -100,7 +100,7 @@ def main() -> int:
                      f"{r['off_answer'].replace('|', '/')[:80]} | "
                      f"{'yes' if r['on_withheld'] else 'no'} |")
 
-    Path("ENFORCEMENT.md").write_text("\n".join(lines) + "\n")
+    Path("reports/ENFORCEMENT.md").write_text("\n".join(lines) + "\n")
     print("\n".join(lines))
     return 0
 

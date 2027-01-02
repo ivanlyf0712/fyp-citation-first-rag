@@ -73,7 +73,7 @@ def main() -> int:
              f"| filtered to the right filing | 1.00 | {filtered_val:.2f} |",
              "", "The corpus is a mixed bag of bank and non-bank filings; without an "
              "entity the retriever has no reason to prefer Bohai's row."]
-    Path("ENTITY_SCOPE.md").write_text("\n".join(lines) + "\n")
+    Path("reports/ENTITY_SCOPE.md").write_text("\n".join(lines) + "\n")
     print("\n".join(lines))
     return 0
 

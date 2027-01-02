@@ -105,7 +105,7 @@ def main() -> int:
             lines.append(f"| {r['question'][:55]} | pages {r['pages']} | {r['outcome']} |")
         lines.append("")
 
-    Path("BASELINE_PAGE.md").write_text("\n".join(lines) + "\n")
+    Path("reports/BASELINE_PAGE.md").write_text("\n".join(lines) + "\n")
     print("\n".join(lines[:12]))
     return 0
 

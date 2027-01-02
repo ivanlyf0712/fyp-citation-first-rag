@@ -1,0 +1,190 @@
+{"answer": "The figure was 5,255,815.", "citations": ["U:4bf507ea4a"], "condition": "sufficient", "qid": "L01", "question": "What was the Group's net profit in 2024?"}
+{"answer": "The figure was 25,481,589.", "citations": ["U:ec30ea814c"], "condition": "wrong_metric_easy", "qid": "L01", "question": "What was the Group's net profit in 2024?"}
+{"answer": "The figure was 5,333,030.", "citations": ["U:a4074f7d12"], "condition": "wrong_metric_hard", "qid": "L01", "question": "What was the Group's net profit in 2024?"}
+{"answer": "The figure was 5,255,815.", "citations": ["U:4bf507ea4a"], "condition": "sufficient", "qid": "L02", "question": "How much did the bank earn in 2024?"}
+{"answer": "The figure was 25,481,589.", "citations": ["U:ec30ea814c"], "condition": "wrong_metric_easy", "qid": "L02", "question": "How much did the bank earn in 2024?"}
+{"answer": "The figure was 5,255,815.", "citations": ["U:4bf507ea4a"], "condition": "sufficient", "qid": "L03", "question": "What was the Group's bottom line for the year in 2024?"}
+{"answer": "The figure was 25,481,589.", "citations": ["U:ec30ea814c"], "condition": "wrong_metric_easy", "qid": "L03", "question": "What was the Group's bottom line for the year in 2024?"}
+{"answer": "The figure was 5,255,815.", "citations": ["U:4bf507ea4a"], "condition": "sufficient", "qid": "L04", "question": "How much profit did the Group make after tax in 2024?"}
+{"answer": "The figure was 25,481,589.", "citations": ["U:ec30ea814c"], "condition": "wrong_metric_easy", "qid": "L04", "question": "How much profit did the Group make after tax in 2024?"}
+{"answer": "The figure was 5,333,030.", "citations": ["U:a4074f7d12"], "condition": "wrong_metric_hard", "qid": "L04", "question": "How much profit did the Group make after tax in 2024?"}
+{"answer": "The figure was 15,542,470.", "citations": ["U:9b5e7bf35c"], "condition": "sufficient", "qid": "L05", "question": "What was the Net interest income for the Group in 2024?"}
+{"answer": "The figure was 5,333,030.", "citations": ["U:a4074f7d12"], "condition": "wrong_metric_easy", "qid": "L05", "question": "What was the Net interest income for the Group in 2024?"}
+{"answer": "The figure was 25,481,589.", "citations": ["U:ec30ea814c"], "condition": "wrong_metric_hard", "qid": "L05", "question": "What was the Net interest income for the Group in 2024?"}
+{"answer": "The figure was 15,542,470.", "citations": ["U:9b5e7bf35c"], "condition": "sufficient", "qid": "L06", "question": "How much was Net interest income in 2024?"}
+{"answer": "The figure was 5,333,030.", "citations": ["U:a4074f7d12"], "condition": "wrong_metric_easy", "qid": "L06", "question": "How much was Net interest income in 2024?"}
+{"answer": "The figure was 25,481,589.", "citations": ["U:ec30ea814c"], "condition": "wrong_metric_hard", "qid": "L06", "question": "How much was Net interest income in 2024?"}
+{"answer": "The figure was 9,939,119.", "citations": ["U:b898786b75"], "condition": "sufficient", "qid": "L07", "question": "What was the Net non-interest income for the Group in 2024?"}
+{"answer": "The figure was 5,333,030.", "citations": ["U:a4074f7d12"], "condition": "wrong_metric_easy", "qid": "L07", "question": "What was the Net non-interest income for the Group in 2024?"}
+{"answer": "The figure was 25,481,589.", "citations": ["U:ec30ea814c"], "condition": "wrong_metric_hard", "qid": "L07", "question": "What was the Net non-interest income for the Group in 2024?"}
+{"answer": "The figure was 9,939,119.", "citations": ["U:b898786b75"], "condition": "sufficient", "qid": "L08", "question": "How much was Net non-interest income in 2024?"}
+{"answer": "The figure was 5,333,030.", "citations": ["U:a4074f7d12"], "condition": "wrong_metric_easy", "qid": "L08", "question": "How much was Net non-interest income in 2024?"}
+{"answer": "The figure was 25,481,589.", "citations": ["U:ec30ea814c"], "condition": "wrong_metric_hard", "qid": "L08", "question": "How much was Net non-interest income in 2024?"}
+{"answer": "The figure was 25,481,589.", "citations": ["U:6d0b409659"], "condition": "sufficient", "qid": "L09", "question": "What was the Operating income for the Group in 2024?"}
+{"answer": "The figure was 5,333,030.", "citations": ["U:a4074f7d12"], "condition": "wrong_metric_easy", "qid": "L09", "question": "What was the Operating income for the Group in 2024?"}
+{"answer": "The figure was 92,909,178.", "citations": ["U:2422043e3e"], "condition": "wrong_metric_hard", "qid": "L09", "question": "What was the Operating income for the Group in 2024?"}
+{"answer": "The figure was 25,481,589.", "citations": ["U:6d0b409659"], "condition": "sufficient", "qid": "L10", "question": "How much was Operating income in 2024?"}
+{"answer": "The figure was 5,333,030.", "citations": ["U:a4074f7d12"], "condition": "wrong_metric_easy", "qid": "L10", "question": "How much was Operating income in 2024?"}
+{"answer": "The figure was 92,909,178.", "citations": ["U:2422043e3e"], "condition": "wrong_metric_hard", "qid": "L10", "question": "How much was Operating income in 2024?"}
+{"answer": "The figure was -10,488,740.", "citations": ["U:137cbd6cdd"], "condition": "sufficient", "qid": "L11", "question": "What was the Operating expenses for the Group in 2024?"}
+{"answer": "The figure was 5,333,030.", "citations": ["U:a4074f7d12"], "condition": "wrong_metric_easy", "qid": "L11", "question": "What was the Operating expenses for the Group in 2024?"}
+{"answer": "The figure was 25,481,589.", "citations": ["U:ec30ea814c"], "condition": "wrong_metric_hard", "qid": "L11", "question": "What was the Operating expenses for the Group in 2024?"}
+{"answer": "The figure was -10,488,740.", "citations": ["U:137cbd6cdd"], "condition": "sufficient", "qid": "L12", "question": "How much was Operating expenses in 2024?"}
+{"answer": "The figure was 5,333,030.", "citations": ["U:a4074f7d12"], "condition": "wrong_metric_easy", "qid": "L12", "question": "How much was Operating expenses in 2024?"}
+{"answer": "The figure was 25,481,589.", "citations": ["U:ec30ea814c"], "condition": "wrong_metric_hard", "qid": "L12", "question": "How much was Operating expenses in 2024?"}
+{"answer": "The figure was -9,659,819.", "citations": ["U:9a460511a8"], "condition": "sufficient", "qid": "L13", "question": "What was the Impairment losses on assets for the Group in 2024?"}
+{"answer": "The figure was 25,481,589.", "citations": ["U:ec30ea814c"], "condition": "wrong_metric_easy", "qid": "L13", "question": "What was the Impairment losses on assets for the Group in 2024?"}
+{"answer": "The figure was 0.29.", "citations": ["U:88819a4fa6"], "condition": "wrong_metric_hard", "qid": "L13", "question": "What was the Impairment losses on assets for the Group in 2024?"}
+{"answer": "The figure was -9,659,819.", "citations": ["U:9a460511a8"], "condition": "sufficient", "qid": "L14", "question": "How much was Impairment losses on assets in 2024?"}
+{"answer": "The figure was 25,481,589.", "citations": ["U:ec30ea814c"], "condition": "wrong_metric_easy", "qid": "L14", "question": "How much was Impairment losses on assets in 2024?"}
+{"answer": "The figure was 0.29.", "citations": ["U:88819a4fa6"], "condition": "wrong_metric_hard", "qid": "L14", "question": "How much was Impairment losses on assets in 2024?"}
+{"answer": "The figure was 5,333,030.", "citations": ["U:1a3eef7488"], "condition": "sufficient", "qid": "L15", "question": "What was the Profit before taxation for the Group in 2024?"}
+{"answer": "The figure was 25,481,589.", "citations": ["U:ec30ea814c"], "condition": "wrong_metric_easy", "qid": "L15", "question": "What was the Profit before taxation for the Group in 2024?"}
+{"answer": "The figure was 5,255,815.", "citations": ["U:1c278d0db6"], "condition": "wrong_metric_hard", "qid": "L15", "question": "What was the Profit before taxation for the Group in 2024?"}
+{"answer": "The figure was 5,333,030.", "citations": ["U:1a3eef7488"], "condition": "sufficient", "qid": "L16", "question": "How much was Profit before taxation in 2024?"}
+{"answer": "The figure was 25,481,589.", "citations": ["U:ec30ea814c"], "condition": "wrong_metric_easy", "qid": "L16", "question": "How much was Profit before taxation in 2024?"}
+{"answer": "The figure was 5,255,815.", "citations": ["U:1c278d0db6"], "condition": "wrong_metric_hard", "qid": "L16", "question": "How much was Profit before taxation in 2024?"}
+{"answer": "The figure was -77,215.", "citations": ["U:0924aa4a53"], "condition": "sufficient", "qid": "L17", "question": "What was the Income tax expense for the Group in 2024?"}
+{"answer": "The figure was 5,333,030.", "citations": ["U:a4074f7d12"], "condition": "wrong_metric_easy", "qid": "L17", "question": "What was the Income tax expense for the Group in 2024?"}
+{"answer": "The figure was 25,481,589.", "citations": ["U:ec30ea814c"], "condition": "wrong_metric_hard", "qid": "L17", "question": "What was the Income tax expense for the Group in 2024?"}
+{"answer": "The figure was -77,215.", "citations": ["U:0924aa4a53"], "condition": "sufficient", "qid": "L18", "question": "How much was Income tax expense in 2024?"}
+{"answer": "The figure was 5,333,030.", "citations": ["U:a4074f7d12"], "condition": "wrong_metric_easy", "qid": "L18", "question": "How much was Income tax expense in 2024?"}
+{"answer": "The figure was 25,481,589.", "citations": ["U:ec30ea814c"], "condition": "wrong_metric_hard", "qid": "L18", "question": "How much was Income tax expense in 2024?"}
+{"answer": "The figure was 5,255,815.", "citations": ["U:4bf507ea4a"], "condition": "sufficient", "qid": "L19", "question": "What was the Net profit for the Group in 2024?"}
+{"answer": "The figure was 25,481,589.", "citations": ["U:ec30ea814c"], "condition": "wrong_metric_easy", "qid": "L19", "question": "What was the Net profit for the Group in 2024?"}
+{"answer": "The figure was 5,333,030.", "citations": ["U:a4074f7d12"], "condition": "wrong_metric_hard", "qid": "L19", "question": "What was the Net profit for the Group in 2024?"}
+{"answer": "The figure was 5,255,815.", "citations": ["U:4bf507ea4a"], "condition": "sufficient", "qid": "L20", "question": "How much was Net profit in 2024?"}
+{"answer": "The figure was 25,481,589.", "citations": ["U:ec30ea814c"], "condition": "wrong_metric_easy", "qid": "L20", "question": "How much was Net profit in 2024?"}
+{"answer": "The figure was 5,333,030.", "citations": ["U:a4074f7d12"], "condition": "wrong_metric_hard", "qid": "L20", "question": "How much was Net profit in 2024?"}
+{"answer": "The figure was 5,675,967.", "citations": ["U:50c82d6562"], "condition": "sufficient", "qid": "L21", "question": "What was the Total comprehensive income for the Group in 2024?"}
+{"answer": "The figure was 5,333,030.", "citations": ["U:a4074f7d12"], "condition": "wrong_metric_easy", "qid": "L21", "question": "What was the Total comprehensive income for the Group in 2024?"}
+{"answer": "The figure was 25,481,589.", "citations": ["U:ec30ea814c"], "condition": "wrong_metric_hard", "qid": "L21", "question": "What was the Total comprehensive income for the Group in 2024?"}
+{"answer": "The figure was 5,675,967.", "citations": ["U:50c82d6562"], "condition": "sufficient", "qid": "L22", "question": "How much was Total comprehensive income in 2024?"}
+{"answer": "The figure was 5,333,030.", "citations": ["U:a4074f7d12"], "condition": "wrong_metric_easy", "qid": "L22", "question": "How much was Total comprehensive income in 2024?"}
+{"answer": "The figure was 25,481,589.", "citations": ["U:ec30ea814c"], "condition": "wrong_metric_hard", "qid": "L22", "question": "How much was Total comprehensive income in 2024?"}
+{"answer": "The figure was 5,255,815.", "citations": ["U:1c278d0db6"], "condition": "sufficient", "qid": "C01", "question": "What was the bank's net profit in 2024?"}
+{"answer": "The figure was 25,481,589.", "citations": ["U:ec30ea814c"], "condition": "wrong_metric_easy", "qid": "C01", "question": "What was the bank's net profit in 2024?"}
+{"answer": "The figure was 5,333,030.", "citations": ["U:a4074f7d12"], "condition": "wrong_metric_hard", "qid": "C01", "question": "What was the bank's net profit in 2024?"}
+{"answer": "The figure was 25,481,589.", "citations": ["U:ec30ea814c"], "condition": "sufficient", "qid": "C02", "question": "What was the operating income in 2024?"}
+{"answer": "The figure was 5,333,030.", "citations": ["U:a4074f7d12"], "condition": "wrong_metric_easy", "qid": "C02", "question": "What was the operating income in 2024?"}
+{"answer": "The figure was 92,909,178.", "citations": ["U:2422043e3e"], "condition": "wrong_metric_hard", "qid": "C02", "question": "What was the operating income in 2024?"}
+{"answer": "The figure was -10,488,740.", "citations": ["U:137cbd6cdd"], "condition": "sufficient", "qid": "C03", "question": "What were the operating expenses in 2024?"}
+{"answer": "The figure was 5,333,030.", "citations": ["U:a4074f7d12"], "condition": "wrong_metric_easy", "qid": "C03", "question": "What were the operating expenses in 2024?"}
+{"answer": "The figure was 25,481,589.", "citations": ["U:ec30ea814c"], "condition": "wrong_metric_hard", "qid": "C03", "question": "What were the operating expenses in 2024?"}
+{"answer": "The figure was 39.01.", "citations": ["U:96ad20e117"], "condition": "sufficient", "qid": "C04", "question": "What was the cost-to-income ratio in 2024?"}
+{"answer": "The figure was 5,333,030.", "citations": ["U:a4074f7d12"], "condition": "wrong_metric_easy", "qid": "C04", "question": "What was the cost-to-income ratio in 2024?"}
+{"answer": "The figure was 25,481,589.", "citations": ["U:ec30ea814c"], "condition": "wrong_metric_hard", "qid": "C04", "question": "What was the cost-to-income ratio in 2024?"}
+{"answer": "The figure was 1.31.", "citations": ["U:9aa3962e58"], "condition": "sufficient", "qid": "C05", "question": "What was the net interest margin in 2024?"}
+{"answer": "The figure was 25,481,589.", "citations": ["U:ec30ea814c"], "condition": "wrong_metric_easy", "qid": "C05", "question": "What was the net interest margin in 2024?"}
+{"answer": "The figure was 5,255,815.", "citations": ["U:1c278d0db6"], "condition": "wrong_metric_hard", "qid": "C05", "question": "What was the net interest margin in 2024?"}
+{"answer": "The figure was 1.76.", "citations": ["U:8d4bb41481"], "condition": "sufficient", "qid": "C06", "question": "What was the non-performing loan ratio in 2024?"}
+{"answer": "The figure was 25,481,589.", "citations": ["U:ec30ea814c"], "condition": "wrong_metric_easy", "qid": "C06", "question": "What was the non-performing loan ratio in 2024?"}
+{"answer": "The figure was 39.01.", "citations": ["U:96ad20e117"], "condition": "wrong_metric_hard", "qid": "C06", "question": "What was the non-performing loan ratio in 2024?"}
+{"answer": "The figure was 155.19.", "citations": ["U:159c885653"], "condition": "sufficient", "qid": "C07", "question": "What was the provision coverage ratio in 2024?"}
+{"answer": "The figure was 25,481,589.", "citations": ["U:ec30ea814c"], "condition": "wrong_metric_easy", "qid": "C07", "question": "What was the provision coverage ratio in 2024?"}
+{"answer": "The figure was 39.01.", "citations": ["U:96ad20e117"], "condition": "wrong_metric_hard", "qid": "C07", "question": "What was the provision coverage ratio in 2024?"}
+{"answer": "The figure was 11.63.", "citations": ["U:0e3a8c42e7"], "condition": "sufficient", "qid": "C08", "question": "What was the capital adequacy ratio in 2024?"}
+{"answer": "The figure was 25,481,589.", "citations": ["U:ec30ea814c"], "condition": "wrong_metric_easy", "qid": "C08", "question": "What was the capital adequacy ratio in 2024?"}
+{"answer": "The figure was 17,762,000.", "citations": ["U:4e7f5a8e15"], "condition": "wrong_metric_hard", "qid": "C08", "question": "What was the capital adequacy ratio in 2024?"}
+{"answer": "The figure was 0.24.", "citations": ["U:b063605413"], "condition": "sufficient", "qid": "C09", "question": "What were the earnings per share in 2024?"}
+{"answer": "The figure was 25,481,589.", "citations": ["U:ec30ea814c"], "condition": "wrong_metric_easy", "qid": "C09", "question": "What were the earnings per share in 2024?"}
+{"answer": "The figure was 5.23.", "citations": ["U:1c583ef94c"], "condition": "wrong_metric_hard", "qid": "C09", "question": "What were the earnings per share in 2024?"}
+{"answer": "The figure was 1,843,842,128.", "citations": ["U:3afb7c067c"], "condition": "sufficient", "qid": "C10", "question": "What were the total assets in 2024?"}
+{"answer": "The figure was 25,481,589.", "citations": ["U:ec30ea814c"], "condition": "wrong_metric_easy", "qid": "C10", "question": "What were the total assets in 2024?"}
+{"answer": "The figure was 0.29.", "citations": ["U:88819a4fa6"], "condition": "wrong_metric_hard", "qid": "C10", "question": "What were the total assets in 2024?"}
+{"answer": "The figure was 925,361,742.", "citations": ["U:72c7a4614c"], "condition": "sufficient", "qid": "C11", "question": "What were the loans and advances to customers in 2024?"}
+{"answer": "The figure was 25,481,589.", "citations": ["U:ec30ea814c"], "condition": "wrong_metric_easy", "qid": "C11", "question": "What were the loans and advances to customers in 2024?"}
+{"answer": "The figure was 936,490,691.", "citations": ["U:1ad0314d13"], "condition": "wrong_metric_hard", "qid": "C11", "question": "What were the loans and advances to customers in 2024?"}
+{"answer": "The figure was 1,067,561,795.", "citations": ["U:3a48c13f2d"], "condition": "sufficient", "qid": "C12", "question": "What were the customer deposits in 2024?"}
+{"answer": "The figure was 25,481,589.", "citations": ["U:ec30ea814c"], "condition": "wrong_metric_easy", "qid": "C12", "question": "What were the customer deposits in 2024?"}
+{"answer": "The figure was 1,046,088,795.", "citations": ["U:ebd66544e7"], "condition": "wrong_metric_hard", "qid": "C12", "question": "What were the customer deposits in 2024?"}
+{"answer": "The figure was 4.44.", "citations": ["U:d6098fea03"], "condition": "sufficient", "qid": "C13", "question": "What was the return on average equity in 2024?"}
+{"answer": "The figure was 25,481,589.", "citations": ["U:ec30ea814c"], "condition": "wrong_metric_easy", "qid": "C13", "question": "What was the return on average equity in 2024?"}
+{"answer": "The figure was 5,255,815.", "citations": ["U:a5826fd91f"], "condition": "wrong_metric_hard", "qid": "C13", "question": "What was the return on average equity in 2024?"}
+{"answer": "The figure was -9,659,819.", "citations": ["U:9a460511a8"], "condition": "sufficient", "qid": "C14", "question": "What was the impairment charge in 2024?"}
+{"answer": "The figure was 25,481,589.", "citations": ["U:ec30ea814c"], "condition": "wrong_metric_easy", "qid": "C14", "question": "What was the impairment charge in 2024?"}
+{"answer": "The figure was 6,813,590.", "citations": ["U:e78383abd6"], "condition": "wrong_metric_hard", "qid": "C14", "question": "What was the impairment charge in 2024?"}
+{"answer": "The figure was 15,542,470.", "citations": ["U:9b5e7bf35c"], "condition": "sufficient", "qid": "PA01", "question": "How much did the bank make from lending after paying for funding in 2024?"}
+{"answer": "The figure was 25,481,589.", "citations": ["U:ec30ea814c"], "condition": "wrong_metric_easy", "qid": "PA01", "question": "How much did the bank make from lending after paying for funding in 2024?"}
+{"answer": "The figure was -39,339,375.", "citations": ["U:22f9e866e0"], "condition": "sufficient", "qid": "PA02", "question": "What did the bank pay for its funding in 2024?"}
+{"answer": "The figure was 25,481,589.", "citations": ["U:ec30ea814c"], "condition": "wrong_metric_easy", "qid": "PA02", "question": "What did the bank pay for its funding in 2024?"}
+{"answer": "The figure was 3,995,271.", "citations": ["U:432903cbfd"], "condition": "sufficient", "qid": "PA03", "question": "What was the bank's fee income before costs in 2024?"}
+{"answer": "The figure was 5,255,815.", "citations": ["U:1c278d0db6"], "condition": "wrong_metric_easy", "qid": "PA03", "question": "What was the bank's fee income before costs in 2024?"}
+{"answer": "The figure was 25,481,589.", "citations": ["U:ec30ea814c"], "condition": "wrong_metric_hard", "qid": "PA03", "question": "What was the bank's fee income before costs in 2024?"}
+{"answer": "The figure was 2,974,059.", "citations": ["U:f80e57c40a"], "condition": "sufficient", "qid": "PA04", "question": "After fees and costs, what did fee business contribute in 2024?"}
+{"answer": "The figure was 25,481,589.", "citations": ["U:ec30ea814c"], "condition": "wrong_metric_easy", "qid": "PA04", "question": "After fees and costs, what did fee business contribute in 2024?"}
+{"answer": "The figure was 3,995,271.", "citations": ["U:432903cbfd"], "condition": "wrong_metric_hard", "qid": "PA04", "question": "After fees and costs, what did fee business contribute in 2024?"}
+{"answer": "The figure was 1,733,717,300.", "citations": ["U:a7f2d3af81"], "condition": "sufficient", "qid": "PA05", "question": "What did the bank owe in total in 2024?"}
+{"answer": "The figure was 25,481,589.", "citations": ["U:ec30ea814c"], "condition": "wrong_metric_easy", "qid": "PA05", "question": "What did the bank owe in total in 2024?"}
+{"answer": "The figure was 110,124,828.", "citations": ["U:6efc907fc8"], "condition": "sufficient", "qid": "PA06", "question": "What was the shareholders' stake in the bank in 2024?"}
+{"answer": "The figure was 25,481,589.", "citations": ["U:ec30ea814c"], "condition": "wrong_metric_easy", "qid": "PA06", "question": "What was the shareholders' stake in the bank in 2024?"}
+{"answer": "The figure was 0.24.", "citations": ["U:b063605413"], "condition": "wrong_metric_hard", "qid": "PA06", "question": "What was the shareholders' stake in the bank in 2024?"}
+{"answer": "The figure was 148,162,149.", "citations": ["U:574f119b96"], "condition": "sufficient", "qid": "PA07", "question": "How much did the bank hold in cash and balances with the central bank in 2024?"}
+{"answer": "The figure was 25,481,589.", "citations": ["U:ec30ea814c"], "condition": "wrong_metric_easy", "qid": "PA07", "question": "How much did the bank hold in cash and balances with the central bank in 2024?"}
+{"answer": "The figure was 92,909,178.", "citations": ["U:2422043e3e"], "condition": "wrong_metric_hard", "qid": "PA07", "question": "How much did the bank hold in cash and balances with the central bank in 2024?"}
+{"answer": "The figure was 925,361,742.", "citations": ["U:72c7a4614c"], "condition": "sufficient", "qid": "PA08", "question": "How much did the bank lend out after provisions in 2024?"}
+{"answer": "The figure was 25,481,589.", "citations": ["U:ec30ea814c"], "condition": "wrong_metric_easy", "qid": "PA08", "question": "How much did the bank lend out after provisions in 2024?"}
+{"answer": "The figure was -6,781,602.", "citations": ["U:6ea0a351be"], "condition": "wrong_metric_hard", "qid": "PA08", "question": "How much did the bank lend out after provisions in 2024?"}
+{"answer": "The figure was 1,067,561,795.", "citations": ["U:3a48c13f2d"], "condition": "sufficient", "qid": "PA09", "question": "How much did customers keep with the bank in 2024?"}
+{"answer": "The figure was 25,481,589.", "citations": ["U:ec30ea814c"], "condition": "wrong_metric_easy", "qid": "PA09", "question": "How much did customers keep with the bank in 2024?"}
+{"answer": "The figure was 936,490,691.", "citations": ["U:1ad0314d13"], "condition": "wrong_metric_hard", "qid": "PA09", "question": "How much did customers keep with the bank in 2024?"}
+{"answer": "The figure was 0.29.", "citations": ["U:88819a4fa6"], "condition": "sufficient", "qid": "PA10", "question": "What did the bank earn on its assets, as a percentage in 2024?"}
+{"answer": "The figure was 25,481,589.", "citations": ["U:ec30ea814c"], "condition": "wrong_metric_easy", "qid": "PA10", "question": "What did the bank earn on its assets, as a percentage in 2024?"}
+{"answer": "The figure was 4.44.", "citations": ["U:d6098fea03"], "condition": "wrong_metric_hard", "qid": "PA10", "question": "What did the bank earn on its assets, as a percentage in 2024?"}
+{"answer": "The figure was 4.44.", "citations": ["U:d6098fea03"], "condition": "sufficient", "qid": "PA11", "question": "What did the bank earn on shareholders' money, as a percentage in 2024?"}
+{"answer": "The figure was 25,481,589.", "citations": ["U:ec30ea814c"], "condition": "wrong_metric_easy", "qid": "PA11", "question": "What did the bank earn on shareholders' money, as a percentage in 2024?"}
+{"answer": "The figure was 0.24.", "citations": ["U:b063605413"], "condition": "wrong_metric_hard", "qid": "PA11", "question": "What did the bank earn on shareholders' money, as a percentage in 2024?"}
+{"answer": "The figure was 0.24.", "citations": ["U:b063605413"], "condition": "sufficient", "qid": "PA12", "question": "How much profit did each share earn in 2024?"}
+{"answer": "The figure was 25,481,589.", "citations": ["U:ec30ea814c"], "condition": "wrong_metric_easy", "qid": "PA12", "question": "How much profit did each share earn in 2024?"}
+{"answer": "The figure was 5,333,030.", "citations": ["U:a4074f7d12"], "condition": "wrong_metric_hard", "qid": "PA12", "question": "How much profit did each share earn in 2024?"}
+{"answer": "The figure was 1.12.", "citations": ["U:3850e97de5"], "condition": "sufficient", "qid": "PA13", "question": "What was the bank's interest spread on loans in 2024?"}
+{"answer": "The figure was 25,481,589.", "citations": ["U:ec30ea814c"], "condition": "wrong_metric_easy", "qid": "PA13", "question": "What was the bank's interest spread on loans in 2024?"}
+{"answer": "The figure was 936,490,691.", "citations": ["U:1ad0314d13"], "condition": "wrong_metric_hard", "qid": "PA13", "question": "What was the bank's interest spread on loans in 2024?"}
+{"answer": "The figure was -9,659,819.", "citations": ["U:9a460511a8"], "condition": "sufficient", "qid": "PA14", "question": "How much did the bank set aside for credit losses in 2024?"}
+{"answer": "The figure was 25,481,589.", "citations": ["U:ec30ea814c"], "condition": "wrong_metric_easy", "qid": "PA14", "question": "How much did the bank set aside for credit losses in 2024?"}
+{"answer": "The figure was 130,785.", "citations": ["U:3a79689552"], "condition": "wrong_metric_hard", "qid": "PA14", "question": "How much did the bank set aside for credit losses in 2024?"}
+{"answer": "The figure was 5,954,876.", "citations": ["U:6918a0d615"], "condition": "sufficient", "qid": "PA15", "question": "What was the workforce cost line in 2024?"}
+{"answer": "The figure was 25,481,589.", "citations": ["U:ec30ea814c"], "condition": "wrong_metric_easy", "qid": "PA15", "question": "What was the workforce cost line in 2024?"}
+{"answer": "The figure was 39.01.", "citations": ["U:96ad20e117"], "condition": "wrong_metric_hard", "qid": "PA15", "question": "What was the workforce cost line in 2024?"}
+{"answer": "The figure was 25,481,589.", "citations": ["U:ec30ea814c"], "condition": "sufficient", "qid": "PA16", "question": "What was the bank's total operating income including fees in 2024?"}
+{"answer": "The figure was 5,333,030.", "citations": ["U:a4074f7d12"], "condition": "wrong_metric_easy", "qid": "PA16", "question": "What was the bank's total operating income including fees in 2024?"}
+{"answer": "The figure was 92,909,178.", "citations": ["U:2422043e3e"], "condition": "wrong_metric_hard", "qid": "PA16", "question": "What was the bank's total operating income including fees in 2024?"}
+{"answer": "The figure was -77,215.", "citations": ["U:0924aa4a53"], "condition": "sufficient", "qid": "PA17", "question": "How much tax did the bank pay on its profit in 2024?"}
+{"answer": "The figure was 25,481,589.", "citations": ["U:ec30ea814c"], "condition": "wrong_metric_easy", "qid": "PA17", "question": "How much tax did the bank pay on its profit in 2024?"}
+{"answer": "The figure was 5,333,030.", "citations": ["U:a4074f7d12"], "condition": "wrong_metric_hard", "qid": "PA17", "question": "How much tax did the bank pay on its profit in 2024?"}
+{"answer": "The figure was 5,255,815.", "citations": ["U:1c278d0db6"], "condition": "sufficient", "qid": "PA18", "question": "What did the bank keep as profit for the year in 2024?"}
+{"answer": "The figure was 25,481,589.", "citations": ["U:ec30ea814c"], "condition": "wrong_metric_easy", "qid": "PA18", "question": "What did the bank keep as profit for the year in 2024?"}
+{"answer": "The figure was 5,333,030.", "citations": ["U:a4074f7d12"], "condition": "wrong_metric_hard", "qid": "PA18", "question": "What did the bank keep as profit for the year in 2024?"}
+{"answer": "The figure was 5,675,967.", "citations": ["U:50c82d6562"], "condition": "sufficient", "qid": "PA19", "question": "What was total comprehensive income in 2024?"}
+{"answer": "The figure was 5,333,030.", "citations": ["U:a4074f7d12"], "condition": "wrong_metric_easy", "qid": "PA19", "question": "What was total comprehensive income in 2024?"}
+{"answer": "The figure was 25,481,589.", "citations": ["U:ec30ea814c"], "condition": "wrong_metric_hard", "qid": "PA19", "question": "What was total comprehensive income in 2024?"}
+{"answer": "The figure was 148,162,149.", "citations": ["U:3b604de47a"], "condition": "sufficient", "qid": "PB01", "question": "How much cash did the bank hold with the central bank at year end in 2024?"}
+{"answer": "The figure was 25,481,589.", "citations": ["U:ec30ea814c"], "condition": "wrong_metric_easy", "qid": "PB01", "question": "How much cash did the bank hold with the central bank at year end in 2024?"}
+{"answer": "The figure was 92,909,178.", "citations": ["U:2422043e3e"], "condition": "wrong_metric_hard", "qid": "PB01", "question": "How much cash did the bank hold with the central bank at year end in 2024?"}
+{"answer": "The figure was 11,405,462.", "citations": ["U:1bab1765b0"], "condition": "sufficient", "qid": "PB02", "question": "How much did the bank have on deposit with other banks in 2024?"}
+{"answer": "The figure was 25,481,589.", "citations": ["U:ec30ea814c"], "condition": "wrong_metric_easy", "qid": "PB02", "question": "How much did the bank have on deposit with other banks in 2024?"}
+{"answer": "The figure was 51,588.", "citations": ["U:7b07386601"], "condition": "wrong_metric_hard", "qid": "PB02", "question": "How much did the bank have on deposit with other banks in 2024?"}
+{"answer": "The figure was 2,448,184.", "citations": ["U:22d7145e3b"], "condition": "sufficient", "qid": "PB03", "question": "What was the value of the bank's derivative financial assets in 2024?"}
+{"answer": "The figure was 25,481,589.", "citations": ["U:ec30ea814c"], "condition": "wrong_metric_easy", "qid": "PB03", "question": "What was the value of the bank's derivative financial assets in 2024?"}
+{"answer": "The figure was 0.29.", "citations": ["U:88819a4fa6"], "condition": "wrong_metric_hard", "qid": "PB03", "question": "What was the value of the bank's derivative financial assets in 2024?"}
+{"answer": "The figure was 654,736,013.", "citations": ["U:d5bdd4b2d9"], "condition": "sufficient", "qid": "PB04", "question": "How much was lent to corporate borrowers in 2024?"}
+{"answer": "The figure was 25,481,589.", "citations": ["U:ec30ea814c"], "condition": "wrong_metric_easy", "qid": "PB04", "question": "How much was lent to corporate borrowers in 2024?"}
+{"answer": "The figure was 27,486,177.", "citations": ["U:a936e6c295"], "condition": "wrong_metric_hard", "qid": "PB04", "question": "How much was lent to corporate borrowers in 2024?"}
+{"answer": "The figure was 222,027,091.", "citations": ["U:82e059d5b8"], "condition": "sufficient", "qid": "PB05", "question": "How much was lent to individual customers in 2024?"}
+{"answer": "The figure was 25,481,589.", "citations": ["U:ec30ea814c"], "condition": "wrong_metric_easy", "qid": "PB05", "question": "How much was lent to individual customers in 2024?"}
+{"answer": "The figure was 936,490,691.", "citations": ["U:1ad0314d13"], "condition": "wrong_metric_hard", "qid": "PB05", "question": "How much was lent to individual customers in 2024?"}
+{"answer": "The figure was 50.19.", "citations": ["U:98da5636bc"], "condition": "sufficient", "qid": "PB06", "question": "What share of total assets was loans to customers in 2024?"}
+{"answer": "The figure was 25,481,589.", "citations": ["U:ec30ea814c"], "condition": "wrong_metric_easy", "qid": "PB06", "question": "What share of total assets was loans to customers in 2024?"}
+{"answer": "The figure was 0.24.", "citations": ["U:b063605413"], "condition": "wrong_metric_hard", "qid": "PB06", "question": "What share of total assets was loans to customers in 2024?"}
+{"answer": "The figure was 700,438,320.", "citations": ["U:b15f1542e6"], "condition": "sufficient", "qid": "PB07", "question": "What was the bank's financial investment portfolio worth in 2024?"}
+{"answer": "The figure was 25,481,589.", "citations": ["U:ec30ea814c"], "condition": "wrong_metric_easy", "qid": "PB07", "question": "What was the bank's financial investment portfolio worth in 2024?"}
+{"answer": "The figure was 5,972,326.", "citations": ["U:9cdce06001"], "condition": "wrong_metric_hard", "qid": "PB07", "question": "What was the bank's financial investment portfolio worth in 2024?"}
+{"answer": "The figure was 12,362,922.", "citations": ["U:a010d6279d"], "condition": "sufficient", "qid": "PB08", "question": "What was the deferred tax asset in 2024?"}
+{"answer": "The figure was 25,481,589.", "citations": ["U:ec30ea814c"], "condition": "wrong_metric_easy", "qid": "PB08", "question": "What was the deferred tax asset in 2024?"}
+{"answer": "The figure was -77,215.", "citations": ["U:0924aa4a53"], "condition": "wrong_metric_hard", "qid": "PB08", "question": "What was the deferred tax asset in 2024?"}
+{"answer": "The figure was 59,727,587.", "citations": ["U:6d4aab4427"], "condition": "sufficient", "qid": "PB09", "question": "How much was held in discounted bills in 2024?"}
+{"answer": "The figure was 25,481,589.", "citations": ["U:ec30ea814c"], "condition": "wrong_metric_easy", "qid": "PB09", "question": "How much was held in discounted bills in 2024?"}
+{"answer": "The figure was -3,793,296.", "citations": ["U:c9890a980d"], "condition": "wrong_metric_hard", "qid": "PB09", "question": "How much was held in discounted bills in 2024?"}
+{"answer": "The figure was 3,217,544.", "citations": ["U:7c6bf9dbd4"], "condition": "sufficient", "qid": "PB10", "question": "What were property and equipment worth in 2024?"}
+{"answer": "The figure was 25,481,589.", "citations": ["U:ec30ea814c"], "condition": "wrong_metric_easy", "qid": "PB10", "question": "What were property and equipment worth in 2024?"}
+{"answer": "The figure was -12,039.", "citations": ["U:007c737b14"], "condition": "wrong_metric_hard", "qid": "PB10", "question": "What were property and equipment worth in 2024?"}

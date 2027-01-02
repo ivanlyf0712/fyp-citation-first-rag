@@ -82,7 +82,7 @@ def main() -> int:
                      f"{'✓' if ok else '✗'} |")
 
     lines += ["", f"Correct: **{hits}/{len(QUESTIONS)}**"]
-    Path("MULTIHOP.md").write_text("\n".join(lines) + "\n")
+    Path("reports/MULTIHOP.md").write_text("\n".join(lines) + "\n")
     print("\n".join(lines))
     return 0
 

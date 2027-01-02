@@ -198,6 +198,8 @@ def verify_answer(answer: str, citations: list[str], units: dict,
                   graph=None, sufficiency: bool = False,
                   computation: dict | None = None) -> dict:
     """Is this sentence supported by the units it cites?"""
+    from .obligations import extract_obligations
+    obligations = extract_obligations(question).as_dict() if question else {}
     failures: list[str] = []
     cited = [units[c] for c in citations if c in units]
     missing = [c for c in citations if c not in units]
@@ -207,15 +209,15 @@ def verify_answer(answer: str, citations: list[str], units: dict,
     numbers = answer_numbers(answer)
     if DECLINE.search(answer) and not citations:
         return {"status": "declined", "accepted": False, "failures": [],
-                "numbers": numbers}
+                "numbers": numbers, "obligations": obligations}
     if not numbers:
         return {"status": "declined", "accepted": False, "failures": [],
-                "numbers": []}
+                "numbers": [], "obligations": obligations}
 
     if not cited:
         failures.append("answer states a number but cites nothing")
         return {"status": "rejected", "accepted": False, "failures": failures,
-                "numbers": numbers}
+                "numbers": numbers, "obligations": obligations}
 
     allowed: list[float] = []
     for unit in cited:
@@ -291,7 +293,8 @@ def verify_answer(answer: str, citations: list[str], units: dict,
 
     ok = not failures          # any failed check rejects, L3 and L4 included
     return {"status": "accepted" if ok else "rejected",
-            "accepted": ok, "failures": failures, "numbers": numbers}
+            "accepted": ok, "failures": failures, "numbers": numbers,
+            "obligations": obligations}
 
 
 # --------------------------------------------------------------------------

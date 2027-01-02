@@ -138,7 +138,7 @@ def main() -> int:
                          f"{r['dense'] or '—'} | {r['union'] or '—'} |")
         lines.append("")
 
-    Path("RETRIEVAL_ARMS.md").write_text("\n".join(lines) + "\n")
+    Path("reports/RETRIEVAL_ARMS.md").write_text("\n".join(lines) + "\n")
     print("\n".join(lines[:40]))
     return 0
 

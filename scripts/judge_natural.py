@@ -64,7 +64,7 @@ def main() -> int:
              f"| correct answer | {cross[(True, True)]} | {cross[(True, False)]} |",
              f"| wrong answer | {cross[(False, True)]} | {cross[(False, False)]} |",
              "", f"n = {len(out)}"]
-    Path("NATURAL_JUDGE.md").write_text("\n".join(lines) + "\n")
+    Path("reports/NATURAL_JUDGE.md").write_text("\n".join(lines) + "\n")
     print("\n".join(lines))
     return 0
 

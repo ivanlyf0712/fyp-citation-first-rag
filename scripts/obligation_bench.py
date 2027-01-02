@@ -12,6 +12,7 @@ Two distractor types isolate it:
 """
 from __future__ import annotations
 
+import json
 import re
 import sys
 from collections import defaultdict
@@ -48,6 +49,7 @@ def main() -> int:
     conditions = ("sufficient", "wrong_metric_easy", "wrong_metric_hard")
     tally = {c: {n: [0, 0] for n, _a, _b in levels} for c in conditions}
     missing = defaultdict(int)
+    case_rows: list[dict] = []
 
     def value_in_year(row, year):
         mapping = column_map(headers.get((row.doc, row.page), ""), row.quote)
@@ -87,6 +89,9 @@ def main() -> int:
         for name, _a, _b in levels:
             tally["sufficient"][name][0] += int(res[name])
             tally["sufficient"][name][1] += 1
+        case_rows.append({"qid": q["qid"], "condition": "sufficient",
+                          "question": qtext, "answer": f"The figure was {fmt(gold)}.",
+                          "citations": [row.unit_id]})
 
         found = {"easy": None, "hard": None}
         for cand in rows:
@@ -120,6 +125,10 @@ def main() -> int:
             for name, _a, _b in levels:
                 tally[cond][name][0] += int(res[name])
                 tally[cond][name][1] += 1
+            case_rows.append({"qid": q["qid"], "condition": cond,
+                              "question": qtext,
+                              "answer": f"The figure was {fmt(value)}.",
+                              "citations": [cand.unit_id]})
 
     lines = ["# Metric-obligation bench (2 January 2027)", "",
              "Right value, right year, right scope, **wrong metric**. Cases are built",
@@ -140,6 +149,8 @@ def main() -> int:
               "to 0 at +L4 if the metric obligation works. `hard` shares words such as",
               "net/income with the question, so a lexical check is expected to miss some."]
     Path("reports/OBLIGATION_BENCH.md").write_text("\n".join(lines) + "\n")
+    Path("results/obligation_bench_cases.jsonl").write_text(
+        "\n".join(json.dumps(r, sort_keys=True) for r in case_rows) + "\n")
     print("\n".join(lines))
     return 0
 

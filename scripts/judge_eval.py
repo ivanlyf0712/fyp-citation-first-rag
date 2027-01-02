@@ -120,7 +120,7 @@ def main() -> int:
                              f"judge {r['judge_correct']} | {r['reason']} |")
         lines.append("")
 
-    Path("JUDGE.md").write_text("\n".join(lines) + "\n")
+    Path("reports/JUDGE.md").write_text("\n".join(lines) + "\n")
     print("\n".join(lines[:14]))
     return 0
 

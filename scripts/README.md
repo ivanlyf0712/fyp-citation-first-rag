@@ -13,8 +13,10 @@ project venv (`.venv314/bin/python`).
 `score_agent.py` — the agent on a question set (the main number);
 `compare_systems.py` — agent + baselines; `compare_v2_report.py`, `stats_report.py`
 (CIs, McNemar); `judge_obligations.py`, `judge_natural.py`, `judge_big.py`;
-`sufficiency_bench.py`, `ladder_eval.py` (L1–L4 pairs); `ops_eval.py`,
-`multihop_eval.py`; `restriction_eval.py`, `enforcement_eval.py`;
+`sufficiency_bench.py`, `ladder_eval.py` (L1–L4 pairs); `obligation_bench.py`
+(metric obligation, wrong-metric easy/hard); `judge_metric_bench.py`
+(structured-judge head-to-head on those cases); `ops_eval.py`, `multihop_eval.py`;
+`restriction_eval.py`, `enforcement_eval.py`;
 `entity_scope_eval.py`, `scale_eval.py`, `eval_corpus_auto.py`,
 `financebench_eval.py`, `retry_failed_items.py`.
 
@@ -38,7 +40,8 @@ project venv (`.venv314/bin/python`).
 
 ## Demo / utility
 `demo.sh`, `demo_cli.py`, `ask.py`, `smoke_doc.py`, `new_filing.py`,
-`validate_ingest.py`, `reproduce.sh`.
+`validate_ingest.py`, `validate_blind_set.py` (blind sheet → question file),
+`reproduce.sh`.
 
 ## Legacy (archived synthetic-corpus direction, kept for provenance)
 `build_corpus.py`, `run_eval.py`, `retrieval_eval.py`, `ocr_degradation.py`,
