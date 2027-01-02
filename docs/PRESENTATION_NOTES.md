@@ -1,30 +1,32 @@
 # Presentation notes — 11 January 2027 (15 min + 5 min Q&A)
 
 Deck: [presentation.html](presentation.html) — open in a browser, ←/→ to move,
-click left/right half. 14 slides. Target: 13:30 speaking, ~1:30 buffer.
+click left/right half. 15 slides. Target: 13:25 speaking, ~1:35 buffer.
 
 ## Timing and what to say
 
 | # | slide | time | one line to land |
 |---|---|---|---|
 | 1 | Title | 0:30 | "The question is not whether a citation exists, but whether the cited evidence covers what the question requires." |
-| 2 | The gap | 0:50 | "A citation is a location, not a proof. The failure we study is faithful and wrong." |
-| 3 | System | 1:00 | Walk the pipeline left to right; point at the page image and the quote/box. |
-| 4 | Four obligations | 1:20 | Each level is a deterministic check; paired benchmark shows 0 shown for L1–L3; L4 is a prototype (cost 9/65, catch not measured). |
-| 5 | Data & instrument | 1:10 | 88 filings, 65-question bank, audit 35/65, adjudication, freeze v6. |
-| 6 | Frozen result | 1:20 | "59–63 of 65 across the frozen runs (all eight runs 59–64); not a best run; one miss is a known Bank-vs-Group ambiguity." |
-| 7 | Baselines | 1:10 | Agent 53 vs LlamaIndex 38 (p=0.005); checks-off 55 is not significantly different. |
-| 8 | The finding | 1:20 | L1–L3 close the first two rows; right row/wrong obligation survives. That is the frontier. |
-| 9 | Multimodal | 1:10 | Charts: label index + vision 5/5; pixels: tiled page arm 31/65 vs text 59–63. |
-| 10 | FinanceBench | 1:00 | Out-of-domain: 7 correct, 15 correct-but-withheld, 8 wrong admitted, 8 wrong withheld. |
-| 11 | Unseen-30 | 0:50 | "0.73 is the honest out-of-sample estimate; 59–63/65 is an upper bound." |
-| 12 | Limitations | 0:40 | One filing, author-written bank, blind-30 pending, L4 prototype. |
-| 13 | Next | 0:30 | Blind-30, BOC HK frozen run, tighten L3/L4. |
-| 14 | Takeaway | 0:20 | "Verification is a contract about obligations." Then invite questions. |
+| 2 | The gap | 0:45 | "A citation is a location, not a proof. The failure we study is faithful and wrong." |
+| 3 | System | 0:55 | Walk the pipeline left to right; point at the page image and the quote/box. |
+| 4 | Four obligations | 1:10 | Each level is a deterministic check; paired benchmark shows 0 shown for L1–L3; L4 is a prototype (9/65 refusal cost, and now 62/65 wrong-metric refused). |
+| 5 | Data & instrument | 1:05 | 88 filings, 65-question bank, audit 35/65, adjudication, freeze. |
+| 6 | Frozen result | 1:15 | "59–63 of 65 across the frozen runs (all eight runs 59–64); not a best run." |
+| 7 | Baselines | 1:05 | Agent 53 vs LlamaIndex 38 (p=0.005); checks-off 55 is not significantly different. |
+| 8 | The finding | 1:10 | L1–L3 close the first two rows; right row/wrong obligation survives. |
+| 9 | What is new | 1:15 | The claim: obligation-complete admission; the new obligation is reporting scope; everything else is prior art. |
+| 10 | Multimodal | 1:00 | Charts: label index + vision 5/5; pixels: tiled page arm 31/65 vs text 59–63. |
+| 11 | FinanceBench | 0:55 | Out-of-domain: 7 correct, 15 correct-but-withheld, 8 wrong admitted, 8 wrong withheld. |
+| 12 | Unseen-30 | 0:45 | "0.73 is the honest out-of-sample estimate; 59–63/65 is an upper bound." |
+| 13 | Limitations | 0:45 | One filing, author-written bank, blind-30 pending, L4 prototype, judge matches 168/175. |
+| 14 | Next | 0:30 | Blind-30, BOC HK frozen run, head-to-head against prior art. |
+| 15 | Takeaway | 0:20 | "Verification is a contract about obligations." Then invite questions. |
 
-If running late: cut the FinanceBench detail (slide 10) to one sentence
-("out-of-domain the verifier is both strict and leaky: 15 correct answers withheld, 8 wrong admitted") and
-merge slide 13 into 14. Do not cut slides 4 or 8 — they are the contribution.
+If running late: cut the FinanceBench detail (slide 11) to one sentence
+("out-of-domain the verifier is both strict and leaky: 15 correct answers
+withheld, 8 wrong admitted") and merge slide 14 into 15. Do not cut slides 4,
+8 or 9 — they are the contribution.
 
 ## Things to have on screen (second window/tab)
 
@@ -34,6 +36,7 @@ merge slide 13 into 14. Do not cut slides 4 or 8 — they are the contribution.
    have a screenshot if the API is slow.
 3. [reports/FROZEN_RESULTS.md](../reports/FROZEN_RESULTS.md) for the run table.
 4. [reports/UNSEEN30.md](../reports/UNSEEN30.md) for the honest out-of-sample.
+5. [docs/research/NOVELTY_AUDIT.md](research/NOVELTY_AUDIT.md) — the claim and its closest prior art.
 
 ## Delivery reminders
 

@@ -6,6 +6,24 @@ answer cannot be found in a quote it cites, **the answer is withheld**.
 
 ![Page 18 with every numeric unit boxed; the net-profit row is highlighted](docs/images/page_boxes.png)
 
+**What is new (audited 2 Jan 2027).** Financial citation verification is
+re-cast as an **admission contract over the question's evidence obligations**:
+the value, its year, and its **reporting scope**, checked deterministically
+after the answer is written, with a paired profile of false admission per
+obligation and refusal of sufficient evidence. The earlier deterministic cell
+checks (Kaya 2026), typed obligations at retrieval (EON-RAG 2026), claim-level
+financial verification (FinGround, ACL 2026) and sufficiency autoraters
+(Sufficient Context, RINSE) are prior art; the reporting-scope obligation and
+the two-sided admission profile are the gap this project fills. See
+[docs/research/NOVELTY_AUDIT.md](docs/research/NOVELTY_AUDIT.md) and
+[docs/PROTOCOL_GAP_ANALYSIS.md](docs/PROTOCOL_GAP_ANALYSIS.md).
+
+**Multimodal scope.** The core is text and table rows (the assigned topic's
+"multimodal" is covered by tables plus the chart arm and the page-image
+baseline). The old CAES9542 plan — Unlimited OCR, ColPali, authorization-first
+retrieval, GraphRAG — was **not** implemented; see
+[docs/PROTOCOL_GAP_ANALYSIS.md](docs/PROTOCOL_GAP_ANALYSIS.md).
+
 ## Demo
 
 **Command line, two minutes** (needs `DEEPSEEK_API_KEY`):
@@ -32,7 +50,7 @@ The crop beside every citation is taken from the PDF at that unit's box:
 
 ![The Net profit row as returned with a citation](docs/images/crop_row.png)
 
-**Slides:** [docs/presentation.html](docs/presentation.html) — eight screens,
+**Slides:** [docs/presentation.html](docs/presentation.html) — 15 slides,
 arrow keys to move, no server needed.
 
 ## Quickstart

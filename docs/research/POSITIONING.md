@@ -1,107 +1,113 @@
 # Positioning — the claim to defend
 
-*26 December 2026. Grounded in [LITERATURE.md](LITERATURE.md).*
+*2 January 2027. Re-audited against arXiv / ACL Anthology / Semantic Scholar /
+GitHub / Zenodo. The full verified landscape and citations are in
+[NOVELTY_AUDIT.md](NOVELTY_AUDIT.md). The 26 December version of this file was
+too broad and is superseded.*
 
-## The landscape in one paragraph
+## The one defensible claim
 
-Citation support is measured at passage level (ALCE, Attributed QA, CiteEval);
-sufficiency is measured with model autoraters (Sufficient Context, RINSE) or
-planned at retrieval time (Feng et al., 2026); deterministic cell attribution now
-has a precedent (Kaya's 2026 technical report, 0 false approvals on 1,497 controls;
-not peer-reviewed); the phenomenon of "numerically correct, grounded in the wrong
-evidence" is independently documented (FinRank, FinGround, Same-Number Citation
-Swaps, CiteVQA). **Cell lookup is occupied. Scope-aware retrieval planning is
-occupied. The phenomenon is not a discovery any more.**
+> **Obligation-complete admission.** A generated numeric answer is admissible
+> only when its cited evidence covers the question's typed obligations: the
+> value (support), the asked period, and the asked **reporting scope** —
+> enforced deterministically after the answer is written — and we measure, with
+> paired perturbations at fixed retrieval, both false admission per obligation
+> and refusal of sufficient evidence.
 
-## What is left, and what we will claim
+The novel *predicate* is reporting scope (Group/Bank vs notes vs segment /
+related party vs equity statement) checked post hoc on the citation set. The
+novel *measure* is the two-sided obligation profile. The project is not a new
+phenomenon and not a better QA system.
 
-**Claim.** For numeric questions over financial reports, answer admissibility can
-be made a *deterministic, post-hoc contract*: parse the question into obligations
-(metric, entity, period, unit, accounting scope, operands), and show the answer
-only when the cited evidence set covers every obligation. The residue that L1
-support cannot see — a real number, cited, from the wrong row, year or scope — is
-exactly the set of violated obligations.
+## What is not new (do not claim it)
 
-**What is new in that claim** (not the phenomena, the *predicate*):
+- **Correct answer, wrong evidence** — FinRank (2026), FinGround (ACL 2026
+  Industry), Same-Number Citation Swaps (NeurIPS 2026 Agenthon), CiteVQA (2026).
+- **Deterministic cell/quote verification** — Kaya's public study
+  *Physical Cell Attribution* (Zenodo, Dec 2026), including a post-hoc RAG mode;
+  0 false approvals on 1,497 controls.
+- **Evidence sufficiency** — Sufficient Context (ICLR 2025), RINSE (2026),
+  *Relevant Is Not Enough* (FinNLP 2026, expert decision-grade labels).
+- **Typed evidence obligations, incl. accounting scope** — EON-RAG (ESWA 2026,
+  retrieval-time planning); RePASs/RIRAG (model-based obligation coverage).
+- **Paired citation swaps with valid-alternative controls** — Same-Number
+  Citation Swaps (Jev, a probabilistic verifier).
+- **Post-hoc citation checks on answer submission in finance** — Kaya's RAG
+  mode; FinixDoc 2.0 (Dec 2026); claim verification — FinGround, FinDVer.
+- **Obligations/refusal/receipts framing** — RePASs, NumGuard-Fin (MSc
+  artefact), ComplianceGPT, *Clean Scores, Buried Evidence…* (2026).
 
-1. obligations are checked **after** the model has written its answer, on the
-   citation set, not at retrieval time and not by a second model;
-2. the obligation classes are **typed** (period / scope / operands / metric), and
-   each is closed by a separate deterministic check with its own failure mode;
-3. the evaluation reports **both directions** — acceptance of insufficient
-   evidence and refusal of sufficient evidence — as a risk–coverage curve.
+Full table with links: [NOVELTY_AUDIT.md §3](NOVELTY_AUDIT.md).
 
-No paper found in the scan does 1–3 for financial tables: Sufficient Context and
-RINSE use learned autoraters over generic data; FinGround is model-based and
-reports a "structure-aware alignment" gap as its residual; Feng et al. plan the
-evidence set before answers exist; Kaya's engine stops at one cell; ALCE/CiteEval
-are passage-level attribution.
+## What is left
 
-## Evidence already in hand
+No verified work combines, on real annual-report tables:
 
-| obligation class | check | result on 65 controlled cases |
-|---|---|---|
-| support | every number in a cited quote | fabrication 0/65 accepted (was 65/65 at L0) |
-| period | cited row's column matches the asked year | wrong year 0/20 accepted (was 20/20) |
-| scope | statement family / note topic matches the question | wrong scope 0/25 accepted (was 14/25) |
-| sufficiency | operands, metric, year column for a computed answer | costs 9/65 sufficient answers (14%) |
+1. **answer-level, post-hoc, all-or-nothing admission** of a written answer from
+   its citation set;
+2. **deterministic typed obligations including reporting scope** (prior work
+   plans scope at retrieval, or judges support with a model);
+3. a **paired perturbation benchmark reporting both directions per obligation**
+   — false admission and refusal of sufficient evidence — with retrieval fixed.
 
-Sources: [SUFFICIENCY_BENCH.md](../../reports/SUFFICIENCY_BENCH.md), [LADDER.md](../../reports/LADDER.md).
-The graph behind scope has 7,048 nodes and 14,701 edges for the Bohai filing.
+The closest single work is FinGround; the closest measurement work is
+Same-Number Citation Swaps; the closest deterministic check is Kaya. None has
+all three.
 
-## Evidence at scale
+## Evidence now
 
-Merging the five English filings (75,591 units) drops value-R@5 from ~0.9 to
-**0.06** for the same questions without a company name: retrieval returns another
-bank's row. Entity scope at the document level is the same failure as L3 one
-scale up ([SCALE.md](../../reports/SCALE.md)). It adds a further obligation class —
-*entity* — to the contract.
+From [SUFFICIENCY_BENCH.md](../../reports/SUFFICIENCY_BENCH.md) and
+[OBLIGATION_BENCH.md](../../reports/OBLIGATION_BENCH.md):
 
-## A correction on model choice (26 Dec)
+| condition | L1 | +L2 | +L3 | +L4 (prototype) |
+|---|---|---|---|---|
+| sufficient (65) | 65/65 | 65/65 | 65/65 | 56/65 |
+| fabricated (65) | 0/65 | 0/65 | 0/65 | 0/65 |
+| wrong year (20) | 20/20 | 0/20 | 0/20 | 0/20 |
+| wrong scope (25) | 14/25 | 14/25 | 0/25 | 0/25 |
+| wrong metric, easy (65) | 65/65 | 65/65 | 65/65 | 3/65 |
+| wrong metric, hard (60) | 60/60 | 60/60 | 60/60 | 60/60 |
 
-The earlier `deepseek-reasoner` paraphrase gain (0.76) was measured with the
-700-token cap, which leaves reasoning models with empty visible content part of
-the time. With the cap raised to 4,000: concept 0.64, paraphrase A 0.58,
-paraphrase B 0.50 — no better than `deepseek-chat` (0.86 / 0.67 / 0.60), and more
-rejections. **Changing the selection model is not an accuracy lever.** Records:
-[IMPROVEMENTS.md](../../reports/IMPROVEMENTS.md).
+- L1–L3 close fabricated/wrong-year/wrong-scope at **zero** refusal cost on the
+  sufficient cases.
+- The L4 metric rule catches 62/65 wrong-metric cases that L1–L3 admit, misses
+  the 60 hard cases (shared words), and refuses 9/65 sufficient answers. It is a
+  lexical rule and a **trade-off**, not a sufficiency gate.
+- A structured `deepseek-chat` judge agrees with construction labels 168/175
+  (96%). The deterministic layer's case is auditability and the refusal
+  accounting, not detection superiority.
 
-## Experiments that would make it a paper
+The main bank number: frozen v6 bank 59–63/65 across four frozen runs (all eight
+runs 59–64); automated unseen-30 22/30; FinanceBench numeric 38: 7 admitted
+correct / 15 withheld / 8 wrong admitted / 8 wrong withheld.
 
-1. **Expand to 120–150 paired cases across three filings** (Bohai, BOC HK and a
-   new English filing), 20 per condition: sufficient, missing operand, wrong
-   period, wrong scope, wrong unit/scale, evidence removed. Double-annotate 30.
-2. **Risk–coverage curves** for L1 → L1+L2 → +L3 → +L4, retrieval fixed. Report
-   false acceptance per condition and false rejection of sufficient cases.
-3. **Compare with a strong model verifier** (FinGround-style atomic claim check)
-   and a Sufficient-Context-style prompt judge. If a judge matches the
-   deterministic gate, the contribution is reduced; if it does not, that is the
-   result.
-4. **External check** on the public FinanceBench sample (150 open-book questions)
-   and FinRank hard negatives for wrong-evidence detection.
-5. **LLM-as-judge agreement** (already 0.93–0.95, kappa 0.81–0.87) as a secondary
-   control, not the primary metric.
+## What to do next (ranked)
+
+1. **Head-to-head on the same paired cases**: our ladder vs a FinGround-style
+   atomic claim verifier, a Jev/Sufficient-Context-style prompt judge, and
+   Kaya's cell engine. Report false admission per obligation *and* refusal.
+   Without this, the novelty is a definition, not a capability.
+2. **Blind, second-annotator set** (protocol + template exist) and a **second
+   filing** under the frozen gate.
+3. **Generalise obligation extraction**: currently checks are driven by the
+   question text/headers; there is no question→obligations parser; the L4
+   operand rule is largely redundant with L1 + `computation`.
+4. Finish the **L4** profile (wrong metric is measured; missing operand is not)
+   or drop "sufficiency" from the claim and call it the frontier.
+5. Do not chase new features (ColPali, permissions, GraphRAG) — they are not
+   the contribution and the old slide plan did not get built.
 
 ## What not to claim
 
-- that the phenomenon is new (FinRank, FinGround, Citation Swaps, CiteVQA);
-- that cell-level year checking is new (Kaya, 2026);
-- that scope-aware retrieval is new (Feng et al., 2026; HC-RAG);
-- any "multimodal graph pipeline" framing: charts were extracted once
-  (0.60 accuracy) and page-image retrieval (CLIP) scored 3/14, 4/19.
-
-## Three-month plan (to April 2027)
-
-| weeks | work | output |
-|---|---|---|
-| 1–3 | freeze obligation schema; write 120 paired cases on 3 filings; double-annotate 30 | paired benchmark |
-| 4–7 | deterministic obligation checks; bind claims to cells with geometry; scope via graph; sufficiency gate | revised verifier |
-| 8–10 | ablations L1→L4, risk–coverage, model-verifier and prompt-judge baselines | main table and figure |
-| 11–13 | external validation (FinanceBench sample, FinRank); error analysis; write-up | final report |
+- that the phenomenon or cell-level verification is new;
+- that the system is better than FinGround/Kaya/CiteVQA;
+- that "evidence sufficiency" is solved (it is a prototype);
+- that the multimodal/permission/GraphRAG stack from the old slides exists;
+- any "first" without "as far as our search found (2 Jan 2027)".
 
 ## One-line pitch
 
-*Numbers survive verification because they are in the page; answers do not,
-because the page may not be the right one. We check the obligations a citation
-must cover — period, scope, operands, metric — and measure what it costs to
-refuse the rest.*
+> *A citation is admissible only when its evidence covers the question's
+> obligations. The number and its year are cell-level; the new obligation is
+> reporting scope; and the measure is how much the contract lets through versus
+> how much it refuses.*

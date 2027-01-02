@@ -2,6 +2,31 @@
 
 *26 December 2026. Coverage 2023–2026, emphasis 2025–2026. Venue where known; arXiv-only items are preprints. All links checked 26 Dec 2026.*
 
+## 2 January 2027 update (second scan)
+
+A second scan was run for the final positioning. It confirms the 26 Dec picture
+and adds four direct precedents:
+
+- **Kaya's Evidence Citations** now ships a **post-hoc RAG verification mode**
+  (deterministic cell/quote checks before an answer is shown): the deterministic
+  cell level is occupied; see [NOVELTY_AUDIT.md](NOVELTY_AUDIT.md). The public
+  package/study is Zenodo 10.5281/zenodo.24726819 (1 Dec 2026, not peer-reviewed).
+- **EON-RAG** (Feng et al., *Expert Systems with Applications*, DOI
+  10.1016/j.eswa.2026.135326) already represents a question as typed evidence
+  obligations, **including accounting scope**, for retrieval-time set completion.
+  Obligations are not ours; post-hoc admission still is.
+- **FinixDoc 2.0** (arXiv:2612.47992, 30 Dec 2026) verifies citations on answer
+  submission in an agentic financial-document framework (reviewer model).
+- **Obligation coverage** is an existing RAG metric (`RePASs`, Gokhan et al.
+  2024; RIRAG-2025) and **decision-grade evidence** is an existing financial
+  fact-verification label (Park et al., FinNLP 2026, 750 expert-audited pairs).
+  **CAST** (Liu et al., FinNLP 2026) gives answer-level evidence confidence.
+
+The defensible remaining claim is therefore narrow: **answer-level, post-hoc,
+deterministic obligation admission with reporting scope, and a paired two-sided
+profile of false admission and refusal**. See
+[NOVELTY_AUDIT.md](NOVELTY_AUDIT.md) for the verified table and the gaps.
+
 ## 1. Landscape
 
 - **Citation support is now measured, but at passage level.** [ALCE](https://arxiv.org/abs/2305.14627) (Gao et al., EMNLP 2023) introduced automatic citation precision/recall; [Attributed QA](https://arxiv.org/abs/2212.08037) (Bohnet et al., Google Research, 2023) added human attribution judgments; [CiteEval](https://aclanthology.org/2025.acl-long.1574/) (Xu et al., ACL 2025) argues binary NLI is a weak proxy and scores citations against query and full retrieval context; an [ACL 2026 survey](https://arxiv.org/abs/2508.15396) (Schreieder et al.) catalogues 134 papers and 300 metrics. [CiteVQA](https://arxiv.org/abs/2605.12882) (Ma et al., 2026) extends attribution to element-level bounding boxes and documents "attribution hallucination": correct answers with wrong regions. None checks that a number has the right reporting role, year, unit or scope.

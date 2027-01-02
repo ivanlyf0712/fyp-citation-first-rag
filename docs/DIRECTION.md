@@ -50,12 +50,15 @@ that question, not as an end in itself.
 
 ## The direction now (per the literature, Dec 2026)
 
-1. **Selling point: deterministic evidence-sufficiency contracts.** Parse a
-   question into obligations (metric, entity, period, unit, accounting scope,
-   operands) and admit an answer only when the cited set covers all of them.
-   L3 scope and L4 sufficiency are two classes; L1/L2 the base. The field measures
-   support at passage level or sufficiency with model autoraters; no one has a
-   post-hoc, deterministic, table-aware sufficiency gate.
+1. **Selling point (re-audited 2 Jan 2027): obligation-complete admission.**
+   Admit a written answer only when its cited evidence covers the question's
+   typed obligations — support, period, **reporting scope** (measured), with
+   sufficiency as the open frontier (L4 prototype). The verified prior art
+   (FinGround, Kaya, Same-Number Citation Swaps, EON-RAG, Sufficient Context /
+   RINSE) occupies the phenomenon, cell verification, sufficiency as a concept
+   and obligations at retrieval; the answer-level predicate with reporting
+   scope and the two-sided obligation profile are the remaining gap. See
+   [research/NOVELTY_AUDIT.md](research/NOVELTY_AUDIT.md).
 2. **Risk–coverage evaluation**: false acceptance by perturbation *and* false
    rejection of sufficient answers, with retrieval fixed.
 3. **A paired perturbation benchmark** (same-number swaps, wrong year, wrong
@@ -74,12 +77,13 @@ fact, so L3 can be a deterministic check rather than another model guess.
 ## The selling point we can defend
 
 **A ladder, not a score.** The field measures retrieval and attribution at the
-response level; it does not say what a citation *proves*. The project (i)
-defines four levels from support to sufficiency, (ii) measures where state-of-
-the-art pipelines stop on real filings, and (iii) shows that the last step
-cannot be closed by a larger model, only by structure (scope) or judgement
-(sufficiency). The contribution is the ladder plus the measurement, and the
-finding that the residue is dominated by scope, not fabrication.
+response level; it does not say what a citation *proves*. The project defines
+four levels from support to sufficiency; L1–L3 are measured, L4 is a prototype.
+The demonstrably new obligation is **reporting scope**; the demonstrably new
+measure is the paired profile of false admission per obligation and refusal of
+sufficient evidence. The contribution is the contract plus that measurement,
+not a new phenomenon, not a better retriever, and not a solved sufficiency
+gate. Details and citations: [research/NOVELTY_AUDIT.md](research/NOVELTY_AUDIT.md).
 
 ## Out of scope / superseded
 

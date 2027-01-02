@@ -11,7 +11,10 @@ question imposes** — number support (L1), the period's column (L2), the
 statement/note scope (L3) and, as an extension, obligation sufficiency (L4).
 The contribution is the contract as a set of deterministic post-hoc checks, the
 paired benchmark that measures false acceptance per class and the coverage cost
-of refusing, and a system that runs it.
+of refusing, and a system that runs it. **Status (2 Jan 2027): L1–L3 are built
+and measured; L4 (sufficiency) is a prototype. The newly audited predicate is
+reporting scope; the novelty and prior-art boundaries are in
+[research/NOVELTY_AUDIT.md](research/NOVELTY_AUDIT.md).**
 
 ## 2. Pipeline
 
@@ -113,7 +116,10 @@ in the client.
   in [CODEBOOK_SOURCES.md](CODEBOOK_SOURCES.md).
 - **Paired benchmark**: sufficient, fabricated, wrong-year, wrong-scope (175
   cases); L1 closes fabrication 65/65, L2 wrong-year 20/20, L3 wrong-scope 25/25,
-  L4 costs 9/65 sufficient answers.
+  L4 costs 9/65 sufficient answers. A metric-obligation bench (125 cases:
+  wrong value in the right year/scope) shows the prototype metric rule catches
+  62/65 easy and 0/60 hard cases; semantic sufficiency remains open
+  (reports/OBLIGATION_BENCH.md).
 - **Structured obligation judge**: 168/175 agreement with construction labels
   after conventions; on natural answers without a reference it cannot see wrong
   values (46/54 correct accepted, 9/11 wrong accepted).

@@ -7,23 +7,90 @@ short; each ends with where the evidence lives. If you do not know, say
 ## Claim and novelty
 
 **What is the contribution in one sentence?**
-Deterministic post-hoc evidence-sufficiency contracts — every number, its year,
-its statement/note scope, and (prototype) the obligations the question imposes —
-plus a paired benchmark that measures false acceptance per class and the refusal
-cost. Evidence: `docs/SPEC.md` §1, slide 4.
+Obligation-complete admission: a generated financial answer is admitted only if
+its cited evidence covers the question's obligations — the number, its year, and
+its **reporting scope** — checked deterministically after generation, with a
+paired profile of false admission per obligation and refusal of sufficient
+evidence. The new obligation is reporting scope; L4 sufficiency is a prototype.
+Evidence: `docs/research/NOVELTY_AUDIT.md`, slide 9.
 
 **How is this different from prior citation/attribution work?**
-Prior work verifies values or cell-year attribution (Kaya 2026, FinGround,
-FinRank, Citation Swaps, CiteVQA). Ours is an admission contract over obligations
-with a paired perturbation benchmark that isolates each obligation and measures
-the cost of refusing. Evidence: `docs/research/POSITIONING.md`,
-`docs/research/LITERATURE.md`.
+It is narrower than it sounds. Deterministic cell/quote checks exist (Kaya's
+Evidence Citations, Dec 2026, with a post-hoc RAG mode); typed obligations
+including accounting scope exist at retrieval (EON-RAG, ESWA 2026) and as a
+model metric (RePASs/RIRAG); claim-level verification exists (FinGround, ACL
+2026 Industry — HKU); sufficiency exists as a concept/autorater (Sufficient
+Context, RINSE, decision-grade evidence, FinNLP 2026); paired citation swaps
+exist for a probabilistic verifier (Same-Number Citation Swaps, 2026).
+Unoccupied: answer-level, post-hoc, deterministic obligation admission that
+includes reporting scope, measured on both sides. Evidence:
+`docs/research/NOVELTY_AUDIT.md`, slide 9.
+
+**What is the single thing that is new?**
+Reporting scope as a post-hoc deterministic obligation (Group/Bank vs note vs
+segment vs equity-statement) — plus the two-sided obligation profile. The
+phenomenon, cell verification, sufficiency and obligations are prior art.
+
+**Isn't FinGround (HKU, ACL 2026 Industry) the same?**
+No. FinGround decomposes generated answers into six financial claim types and
+classifies support with NLI/8B models; it reports hallucination rate and
+table-cell citations. It does not check the cited set against the question's
+obligations deterministically after generation, does not check reporting
+scope, and does not report refusal cost. It is the closest work and the first
+baseline to run.
+
+**Kaya's Evidence Citations already verifies cells deterministically and post
+hoc — what is left?**
+Kaya verifies the claim as written against the cell, row and heading it names;
+it cannot see the question's obligations. A 2023 value correctly cited as 2023
+passes; a note row for a Group question passes. Our L2 compares to the
+question's year; L3 to its scope. Kaya is the baseline for L1/L2.
+
+**EON-RAG already uses typed evidence obligations including accounting scope.**
+At retrieval time, to plan an evidence set; it does not verify a written
+answer's citation set or report false admission and refusal. Ours is post-hoc
+admission.
+
+**Same-Number Citation Swaps already tests wrong-role vs valid citations in a
+paired way.**
+They evaluate a probabilistic verifier (Jev) on calculation traces; we define
+a deterministic gate and add reporting scope and the refusal side. Their
+paired controls are the closest measurement precedent — run Jev as a baseline.
+
+**Sufficient Context / RINSE / Relevant Is Not Enough already measure
+sufficiency.**
+Conceptually yes; they use model autoraters or labels on generic/web evidence
+and do not gate a written answer's citations. Our L4 is a prototype: it refuses
+9/65 sufficient answers and catches 62/65 easy wrong-metric cases but misses
+all 60 hard shared-word cases. We do not claim sufficiency is solved.
+
+**So is your system better than these?**
+No. On the 175 paired cases a structured judge matches the construction labels
+168/175 (96%). The contribution is the contract and the measure (reporting
+scope plus the two-sided profile). A capability claim needs the head-to-head
+we have not run.
+
+**What would falsify your claim?**
+A FinGround-style verifier or prompt judge matching the ladder's
+false-admission and refusal profile on the same paired cases; reporting scope
+adding nothing beyond a model reading section metadata; or blind labels
+disagreeing. See `docs/research/NOVELTY_AUDIT.md` §6.
+
+**Did you implement the multimodal / permission / GraphRAG solution from the
+earlier slides?**
+No. The repository is the citation-verification protocol: Docling/PyMuPDF
+units, BM25 + bge-small, reranker, the scope graph, and the chart arm. It does
+not implement ERNIE OCR, BGE-M3, DeepSeek V4 Flash as answerer, ColPali,
+authorization-first retrieval, GraphRAG or a relational DB. That was the old
+plan; see `docs/PROTOCOL_GAP_ANALYSIS.md`.
 
 **Is this just an LLM judge in disguise?**
-No. L1–L4 are deterministic; the LLM judge is a measuring instrument in one
-ablation. With no reference answer the judge accepted 46/54 correct and 9/11
-wrong natural answers — it cannot see wrong values. Evidence:
-`reports/JUDGE_OBLIGATIONS*.md`.
+No — L1–L4 are deterministic. But a structured LLM judge shown the quotes,
+headers and locations agrees with the construction labels 168/175, so the
+deterministic gate's case is auditability, reproducibility and refusal
+accounting, not detection superiority. An earlier judge without reference
+answers could not see wrong values (46/54 correct accepted, 9/11 wrong
+accepted). Evidence: `reports/JUDGE_OBLIGATIONS.md`.
 
 **Is the LLM generating the answer a problem for "deterministic"?**
 Generation is the LLM's job; admission is deterministic and reproducible. We
@@ -200,8 +267,10 @@ Instrument + one filing: 65 author-written questions, unseen set falls to 0.60,
 blind-30 still pending. That is why we report ranges and the unseen number.
 
 **What would you do with two more months?**
-Blind-30 with a second annotator; BOC HK frozen run; tighten L3/L4. No new
-features unless they move one of those.
+Head-to-head against the verified prior art on the same paired cases
+(FinGround-style verifier, Jev-style judge, Kaya's cell engine); the blind-30
+with a second annotator; BOC HK under the frozen configuration. Finish L4 or
+drop sufficiency from the claim. No new features unless they move one of those.
 
 **What about data licences?**
 FinanceBench is CC-BY-NC-4.0 (research use); TAT-QA CC-BY-4.0; HKEX filings are
