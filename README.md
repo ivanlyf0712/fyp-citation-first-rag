@@ -207,6 +207,12 @@ the question:
   graph promotion (worse) —
   see [TABLE_CONTEXT.md](reports/TABLE_CONTEXT.md), [SELECT_EXTRACT.md](reports/SELECT_EXTRACT.md).
 
+## Presentation
+
+Slides for the 11 Jan interim: [docs/presentation.html](docs/presentation.html)
+(15 min), with [speaker notes](docs/PRESENTATION_NOTES.md) and
+[anticipated Q&A](docs/PRESENTATION_QA.md).
+
 ## Reproduce
 
 ```bash

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Citation-first retrieval over financial documents — progress</title>
+<title>Citation verification for multimodal financial QA — 11 Jan 2027</title>
 <style>
   :root { --ink:#101418; --paper:#f7f5f1; --muted:#5d6b75; --line:#d8d2c8;
           --accent:#8c1d2f; --good:#1f6f4a; --warn:#9a5b12; }
@@ -39,134 +39,222 @@
   @media (max-width: 860px) { .cols { grid-template-columns:1fr; } }
 </style>
 </head>
+
 <body>
 <div class="deck">
 
 <section class="on">
-  <div class="kicker">FYP progress · November 2026</div>
-  <h1>Citation-first retrieval<br>over financial documents</h1>
-  <p class="lede">Every answer cites the page, the box and the quote it came from —
-     and an answer whose numbers are not in those quotes is withheld.</p>
+  <div class="kicker">FYP interim presentation · 11 January 2027</div>
+  <h1>Citation verification<br>for multimodal financial QA</h1>
+  <p class="lede">An answer is admitted only when the cited evidence covers what
+     the question requires — the number, its year, its scope.</p>
+  <p class="cap">Ivan Lee · HKU · github.com/ivanlyf0712/fyp-citation-first-rag</p>
 </section>
 
 <section>
-  <div class="kicker">What it does</div>
+  <div class="kicker">The gap</div>
+  <h2>A citation is a location, not a proof.</h2>
+  <ul>
+    <li>RAG cites a page; that does not mean the page <em>answers</em> the question.</li>
+    <li>A real number can come from the wrong <strong>year</strong>, the wrong
+        <strong>entity/segment</strong>, a note instead of the statement, or a
+        related-party row.</li>
+    <li>Large language models write fluent, confident answers; the failure is
+        <strong>faithful and wrong</strong>.</li>
+  </ul>
+  <p class="cap">Claim: an explicit, deterministic admission contract — and a paired
+     benchmark that measures what it catches and what refusing costs.</p>
+</section>
+
+<section>
+  <div class="kicker">System</div>
+  <h2>From PDF to an admitted answer</h2>
   <div class="cols">
     <div>
-      <h2>Ask a 277-page report a question</h2>
-      <ul>
-        <li>Parses the PDF into <strong>citeable units</strong>: page, box, quote, value.</li>
-        <li>Retrieves with BM25 + embeddings + a reranker.</li>
-        <li>An agent writes the answer and must justify every number.</li>
-        <li>Otherwise it refuses, and says which check failed.</li>
-      </ul>
+<pre>PDF ─► Docling (layout, tables)  ─┐
+    └► PyMuPDF (words, boxes)   ─┴► UNITS
+                                      page · box · quote · numbers · section
+                                      │
+                              RETRIEVAL  BM25 + bge-small → RRF → rerank
+                                      │
+                                 AGENT   search · find_row · read_table ·
+                                         aggregate · search_figures · read_chart
+                                      │
+                             VERIFICATION  L1 number · L2 year ·
+                                           L3 scope · L4 obligations
+                                      ▼
+                              ANSWER  or  REFUSAL (names the failure)</pre>
     </div>
     <div>
       <img class="shot" src="images/page_boxes.png" alt="Page with numeric units boxed">
-      <p class="cap">Every numeric unit boxed; the net-profit row highlighted.</p>
+      <p class="cap">Every numeric unit boxed; source page, box and quote are kept.</p>
     </div>
   </div>
 </section>
 
 <section>
-  <div class="kicker">How it works</div>
-  <h2>From PDF to a cited answer</h2>
-<pre>PDF ─► Docling (layout, tables)  ─┐
-    └► PyMuPDF (text, boxes)     ┴► UNITS (page, box, quote, value)
-                                      │
-                              RETRIEVAL  BM25 + bge-small → RRF → rerank
-                                      │
-                                 AGENT   tools: search, read row, read table
-                                      │
-                            VERIFICATION  numbers must be in cited quotes
-                                      │      year column, section scope
-                                      ▼
-                              ANSWER  or  REFUSAL</pre>
+  <div class="kicker">The rule</div>
+  <h2>Four obligations, four deterministic checks</h2>
+  <table>
+    <tr><th>level</th><th>what must hold</th><th>paired benchmark</th></tr>
+    <tr><td><strong>L1</strong></td><td>every number is in a cited quote (scale/sign tolerant)</td><td>65 fabricated → <span class="good"><strong>0 shown</strong></span></td></tr>
+    <tr><td><strong>L2</strong></td><td>the cited row holds it in the asked year's column</td><td>20 wrong-year → <span class="good"><strong>0 shown</strong></span></td></tr>
+    <tr><td><strong>L3</strong></td><td>the row's statement/note scope matches the question</td><td>25 wrong-scope → <span class="good"><strong>0 shown</strong></span></td></tr>
+    <tr><td><strong>L4</strong></td><td>obligation sufficiency: period, operands, metric</td><td class="warn">prototype — refuses 9/65 sufficient answers</td></tr>
+  </table>
+  <p class="cap">175 paired cases (sufficient / fabricated / wrong-year / wrong-scope).
+     L1–L3 are deterministic; L4 exposes the refusal-cost trade-off.</p>
 </section>
 
 <section>
-  <div class="kicker">Results</div>
-  <h2>One configuration, across two English filings and a Chinese one</h2>
-  <table>
-    <tr><th>question set</th><th>correct</th><th>wrong</th></tr>
-    <tr><td>uses the report's own wording (31)</td><td class="good"><strong>0.94</strong></td><td>0–1</td></tr>
-    <tr><td>concept questions (14)</td><td class="good"><strong>0.86</strong></td><td>0–1</td></tr>
-    <tr><td>fair paraphrases (19)</td><td class="warn"><strong>0.67</strong></td><td>4–6</td></tr>
-    <tr><td>second English filing, BOC HK (10)</td><td class="warn"><strong>0.60</strong></td><td>4</td></tr>
-    <tr><td>Chinese filing (15)</td><td class="bad"><strong>0.47</strong></td><td>4</td></tr>
-    <tr><td>chart questions, from images (5)</td><td class="warn"><strong>0.60</strong></td><td>0–1</td></tr>
-  </table>
-  <p class="cap">Retrieval is not the bottleneck: the right figure is in the top 5 for 80–90% of questions.</p>
+  <div class="kicker">Data &amp; instrument</div>
+  <h2>Real filings, an audited bank, a freeze</h2>
+  <ul>
+    <li><strong>88 filings · 17,430 pages · 574,430 units</strong> (English + Chinese),
+        plus 63 FinanceBench 10-K/Q documents (306,526 units) and TAT-QA.</li>
+    <li><strong>65-question bank</strong> in four sets; an item audit flagged 35/65
+        (period 31, measure 24, scope 3) → codebook adjudication: 24 accepted,
+        11 resolved by rule; 41/65 clean.</li>
+    <li><strong>Freeze v6</strong>: hashes of bank + code, 75 tests. After the freeze
+        any edit is a version bump, and runs report the full range.</li>
+  </ul>
+  <p class="cap">Question wording, gold value, required units and answer record are
+     kept for every item; refusals are recorded, not hidden.</p>
 </section>
 
 <section>
-  <div class="kicker">Baselines</div>
-  <h2>What the checks are worth, against three alternatives</h2>
+  <div class="kicker">Result</div>
+  <h2>Frozen bank: 59–63 of 65</h2>
   <table>
-    <tr><th>system</th><th>concept (14)</th><th>paraphrase (19)</th></tr>
-    <tr><td>page-image retrieval (CLIP, top-3)</td><td class="bad">3</td><td class="bad">4</td></tr>
-    <tr><td>chunk RAG, no checks</td><td>12</td><td class="warn">9</td></tr>
-    <tr><td><strong>citation-first units</strong></td><td class="good">12</td><td class="good">12.7</td></tr>
+    <tr><th>run</th><th>correct</th><th>wrong</th><th>rejected</th><th>declined</th><th>API error</th></tr>
+    <tr><td>v12</td><td class="good">63</td><td>1</td><td>0</td><td>1</td><td>0</td></tr>
+    <tr><td>frozen run 2</td><td>59</td><td>1</td><td>2</td><td>0</td><td>3</td></tr>
+    <tr><td>frozen run 3</td><td>62</td><td>1</td><td>1</td><td>1</td><td>0</td></tr>
+    <tr><td>frozen run 4</td><td>63</td><td>1</td><td>1</td><td>0</td><td>0</td></tr>
+    <tr><td>control after refactor</td><td class="good">64</td><td>1</td><td>0</td><td>0</td><td>0</td></tr>
   </table>
-  <p class="cap">With the evidence removed: chunk RAG gives 7 confident wrong answers, citation-first gives 2 and refuses the rest.</p>
-  <p class="cap">An LLM judge agrees with exact scoring 0.93–0.95 (kappa 0.81–0.87) and calls every answer faithful to its citations.</p>
+  <p class="cap">Report the range (mean 61.75/65 in the frozen protocol; strict scoring
+     59–63) — not a best run. One miss is a known Bank-vs-Group ambiguity (PB07);
+     API errors are reported as a separate outcome.</p>
+</section>
+
+<section>
+  <div class="kicker">Attribution</div>
+  <h2>What the checks are worth</h2>
+  <table>
+    <tr><th>system (v2 bank, 65 questions)</th><th>correct</th></tr>
+    <tr><td>agent + checks</td><td class="good"><strong>53</strong></td></tr>
+    <tr><td>agent, checks off</td><td>55</td></tr>
+    <tr><td>chunk RAG, no checks</td><td>42</td></tr>
+    <tr><td>LlamaIndex default RAG</td><td>38</td></tr>
+    <tr><td>LlamaIndex CitationQueryEngine</td><td>36</td></tr>
+    <tr><td>CLIP page-image retrieval</td><td>20</td></tr>
+  </table>
+  <p class="cap">McNemar vs the agent: LlamaIndex p=0.005, chunk p=0.037,
+     CitationQuery p=0.002, CLIP p&lt;0.001; checks-off p=0.62.
+     LLM judge agrees with exact scoring on 168/175 obligation cases.</p>
 </section>
 
 <section>
   <div class="kicker">The finding</div>
-  <h2>Verification proves a number is <em>in</em> the quote.<br>It cannot prove the quote answers the question.</h2>
+  <h2>Faithful and wrong still survives L1–L3</h2>
   <table>
-    <tr><th>with the evidence removed</th><th>check off</th><th>check on</th></tr>
-    <tr><td>invented a number in no quote</td><td>4</td><td class="good"><strong>0 shown</strong></td></tr>
-    <tr><td>real number from the wrong row, year or entity</td><td>4</td><td class="bad"><strong>4 still shown</strong></td></tr>
+    <tr><th>failure</th><th>check off</th><th>check on</th></tr>
+    <tr><td>number in no quote (invented)</td><td>admitted</td><td class="good"><strong>0 shown</strong></td></tr>
+    <tr><td>right number, wrong year or scope</td><td>admitted</td><td class="good"><strong>0 shown</strong></td></tr>
+    <tr><td>right row, wrong obligation (metric / operands)</td><td>admitted</td><td class="bad">still admitted; L4 catches part, costs 9/65</td></tr>
   </table>
-  <p class="cap">Faithful and wrong is the failure mode that survives. That is the contribution.</p>
+  <p class="cap">The deterministic contract closes L1–L3. What remains is
+     <strong>obligation sufficiency</strong> — the research frontier.</p>
+</section>
+
+<section>
+  <div class="kicker">Multimodal</div>
+  <h2>Charts: locate by labels, read with vision</h2>
+  <ul>
+    <li><code>search_figures</code> ranks a separate index over the labels printed
+        <em>inside</em> each chart; the general index does not find a figure.</li>
+    <li>Agent path <code>search_figures → read_chart</code>: <span class="good"><strong>5/5</strong></span>
+        end-to-end; automatic figure localisation 4/5 top-1, 5/5 top-2.</li>
+    <li>Pixels: CLIP crop 3/5 vs label index 5/5 → labels primary, pixels fallback.
+        Local Qwen reader: 4/5 at 900 px, 1/5 at 512 px.</li>
+    <li>Whole pages with CLIP: pooled 16/65 → tiled 3×3 <strong>31/65</strong>
+        (gold-page ceiling 35/65). Generic CLIP, not resolution, is the limit.</li>
+  </ul>
+</section>
+
+<section>
+  <div class="kicker">Outside the bank</div>
+  <h2>FinanceBench: where the codebook runs out</h2>
+  <table>
+    <tr><th>numeric subset (38)</th><th>admitted</th><th>withheld</th></tr>
+    <tr><td>correct</td><td class="good">10</td><td>14</td></tr>
+    <tr><td>wrong</td><td class="bad">5</td><td>9</td></tr>
+  </table>
+  <p class="cap">63 US filings parsed (306,526 units). Two parsing fixes
+     (FY2018, $2,018 million); a dense index did not close the gap. The verifier
+     is conservatively strict outside HKEX conventions — 14 correct answers withheld.</p>
+  <p class="cap">Second HK filing (BOC HK, 10 questions): 0.60 on the older
+     configuration — generalisation is the next evidence.</p>
+</section>
+
+<section>
+  <div class="kicker">Honest out-of-sample</div>
+  <h2>Unseen-30: 18/30 (0.60)</h2>
+  <ul>
+    <li>30 new questions from rows never used in the bank, written evidence-first
+        from the row and filtered by a well-posedness gate.</li>
+    <li>5 wrong · 3 rejected · 4 declined; no unsupported number was admitted.</li>
+    <li>Part is real generalisation (unseen wording, note-level rows), part is
+        ambiguity in the generated questions.</li>
+  </ul>
+  <p class="cap">So the frozen 59–63/65 is an <strong>upper bound</strong>;
+     ~60% is the honest out-of-sample estimate until a human blind set exists.</p>
 </section>
 
 <section>
   <div class="kicker">Limitations</div>
   <h2>What this is not yet</h2>
-  <div class="cols">
-    <ul>
-      <li><strong>One document.</strong> A Chinese filing parses (10,052 units) but retrieves at 0.20 — the encoder is English-only.</li>
-      <li><strong>60 questions</strong>, written by the author; three are ambiguous and reported separately.</li>
-    </ul>
-    <ul>
-      <li><strong>Charts are read but fragile</strong> — 3 of 5 chart questions, from one chart; 5 of 14 figures unreadable.</li>
-      <li><strong>Permissions are simulated</strong> by removing evidence, not enforced.</li>
-      <li>Negative results are documented: table context 0.54, select-then-extract 0.16–0.36.</li>
-    </ul>
-  </div>
+  <ul>
+    <li><strong>One filing</strong> carries the main claim; 65 questions, author-written;
+        the human blind-30 is still pending.</li>
+    <li><strong>Scope is heading-level metadata</strong>, not logical scope;
+        the unseen set shows ambiguity in the instrument as well as the system.</li>
+    <li><strong>Tables are rows</strong>; complex layouts, footnotes and charts remain
+        fragile. <strong>L4</strong> is a prototype and trades refusals for coverage.</li>
+    <li><strong>24 items were accepted by the author</strong> as paraphrases — a
+        judgement call that can hide bias; the clean subset is 41/65.</li>
+  </ul>
 </section>
 
 <section>
   <div class="kicker">Next</div>
-  <h2>Three ways to spend the time left</h2>
+  <h2>Three things before the final report</h2>
   <table>
     <tr><th>move</th><th>what it buys</th></tr>
-    <tr><td>second English filing</td><td>generalisation — the missing evidence</td></tr>
-    <tr><td>multilingual encoder</td><td>the Chinese report becomes usable</td></tr>
-    <tr><td>graph layer</td><td>linking a row to its statement, entity and period</td></tr>
+    <tr><td>blind-30 with a second annotator</td><td>the final external number (protocol + template ready)</td></tr>
+    <tr><td>BOC HK under the frozen configuration</td><td>the second-filing claim</td></tr>
+    <tr><td>tighten L3 / L4 (scope + obligations)</td><td>the one failure class that still survives</td></tr>
   </table>
-  <p class="cap">The graph is the natural answer to the finding: scope is what the check cannot see.</p>
+  <p class="cap">No new features unless they move one of these.</p>
 </section>
 
 <section>
-  <div class="kicker">Try it</div>
-  <h2>Two commands</h2>
-<pre># the whole pipeline, two questions, ~30 s
-export DEEPSEEK_API_KEY=sk-...
-./scripts/demo.sh
-
-# the clickable bench
-streamlit run app.py</pre>
+  <div class="kicker">Takeaway</div>
+  <h2>Verification is a contract about obligations.</h2>
+  <ul>
+    <li>L1–L2 give a hard guarantee at a measured refusal cost; L3 adds scope.</li>
+    <li>The benchmark makes the trade-off legible: false acceptance per class vs
+        sufficient answers refused.</li>
+    <li>The frontier is the obligation the quote cannot see.</li>
+  </ul>
   <p>Repository: <code>github.com/ivanlyf0712/fyp-citation-first-rag</code></p>
-  <p class="cap">Results, audits and negative results: RESULTS.md · ENFORCEMENT.md · AUDIT.md</p>
+  <p class="cap">Questions? · RESULTS.md · reports/FROZEN_RESULTS.md · docs/FREEZE.md</p>
 </section>
 
 </div>
 <div class="foot">
-  <span>← → to move</span>
+  <span>← → to move · FYP interim · 11 Jan 2027</span>
   <div class="dots" id="dots"></div>
 </div>
 <script>

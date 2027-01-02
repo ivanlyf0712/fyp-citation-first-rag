@@ -24,3 +24,6 @@ samples/*.pdf
 
 # local model checkpoints
 models/
+
+# local model checkpoints
+checkpoints/
